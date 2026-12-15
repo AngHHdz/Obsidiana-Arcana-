@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { toonify } from "../render/anime.js";
 import { terrainHeight } from "../world/ForestRuins.js";
 
 const material=(color,roughness=.72,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
@@ -44,7 +45,7 @@ export class Player {
       const model=gltf.scene;model.updateMatrixWorld(true);const bounds=new THREE.Box3().setFromObject(model),size=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3());
       const scale=2.85/Math.max(size.y,.001);model.scale.setScalar(scale);model.position.set(-center.x*scale,-bounds.min.y*scale,-center.z*scale);
       model.traverse(node=>{if(node.isMesh){node.castShadow=true;node.receiveShadow=true;node.frustumCulled=true;}});
-      this.modelRoot=new THREE.Group();this.root.add(this.modelRoot);this.modelRoot.add(model);this.visual.visible=false;
+      this.modelRoot=new THREE.Group();this.root.add(this.modelRoot);toonify(model,{outline:.035/scale});this.modelRoot.add(model);this.visual.visible=false;
       if(gltf.animations.length){
         this.modelMixer=new THREE.AnimationMixer(model);this.modelActions={};
         const choose=(pattern)=>gltf.animations.find(a=>pattern.test(a.name));

@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { toonify } from "../render/anime.js";
 import { terrainHeight } from "../world/ForestRuins.js";
 
 const SPELLS=[
@@ -27,7 +28,7 @@ export class CombatSystem{
   add(new THREE.ConeGeometry(.32,1.05,7),gold,-.48,4.5,-.03).rotation.z=-.42;add(new THREE.ConeGeometry(.32,1.05,7),gold,.48,4.5,-.03).rotation.z=.42;
   for(const side of[-1,1]){add(new THREE.SphereGeometry(.16,12,10),glow,side*.3,3.95,.76);const arm=add(new THREE.DodecahedronGeometry(.68,0),armor,side*1.65,2.15,0,.8,1.45,.85);arm.rotation.z=side*.18;add(new THREE.CylinderGeometry(.35,.5,1.25,7),stone,side*.55,.65,0,.9,1,.9);add(new THREE.BoxGeometry(.52,.22,.65),gold,side*.56,.23,.12);for(let i=0;i<3;i++)add(new THREE.ConeGeometry(.13,.55,5),gold,side*(1.85+i*.12),1.35-i*.18,.22).rotation.z=side*.55;}
   const rune=add(new THREE.TorusGeometry(2.5,.045,8,64),glow,0,1.1,0);rune.rotation.x=Math.PI/2;const rune2=add(new THREE.TorusGeometry(2.9,.025,6,64),gold,0,.22,0);rune2.rotation.x=Math.PI/2;root.userData.rune=rune;
-  new GLTFLoader().load("/Obsidiana-Arcana-/assets/models/Skeleton_Warrior.glb",gltf=>{const model=gltf.scene;model.updateMatrixWorld(true);const bounds=new THREE.Box3().setFromObject(model),size=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3()),scale=5.1/Math.max(size.y,.001);model.scale.setScalar(scale);model.position.set(-center.x*scale,-bounds.min.y*scale,-center.z*scale);model.traverse(n=>{if(n.isMesh){n.castShadow=true;n.receiveShadow=true;}});root.add(model);fallback.visible=false;if(gltf.animations.length){
+  new GLTFLoader().load("/Obsidiana-Arcana-/assets/models/Skeleton_Warrior.glb",gltf=>{const model=gltf.scene;model.updateMatrixWorld(true);const bounds=new THREE.Box3().setFromObject(model),size=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3()),scale=5.1/Math.max(size.y,.001);model.scale.setScalar(scale);model.position.set(-center.x*scale,-bounds.min.y*scale,-center.z*scale);model.traverse(n=>{if(n.isMesh){n.castShadow=true;n.receiveShadow=true;}});toonify(model,{outline:.04/scale});root.add(model);fallback.visible=false;if(gltf.animations.length){
     root.userData.mixer=new THREE.AnimationMixer(model);root.userData.actions={};
     const find=pattern=>gltf.animations.find(a=>pattern.test(a.name));
     for(const [name,pattern] of Object.entries({idle:/idle|breath/i,walk:/walk|move/i,attack:/attack|strike/i})) {const clip=find(pattern);if(clip)root.userData.actions[name]=root.userData.mixer.clipAction(clip);}
