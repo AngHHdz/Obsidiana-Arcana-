@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101611" />
+    <meta name="description" content="Obsidiana Arcana — RPG de acción 3D." />
+    <title>Obsidiana Arcana</title>
+  </head>
+  <body>
+    <div id="app">
+      <div id="game-root" aria-label="Mundo de juego"></div>
+      <div id="hud">
+        <header class="brand"><span class="sigil">✦</span><div><strong>OBSIDIANA ARCANA</strong><small>BOSQUE DE LAS RUINAS</small></div></header>
+        <section class="status-panel">
+          <div class="status-line"><span>VITALIDAD</span><b id="hp-value">100 / 100</b></div>
+          <div class="meter"><i id="hp-meter"></i></div>
+          <div class="status-line mana-line"><span>ÉTER</span><b id="mana-value">100 / 100</b></div>
+          <div class="meter mana"><i id="mana-meter"></i></div>
+        </section>
+        <div id="objective"><small>OBJETIVO ACTUAL</small><strong>Explora las ruinas antiguas</strong></div>
+        <div id="crosshair">+</div>
+        <div id="spellbar">
+          <div class="spell active"><kbd>1</kbd><span>Brasa</span></div>
+          <div class="spell"><kbd>2</kbd><span>Escarcha</span></div>
+          <div class="spell"><kbd>3</kbd><span>Rayo</span></div>
+          <div class="spell"><kbd>4</kbd><span>Éter</span></div>
+          <div class="spell"><kbd>5</kbd><span>Ruptura</span></div>
+          <div class="spell"><kbd>6</kbd><span>Curación</span></div>
+        </div>
+        <div id="help">WASD mover · Ratón mirar · Shift correr · Espacio esquivar · Clic lanzar · Esc liberar cursor</div>
+        <div id="toast" role="status"></div>
+        <div id="start-screen">
+          <div class="start-card"><div class="start-sigil">✦</div><p class="eyebrow">UNA REGIÓN DESPIERTA</p><h1>OBSIDiana<br>ARCANA</h1><p>Las ruinas han comenzado a despertar. Encuentra el origen de la corrupción.</p><button id="start-button">ENTRAR AL BOSQUE</button><small>WASD · RATÓN · 1–6 · ESPACIO</small></div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
