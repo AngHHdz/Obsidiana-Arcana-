@@ -1,202 +1,105 @@
 import * as THREE from "three";
 
-const SPELLS = [
-  { name: "Brasa", color: 0xff713b, cost: 8, damage: 22, speed: 42, radius: .34 },
-  { name: "Escarcha", color: 0x83e8ff, cost: 10, damage: 17, speed: 34, radius: .42 },
-  { name: "Rayo", color: 0xd8a6ff, cost: 16, damage: 34, speed: 62, radius: .2 },
-  { name: "Éter", color: 0x8dffc4, cost: 14, damage: 28, speed: 25, radius: .58 },
-  { name: "Ruptura", color: 0xffd36b, cost: 22, damage: 58, speed: 23, radius: .72 },
-  { name: "Curación", color: 0x83ff9b, cost: 18, damage: 0 }
+const SPELLS=[
+ {name:"Brasa",color:0xff713b,cost:8,damage:22,speed:42,radius:.34},
+ {name:"Escarcha",color:0x83e8ff,cost:10,damage:17,speed:34,radius:.42},
+ {name:"Rayo",color:0x9deaff,cost:16,damage:38,speed:62,radius:.2},
+ {name:"Éter",color:0x8dffc4,cost:14,damage:28,speed:25,radius:.58},
+ {name:"Ruptura",color:0xffd36b,cost:22,damage:58,speed:23,radius:.72},
+ {name:"Curación",color:0x83ff9b,cost:18,damage:0}
 ];
 
-export class CombatSystem {
-  constructor(scene, player) {
-    this.scene = scene;
-    this.player = player;
-    this.projectiles = [];
-    this.particles = [];
-    this.cooldowns = Array(6).fill(0);
-    this.enemyHp = 260;
-    this.enemyMaxHp = 260;
-    this.enemyAttack = 0;
-    this.enemy = this.createEnemy();
-    this.enemy.position.set(0, 0, -35);
-    scene.add(this.enemy);
-    this.onCast = e => {
-      if (e.button === 0 && document.pointerLockElement === this.player.canvas) this.cast();
-    };
-    this.onKeyCast = e => {
-      if (e.code === "KeyQ") this.cast();
-    };
-    window.addEventListener("mousedown", this.onCast);
-    window.addEventListener("keydown", this.onKeyCast);
-    this.updateBossBar();
+export class CombatSystem{
+ constructor(scene,player){
+  this.scene=scene;this.player=player;this.projectiles=[];this.particles=[];this.beams=[];this.cooldowns=Array(6).fill(0);
+  this.enemyHp=260;this.enemyMaxHp=260;this.enemyAttack=0;this.enemy=this.createEnemy();this.enemy.position.set(0,0,-35);scene.add(this.enemy);
+  this.onCast=e=>{if(e.button===0&&document.pointerLockElement===this.player.canvas)this.cast();};
+  this.onKeyCast=e=>{if(e.code==="KeyQ")this.cast();};
+  window.addEventListener("mousedown",this.onCast);window.addEventListener("keydown",this.onKeyCast);this.updateBossBar();
+ }
+ createEnemy(){
+  const root=new THREE.Group(),stone=new THREE.MeshStandardMaterial({color:0x343e40,roughness:.9,metalness:.08}),armor=new THREE.MeshStandardMaterial({color:0x68736a,roughness:.62,metalness:.18}),gold=new THREE.MeshStandardMaterial({color:0x9d8050,roughness:.4,metalness:.55}),glow=new THREE.MeshStandardMaterial({color:0xff633e,emissive:0xc82b14,emissiveIntensity:2.6});
+  const add=(geo,mat,x,y,z,sx=1,sy=1,sz=1)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.scale.set(sx,sy,sz);m.castShadow=true;m.receiveShadow=true;root.add(m);return m;};
+  add(new THREE.DodecahedronGeometry(1.45,1),stone,0,2.05,0,1.05,1.25,.9);add(new THREE.BoxGeometry(2.35,.55,1.25),armor,0,3.05,0);add(new THREE.SphereGeometry(.78,16,12),stone,0,3.85,.08,1,1.1,.9);
+  add(new THREE.ConeGeometry(.32,1.05,7),gold,-.48,4.5,-.03).rotation.z=-.42;add(new THREE.ConeGeometry(.32,1.05,7),gold,.48,4.5,-.03).rotation.z=.42;
+  for(const side of[-1,1]){add(new THREE.SphereGeometry(.16,12,10),glow,side*.3,3.95,.76);const arm=add(new THREE.DodecahedronGeometry(.68,0),armor,side*1.65,2.15,0,.8,1.45,.85);arm.rotation.z=side*.18;add(new THREE.CylinderGeometry(.35,.5,1.25,7),stone,side*.55,.65,0,.9,1,.9);add(new THREE.BoxGeometry(.52,.22,.65),gold,side*.56,.23,.12);for(let i=0;i<3;i++)add(new THREE.ConeGeometry(.13,.55,5),gold,side*(1.85+i*.12),1.35-i*.18,.22).rotation.z=side*.55;}
+  const rune=add(new THREE.TorusGeometry(2.5,.045,8,64),glow,0,1.1,0);rune.rotation.x=Math.PI/2;const rune2=add(new THREE.TorusGeometry(2.9,.025,6,64),gold,0,.22,0);rune2.rotation.x=Math.PI/2;root.userData.rune=rune;return root;
+ }
+ cast(){
+  const index=(this.player.selectedSpell||1)-1,spell=SPELLS[index];
+  if(this.cooldowns[index]>0||this.player.mana<spell.cost||this.player.hp<=0)return;
+  this.player.mana-=spell.cost;this.cooldowns[index]=[.35,.8,1.4,2.1,4.2,3.8][index];
+  if(index===5){this.player.hp=Math.min(100,this.player.hp+32);this.burst(this.player.root.position.clone().add(new THREE.Vector3(0,1.4,0)),spell.color,22,4);this.flash("VITALIDAD RESTAURADA",spell.color);return;}
+  if(index===2){this.castLightning(spell);return;}
+  const direction=new THREE.Vector3();this.player.camera.getWorldDirection(direction).normalize();
+  const origin=this.player.root.position.clone().add(new THREE.Vector3(0,1.8,0)).addScaledVector(direction,1.4);
+  const geometry=index===4?new THREE.IcosahedronGeometry(.85,1):new THREE.IcosahedronGeometry(spell.radius,1);
+  const material=new THREE.MeshStandardMaterial({color:spell.color,emissive:spell.color,emissiveIntensity:2.1,roughness:.22,metalness:.15});
+  const mesh=new THREE.Mesh(geometry,material);mesh.position.copy(origin);mesh.castShadow=true;this.scene.add(mesh);
+  const halo=new THREE.Mesh(new THREE.TorusGeometry(index===4?1.1:.48,.035,6,24),new THREE.MeshBasicMaterial({color:spell.color,transparent:true,opacity:.85}));
+  halo.position.copy(origin);halo.quaternion.copy(this.player.camera.quaternion);this.scene.add(halo);
+  this.projectiles.push({mesh,halo,velocity:direction.multiplyScalar(spell.speed),life:index===4?2.8:2.2,damage:spell.damage,color:spell.color,spell:index});
+  this.flash(spell.name.toUpperCase(),spell.color);
+ }
+
+ // Descarga continua de segmentos ramificados, desde la palma hasta el punto de impacto.
+ createLightningGeometry(start,end,seed=1){
+  const positions=[],direction=end.clone().sub(start),length=direction.length(),axis=direction.clone().normalize();
+  const basisA=new THREE.Vector3().crossVectors(axis,new THREE.Vector3(0,1,0));
+  if(basisA.lengthSq()<.01)basisA.set(1,0,0);basisA.normalize();
+  const basisB=new THREE.Vector3().crossVectors(axis,basisA).normalize();
+  let previous=start.clone();const steps=Math.max(12,Math.ceil(length/1.35)),points=[start.clone()];
+  for(let i=1;i<steps;i++){
+   const t=i/steps,spread=Math.sin(t*Math.PI)*(.22+length*.012),p=start.clone().lerp(end,t);
+   p.addScaledVector(basisA,(Math.random()-.5)*spread*2).addScaledVector(basisB,(Math.random()-.5)*spread*2);
+   points.push(p);
   }
-
-  createEnemy() {
-    const root = new THREE.Group();
-    const stone = new THREE.MeshStandardMaterial({ color: 0x343e40, roughness: .9, metalness: .08 });
-    const armor = new THREE.MeshStandardMaterial({ color: 0x68736a, roughness: .62, metalness: .18 });
-    const gold = new THREE.MeshStandardMaterial({ color: 0x9d8050, roughness: .4, metalness: .55 });
-    const glow = new THREE.MeshStandardMaterial({ color: 0xff633e, emissive: 0xc82b14, emissiveIntensity: 2.6 });
-    const add = (geo, mat, x, y, z, sx=1, sy=1, sz=1) => {
-      const m = new THREE.Mesh(geo, mat);
-      m.position.set(x,y,z); m.scale.set(sx,sy,sz); m.castShadow = true; m.receiveShadow = true; root.add(m); return m;
-    };
-    add(new THREE.DodecahedronGeometry(1.45, 1), stone, 0, 2.05, 0, 1.05, 1.25, .9);
-    add(new THREE.BoxGeometry(2.35,.55,1.25), armor, 0, 3.05, 0);
-    add(new THREE.SphereGeometry(.78,16,12), stone, 0, 3.85, .08, 1, 1.1, .9);
-    add(new THREE.ConeGeometry(.32,1.05,7), gold, -.48, 4.5, -.03).rotation.z = -.42;
-    add(new THREE.ConeGeometry(.32,1.05,7), gold, .48, 4.5, -.03).rotation.z = .42;
-    for (const side of [-1,1]) {
-      add(new THREE.SphereGeometry(.16,12,10), glow, side*.3, 3.95, .76);
-      const arm = add(new THREE.DodecahedronGeometry(.68,0), armor, side*1.65, 2.15, 0, .8,1.45,.85);
-      arm.rotation.z = side*.18;
-      add(new THREE.CylinderGeometry(.35,.5,1.25,7), stone, side*.55,.65,0,.9,1,.9);
-      add(new THREE.BoxGeometry(.52,.22,.65), gold, side*.56,.23,.12);
-      for (let i=0;i<3;i++) add(new THREE.ConeGeometry(.13,.55,5),gold,side*(1.85+i*.12),1.35-i*.18,.22).rotation.z = side*.55;
-    }
-    const rune = add(new THREE.TorusGeometry(2.5,.045,8,64), glow, 0, 1.1, 0);
-    rune.rotation.x = Math.PI/2;
-    const rune2 = add(new THREE.TorusGeometry(2.9,.025,6,64), gold, 0, .22, 0);
-    rune2.rotation.x = Math.PI/2;
-    root.userData.rune = rune;
-    return root;
+  points.push(end.clone());
+  for(let i=1;i<points.length;i++){positions.push(...points[i-1].toArray(),...points[i].toArray());}
+  // Ramificaciones laterales que nacen de los quiebres principales.
+  for(let i=3;i<steps-2;i+=3){
+   const base=points[i],side=(Math.random()-.5)*2,up=(Math.random()-.5)*2;
+   const tip=base.clone().addScaledVector(basisA,side*(.5+Math.random()*1.4)).addScaledVector(basisB,up*(.5+Math.random()*1.2)).addScaledVector(axis,(Math.random()-.5)*1.4);
+   const mid=base.clone().lerp(tip,.55).addScaledVector(basisA,(Math.random()-.5)*.45);
+   positions.push(...base.toArray(),...mid.toArray(),...mid.toArray(),...tip.toArray());
   }
-
-  cast() {
-    const index = (this.player.selectedSpell || 1) - 1;
-    const spell = SPELLS[index];
-    if (this.cooldowns[index] > 0 || this.player.mana < spell.cost || this.player.hp <= 0) return;
-    this.player.mana -= spell.cost;
-    this.cooldowns[index] = [0.35,0.8,1.4,2.1,4.2,3.8][index];
-
-    if (spell.name === "Curación") {
-      this.player.hp = Math.min(100, this.player.hp + 32);
-      this.burst(this.player.root.position.clone().add(new THREE.Vector3(0,1.4,0)), spell.color, 22, 4);
-      this.flash("VITALIDAD RESTAURADA", spell.color);
-      return;
-    }
-
-    const direction = new THREE.Vector3();
-    this.player.camera.getWorldDirection(direction).normalize();
-    const origin = this.player.root.position.clone().add(new THREE.Vector3(0,1.8,0)).addScaledVector(direction,1.4);
-    const geometry = index === 4 ? new THREE.IcosahedronGeometry(.85,1) : new THREE.IcosahedronGeometry(spell.radius,1);
-    const material = new THREE.MeshStandardMaterial({ color: spell.color, emissive: spell.color, emissiveIntensity: index===2?3.5:2.1, roughness:.22, metalness:.15 });
-    const mesh = new THREE.Mesh(geometry, material);
-    mesh.position.copy(origin); mesh.castShadow = true; this.scene.add(mesh);
-
-    const halo = new THREE.Mesh(new THREE.TorusGeometry(index===4?1.1:.48,.035,6,24), new THREE.MeshBasicMaterial({color:spell.color,transparent:true,opacity:.85}));
-    halo.position.copy(origin); halo.quaternion.copy(this.player.camera.quaternion); this.scene.add(halo);
-
-    this.projectiles.push({
-      mesh, halo, velocity: direction.multiplyScalar(spell.speed), life: index===4?2.8:2.2,
-      damage: spell.damage, color: spell.color, spell:index, trail: []
-    });
-    this.flash(spell.name.toUpperCase(), spell.color);
+  const geo=new THREE.BufferGeometry();geo.setAttribute("position",new THREE.Float32BufferAttribute(positions,3));return geo;
+ }
+ castLightning(spell){
+  const direction=new THREE.Vector3();this.player.camera.getWorldDirection(direction).normalize();
+  const origin=new THREE.Vector3();this.player.castHand.getWorldPosition(origin);
+  const maxRange=42;let end=origin.clone().addScaledVector(direction,maxRange),hit=false;
+  if(this.enemyHp>0){
+   const center=this.enemy.position.clone().add(new THREE.Vector3(0,2.25,0)),along=center.clone().sub(origin).dot(direction);
+   const closest=origin.clone().addScaledVector(direction,THREE.MathUtils.clamp(along,0,maxRange));
+   if(along>0&&along<maxRange&&center.distanceTo(closest)<3.2){end=center;hit=true;}
   }
-
-  burst(position, color, count=12, power=3) {
-    for (let i=0;i<count;i++) {
-      const mesh = new THREE.Mesh(new THREE.IcosahedronGeometry(.055+Math.random()*.07,0),
-        new THREE.MeshBasicMaterial({color,transparent:true}));
-      mesh.position.copy(position);
-      this.scene.add(mesh);
-      const v = new THREE.Vector3(Math.random()-.5,Math.random()-.2,Math.random()-.5).normalize().multiplyScalar(power*(.35+Math.random()));
-      this.particles.push({mesh,velocity:v,life:.45+Math.random()*.45,max:.9});
-    }
-  }
-
-  hitEnemy(projectile) {
-    if (this.enemyHp <= 0) return;
-    const target = this.enemy.position.clone().add(new THREE.Vector3(0,2.1,0));
-    const distance = projectile.mesh.position.distanceTo(target);
-    if (distance > 2.65) return false;
-    this.enemyHp = Math.max(0,this.enemyHp-projectile.damage);
-    if (projectile.spell===1) this.enemy.userData.frozenUntil = 1.2;
-    this.burst(target,projectile.color,projectile.spell===4?38:18,projectile.spell===4?7:4);
-    this.enemy.scale.setScalar(1.08);
-    this.updateBossBar();
-    if (this.enemyHp <= 0) {
-      this.scene.remove(this.enemy);
-      document.querySelector("#objective strong").textContent = "Guardián derrotado · Santuario liberado";
-      this.flash("GUARDIÁN DERROTADO",0xffd36b);
-    }
-    return true;
-  }
-
-  updateBossBar() {
-    const ratio = Math.max(0,this.enemyHp/this.enemyMaxHp);
-    const meter = document.querySelector("#boss-meter");
-    const value = document.querySelector("#boss-value");
-    if (meter) meter.style.width = (ratio*100)+"%";
-    if (value) value.textContent = Math.ceil(ratio*100)+"%";
-  }
-
-  flash(text,color) {
-    const el = document.querySelector("#toast");
-    if (!el) return;
-    el.textContent = text;
-    el.style.color = "#"+color.toString(16).padStart(6,"0");
-    el.classList.add("show");
-    clearTimeout(this.toastTimer);
-    this.toastTimer = setTimeout(() => el.classList.remove("show"), 850);
-  }
-
-  update(dt) {
-    this.cooldowns = this.cooldowns.map(v=>Math.max(0,v-dt));
-    if (this.enemyHp > 0) {
-      this.enemy.userData.rune.rotation.z += dt*.55;
-      this.enemy.rotation.y = Math.sin(performance.now()*.0005)*.16;
-      this.enemy.scale.lerp(new THREE.Vector3(1,1,1),Math.min(1,dt*8));
-      const delta = this.player.root.position.clone().sub(this.enemy.position);
-      const distance = delta.length();
-      if (distance > 5.2) {
-        delta.y = 0; delta.normalize();
-        this.enemy.position.addScaledVector(delta,Math.min(distance-5.2,dt*1.7));
-      } else {
-        this.enemyAttack -= dt;
-        if (this.enemyAttack <= 0) {
-          this.enemyAttack = 1.15;
-          this.player.hp = Math.max(0,this.player.hp-8);
-          this.burst(this.player.root.position.clone().add(new THREE.Vector3(0,1,0)),0xff6a48,9,2.5);
-        }
-      }
-    }
-
-    for (let i=this.projectiles.length-1;i>=0;i--) {
-      const p=this.projectiles[i];
-      p.mesh.position.addScaledVector(p.velocity,dt);
-      p.halo.position.copy(p.mesh.position);
-      p.halo.rotation.z += dt*4;
-      p.life -= dt;
-      p.trail.push(p.mesh.position.clone());
-      if (p.trail.length>4) p.trail.shift();
-      if (this.enemyHp>0 && this.hitEnemy(p)) {
-        this.scene.remove(p.mesh,p.halo);
-        p.mesh.geometry.dispose(); p.mesh.material.dispose(); p.halo.geometry.dispose(); p.halo.material.dispose();
-        this.projectiles.splice(i,1);
-        continue;
-      }
-      if (p.life<=0) {
-        this.scene.remove(p.mesh,p.halo);
-        p.mesh.geometry.dispose(); p.mesh.material.dispose(); p.halo.geometry.dispose(); p.halo.material.dispose();
-        this.projectiles.splice(i,1);
-      }
-    }
-
-    for (let i=this.particles.length-1;i>=0;i--) {
-      const p=this.particles[i];
-      p.mesh.position.addScaledVector(p.velocity,dt);
-      p.velocity.multiplyScalar(Math.max(0,1-dt*2.8));
-      p.life-=dt; p.mesh.scale.multiplyScalar(Math.max(0,1-dt*1.8));
-      if (p.life<=0) { this.scene.remove(p.mesh); p.mesh.geometry.dispose(); p.mesh.material.dispose(); this.particles.splice(i,1); }
-    }
-  }
-
-  dispose() {
-    window.removeEventListener("mousedown",this.onCast);
-    window.removeEventListener("keydown",this.onKeyCast);
-    clearTimeout(this.toastTimer);
-  }
+  const outerGeo=this.createLightningGeometry(origin,end),coreGeo=this.createLightningGeometry(origin,end);
+  const outer=new THREE.LineSegments(outerGeo,new THREE.LineBasicMaterial({color:0x36bfff,transparent:true,opacity:.8,blending:THREE.AdditiveBlending,depthWrite:false}));
+  const core=new THREE.LineSegments(coreGeo,new THREE.LineBasicMaterial({color:0xf4ffff,transparent:true,opacity:1,blending:THREE.AdditiveBlending,depthWrite:false}));
+  outer.scale.set(1.015,1.015,1.015);this.scene.add(outer,core);
+  const flash=new THREE.PointLight(0x54cfff,5,12,2);flash.position.copy(end);this.scene.add(flash);
+  this.beams.push({outer,core,flash,life:.24,max:.24,hit,damage:spell.damage,end:end.clone()});
+  if(hit){this.enemyHp=Math.max(0,this.enemyHp-spell.damage);this.burst(end,spell.color,30,5);this.enemy.scale.setScalar(1.08);this.updateBossBar();if(this.enemyHp<=0)this.defeatEnemy();}
+  this.flash("DESCARGA ELÉCTRICA",spell.color);
+ }
+ burst(position,color,count=12,power=3){
+  for(let i=0;i<count;i++){const mesh=new THREE.Mesh(new THREE.IcosahedronGeometry(.055+Math.random()*.07,0),new THREE.MeshBasicMaterial({color,transparent:true}));mesh.position.copy(position);this.scene.add(mesh);const velocity=new THREE.Vector3(Math.random()-.5,Math.random()-.2,Math.random()-.5).normalize().multiplyScalar(power*(.35+Math.random()));this.particles.push({mesh,velocity,life:.45+Math.random()*.45});}
+ }
+ hitEnemy(projectile){
+  if(this.enemyHp<=0)return false;const target=this.enemy.position.clone().add(new THREE.Vector3(0,2.1,0));if(projectile.mesh.position.distanceTo(target)>2.65)return false;
+  this.enemyHp=Math.max(0,this.enemyHp-projectile.damage);this.burst(target,projectile.color,projectile.spell===4?38:18,projectile.spell===4?7:4);this.enemy.scale.setScalar(1.08);this.updateBossBar();if(this.enemyHp<=0)this.defeatEnemy();return true;
+ }
+ defeatEnemy(){this.scene.remove(this.enemy);document.querySelector("#objective strong").textContent="Guardián derrotado · Santuario liberado";this.flash("GUARDIÁN DERROTADO",0xffd36b);}
+ updateBossBar(){const ratio=Math.max(0,this.enemyHp/this.enemyMaxHp),meter=document.querySelector("#boss-meter"),value=document.querySelector("#boss-value");if(meter)meter.style.width=(ratio*100)+"%";if(value)value.textContent=Math.ceil(ratio*100)+"%";}
+ flash(text,color){const el=document.querySelector("#toast");if(!el)return;el.textContent=text;el.style.color="#"+color.toString(16).padStart(6,"0");el.classList.add("show");clearTimeout(this.toastTimer);this.toastTimer=setTimeout(()=>el.classList.remove("show"),850);}
+ update(dt){
+  this.cooldowns=this.cooldowns.map(v=>Math.max(0,v-dt));
+  if(this.enemyHp>0){this.enemy.userData.rune.rotation.z+=dt*.55;this.enemy.rotation.y=Math.sin(performance.now()*.0005)*.16;this.enemy.scale.lerp(new THREE.Vector3(1,1,1),Math.min(1,dt*8));const delta=this.player.root.position.clone().sub(this.enemy.position),distance=delta.length();if(distance>5.2){delta.y=0;delta.normalize();this.enemy.position.addScaledVector(delta,Math.min(distance-5.2,dt*1.7));}else{this.enemyAttack-=dt;if(this.enemyAttack<=0){this.enemyAttack=1.15;this.player.hp=Math.max(0,this.player.hp-8);this.burst(this.player.root.position.clone().add(new THREE.Vector3(0,1,0)),0xff6a48,9,2.5);}}}
+  for(let i=this.projectiles.length-1;i>=0;i--){const p=this.projectiles[i];p.mesh.position.addScaledVector(p.velocity,dt);p.halo.position.copy(p.mesh.position);p.halo.rotation.z+=dt*4;p.life-=dt;if(this.enemyHp>0&&this.hitEnemy(p)){this.removeProjectile(p);this.projectiles.splice(i,1);continue;}if(p.life<=0){this.removeProjectile(p);this.projectiles.splice(i,1);}}
+  for(let i=this.beams.length-1;i>=0;i--){const b=this.beams[i];b.life-=dt;const opacity=Math.max(0,b.life/b.max);b.outer.material.opacity=.82*opacity;b.core.material.opacity=opacity;b.flash.intensity=5*opacity;if(b.life<=0){this.scene.remove(b.outer,b.core,b.flash);b.outer.geometry.dispose();b.core.geometry.dispose();b.outer.material.dispose();b.core.material.dispose();b.flash.dispose();this.beams.splice(i,1);}}
+  for(let i=this.particles.length-1;i>=0;i--){const p=this.particles[i];p.mesh.position.addScaledVector(p.velocity,dt);p.velocity.multiplyScalar(Math.max(0,1-dt*2.8));p.life-=dt;p.mesh.scale.multiplyScalar(Math.max(0,1-dt*1.8));if(p.life<=0){this.scene.remove(p.mesh);p.mesh.geometry.dispose();p.mesh.material.dispose();this.particles.splice(i,1);}}
+ }
+ removeProjectile(p){this.scene.remove(p.mesh,p.halo);p.mesh.geometry.dispose();p.mesh.material.dispose();p.halo.geometry.dispose();p.halo.material.dispose();}
+ dispose(){window.removeEventListener("mousedown",this.onCast);window.removeEventListener("keydown",this.onKeyCast);clearTimeout(this.toastTimer);for(const p of this.projectiles)this.removeProjectile(p);for(const b of this.beams){this.scene.remove(b.outer,b.core,b.flash);b.outer.geometry.dispose();b.core.geometry.dispose();b.outer.material.dispose();b.core.material.dispose();b.flash.dispose();}}
 }
