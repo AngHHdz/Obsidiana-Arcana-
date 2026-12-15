@@ -33,7 +33,7 @@
 .start-sigil{font-size:42px;color:#d7c28a;text-shadow:0 0 25px #e5c66a88}.eyebrow{font-size:8px;letter-spacing:4px;color:#cdbb84}
 .start-card h1{font:700 clamp(30px,7vw,42px)/1.08 Cinzel,serif;letter-spacing:5px;margin:15px 0 18px;color:#f0e7d0;text-shadow:0 4px 24px #000}
 .start-card p:not(.eyebrow){font-size:12px;line-height:1.8;color:#c7cbbf}.start-card button{margin:22px 0 16px;padding:15px 26px;background:linear-gradient(110deg,#9b824d,#d9c184);border:1px solid #f0d99c;color:#151911;font:800 10px Manrope;letter-spacing:2px;cursor:pointer;box-shadow:0 7px 26px #b99b4b33}
-.start-card button:hover{filter:brightness(1.12);transform:translateY(-1px)}.start-card small{display:block;color:#aeb6a8;font-size:8px;letter-spacing:2px}.hidden{display:none!important}
+.start-card button:hover{filter:brightness(1.12);transform:translateY(-1px)}.start-card small{display:block;color:#aeb6a8;font-size:8px;letter-spacing:2px}#start-message{min-height:14px;margin:0 0 10px;color:#d8c78f;font-size:10px;line-height:1.5}.hidden{display:none!important}
 @media(max-width:650px){.brand{top:13px;left:13px}.brand strong{font-size:11px;letter-spacing:1.5px}.brand small{font-size:7px}.sigil{font-size:25px}.status-panel{top:61px;left:12px;width:185px;padding:9px 11px}.status-line{font-size:7px}.status-line b{font-size:8px}#objective{top:14px;right:12px;max-width:135px}#objective strong{font-size:10px}#boss-panel{top:100px;width:min(280px,70vw)}.spell{width:49px;height:51px;gap:3px}.spell kbd{font-size:13px}.spell span{font-size:7px;letter-spacing:.5px}#spellbar{bottom:34px;gap:3px}#help{font-size:7px;bottom:9px;letter-spacing:.3px}.start-card{padding:30px 22px}}
 @media(max-height:500px){.status-panel{top:65px}.spell{height:45px}.spell span{display:none}#spellbar{bottom:8px}#help{display:none}}
 
@@ -67,7 +67,7 @@
       <div class="start-sigil">✧</div><p class="eyebrow">UN REINO OLVIDADO DESPIERTA</p>
       <h1>OBSIDiana<br>ARCANA</h1>
       <p>Adéntrate en las ruinas, domina seis disciplinas arcanas y enfrenta al guardián que protege el santuario.</p>
-      <button id="start-button" type="button">ENTRAR AL UMBRAL</button><small>PROTOTIPO DE PRUEBAS · VERSIÓN 0.2</small>
+      <button id="start-button" type="button">ENTRAR AL UMBRAL</button><p id="start-message" role="status" aria-live="polite"></p><small>PROTOTIPO DE PRUEBAS · VERSIÓN 0.2</small>
     </div></section>
   </main>
   <script type="module" src="./src/main.js"></script>
