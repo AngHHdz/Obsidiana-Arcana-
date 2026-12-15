@@ -1,10 +1,11 @@
 import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 
 const material=(color,roughness=.72,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
 
 export class Player {
   constructor(scene,camera,canvas){
-    this.scene=scene;this.camera=camera;this.canvas=canvas;this.root=new THREE.Group();scene.add(this.root);
+    this.scene=scene;this.camera=camera;this.canvas=canvas;this.root=new THREE.Group();scene.add(this.root);this.visual=new THREE.Group();this.root.add(this.visual);
     const robeMat=material(0x202b43,.88),trimMat=material(0xb59a5c,.42,.35),darkMat=material(0x101522,.8),skinMat=material(0xb98262,.85);
     const glowMat=new THREE.MeshStandardMaterial({color:0x9ff8ed,emissive:0x28b8ad,emissiveIntensity:2.4,roughness:.22,metalness:.15});
     this.robe=new THREE.Mesh(new THREE.CapsuleGeometry(.58,1.22,5,16),robeMat);this.robe.position.y=1.18;this.robe.castShadow=true;this.root.add(this.robe);
@@ -34,6 +35,17 @@ export class Player {
     this.onSpellClick=e=>{const button=e.target.closest("[data-spell]");if(button)this.selectSpell(Number(button.dataset.spell));};
     window.addEventListener("keydown",this.onKeyDown,{passive:false});window.addEventListener("keyup",this.onKeyUp);document.addEventListener("mousemove",this.onMouse);canvas.addEventListener("click",this.onClick);document.querySelector("#spellbar")?.addEventListener("click",this.onSpellClick);
     this.camera.position.set(0,5,9);
+    this.loadMageModel();
+  }
+  loadMageModel(){
+    const loader=new GLTFLoader();
+    loader.load("/assets/models/Mage.glb",gltf=>{
+      const model=gltf.scene;model.updateMatrixWorld(true);const bounds=new THREE.Box3().setFromObject(model),size=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3());
+      const scale=2.85/Math.max(size.y,.001);model.scale.setScalar(scale);model.position.set(-center.x*scale,-bounds.min.y*scale,-center.z*scale);
+      model.traverse(node=>{if(node.isMesh){node.castShadow=true;node.receiveShadow=true;node.frustumCulled=true;}});
+      this.root.add(model);this.visual.visible=false;
+      if(gltf.animations.length){this.modelMixer=new THREE.AnimationMixer(model);const idle=gltf.animations.find(a=>/idle/i.test(a.name))||gltf.animations[0];this.modelAction=this.modelMixer.clipAction(idle);this.modelAction.play();}
+    },undefined,error=>console.warn("No se pudo cargar Mage.glb; se mantiene el modelo alternativo.",error));
   }
   selectSpell(index){if(index<1||index>6)return;this.selectedSpell=index;document.querySelectorAll(".spell").forEach((el,i)=>el.classList.toggle("active",i+1===index));}
   update(dt){
@@ -45,6 +57,7 @@ export class Player {
     this.velocityY-=18*dt;this.root.position.y+=this.velocityY*dt;if(this.root.position.y<=0){this.root.position.y=0;this.velocityY=0;this.grounded=true;}
     this.root.position.x=THREE.MathUtils.clamp(this.root.position.x,-108,108);this.root.position.z=THREE.MathUtils.clamp(this.root.position.z,-108,108);
     const bob=moving&&this.grounded?Math.sin(this.walkTime)*.045:0;this.robe.position.y=1.18+bob;this.cape.rotation.x=-.16+(moving?Math.sin(this.walkTime*.5)*.07:0);this.staffGroup.rotation.z=-.12+(moving?Math.sin(this.walkTime)*.045:0);this.orb.rotation.y+=dt*1.8;this.orb.scale.setScalar(1+Math.sin(performance.now()*.004)*.08);
+    if(this.modelMixer)this.modelMixer.update(dt);
     const target=this.root.position.clone().add(new THREE.Vector3(0,2,0)),offset=new THREE.Vector3(Math.sin(this.yaw)*8,3.3-this.pitch*5,Math.cos(this.yaw)*8);
     this.camera.position.lerp(target.clone().add(offset),1-Math.exp(-7*dt));this.camera.lookAt(target);this.mana=Math.min(100,this.mana+5*dt);
   }
