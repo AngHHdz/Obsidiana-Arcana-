@@ -53,7 +53,7 @@ function organicGeometry(radius=1,detail=2,seed=1){
 }
 function makeMountain(radius,height,seed){
   // Malla por anillos con crestas desiguales y cimas desplazadas: evita el cono repetido.
-  const radial=32,levels=14,positions=[],indices=[],colors=[];
+  const radial=40,levels=18,positions=[],indices=[],colors=[];
   const tint=new THREE.Color();
   for(let iy=0;iy<=levels;iy++){
     const t=iy/levels,profile=Math.pow(Math.max(0,1-t),.72);
@@ -109,7 +109,7 @@ export function createRegion(scene){
   rockMat.normalMap=loadPbrTexture("rock_face","nor_gl",2);rockMat.normalScale.set(.72,.72);
   rockMat.roughnessMap=loadPbrTexture("rock_face","rough",2);rockMat.needsUpdate=true;
   const trunkGeo=new THREE.CylinderGeometry(.25,.52,5.8,9,4),branchGeo=new THREE.CylinderGeometry(.09,.18,2.8,7,2);
-  const crownGeo=organicGeometry(1,2,13),trunks=new THREE.InstancedMesh(trunkGeo,bark,260),crownsA=new THREE.InstancedMesh(crownGeo,leafA,260),crownsB=new THREE.InstancedMesh(crownGeo,leafB,260),crownsC=new THREE.InstancedMesh(crownGeo,leafC,260);
+  const crownGeo=organicGeometry(1,3,13),trunks=new THREE.InstancedMesh(trunkGeo,bark,260),crownsA=new THREE.InstancedMesh(crownGeo,leafA,260),crownsB=new THREE.InstancedMesh(crownGeo,leafB,260),crownsC=new THREE.InstancedMesh(crownGeo,leafC,260);
   const dummy=new THREE.Object3D();let treeCount=0;
   for(let x=-112;x<=112;x+=8.5)for(let z=-112;z<=112;z+=9.5){
     if(Math.hypot(x,z)<23||Math.abs(x)<11||Math.abs(z)<9||Math.random()<.48||treeCount>=260)continue;
@@ -139,10 +139,14 @@ export function createRegion(scene){
 
   // Montañas erosionadas de silueta irregular, en lugar de conos idénticos.
   for(let i=0;i<42;i++){
-    const a=i/42*Math.PI*2,r=116+Math.random()*10,h=22+Math.random()*34,w=9+Math.random()*11;
-    const mountainMat=new THREE.MeshStandardMaterial({color:new THREE.Color().setHSL(.19+Math.random()*.035,.16,.58+Math.random()*.08),map:rockMat.map,normalMap:rockMat.normalMap,roughnessMap:rockMat.roughnessMap,normalScale:new THREE.Vector2(.8,.8),roughness:1,vertexColors:true});
+    const a=i/42*Math.PI*2,r=119+Math.random()*12,h=20+Math.random()*24,w=10+Math.random()*10;
+    const mountainMat=new THREE.MeshStandardMaterial({color:new THREE.Color().setHSL(.19+Math.random()*.035,.16,.52+Math.random()*.07),map:rockMat.map,normalMap:rockMat.normalMap,roughnessMap:rockMat.roughnessMap,normalScale:new THREE.Vector2(.8,.8),roughness:1,vertexColors:true});
     const mesh=new THREE.Mesh(makeMountain(w,h,i*2.31),mountainMat);
-    const x=Math.cos(a)*r,z=Math.sin(a)*r;mesh.position.set(x,terrainHeight(x,z)+h*.47,z);mesh.rotation.y=Math.random()*6;mesh.rotation.z=(Math.random()-.5)*.12;mesh.castShadow=true;mesh.receiveShadow=true;group.add(mesh);
+    const x=Math.cos(a)*r,z=Math.sin(a)*r;
+    // El anillo inferior se entierra ligeramente en el terreno: evita montañas flotantes.
+    mesh.position.set(x,terrainHeight(x,z)-1.6,z);
+    mesh.rotation.y=Math.random()*6;mesh.rotation.z=(Math.random()-.5)*.08;
+    mesh.castShadow=true;mesh.receiveShadow=true;group.add(mesh);
   }
 
   // Sendero de tierra apisonada con bordes irregulares y piedras sueltas.
