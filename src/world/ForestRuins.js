@@ -18,6 +18,18 @@ function loadPbrTexture(asset,map,repeat=8,colorSpace=THREE.NoColorSpace){
   texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.repeat.set(repeat,repeat);texture.anisotropy=4;texture.colorSpace=colorSpace;
   return texture;
 }
+function makeLeafTexture(){
+  const canvas=document.createElement("canvas");canvas.width=canvas.height=256;const ctx=canvas.getContext("2d");
+  ctx.fillStyle="#203d2b";ctx.fillRect(0,0,256,256);
+  for(let i=0;i<1700;i++){
+    const x=Math.random()*256,y=Math.random()*256,w=3+Math.random()*9,h=2+Math.random()*5;
+    ctx.save();ctx.translate(x,y);ctx.rotate(Math.random()*Math.PI);
+    ctx.fillStyle=["#294d32","#315b39","#3d6840","#496f43","#1c3828"][(Math.random()*5)|0];
+    ctx.beginPath();ctx.ellipse(0,0,w,h,0,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle="rgba(157,178,105,.22)";ctx.lineWidth=.55;ctx.beginPath();ctx.moveTo(-w*.7,0);ctx.lineTo(w*.7,0);ctx.stroke();ctx.restore();
+  }
+  const tex=new THREE.CanvasTexture(canvas);tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=4;return tex;
+}
 function makeGroundTexture(){
   const canvas=document.createElement("canvas");canvas.width=canvas.height=512;
   const ctx=canvas.getContext("2d");ctx.fillStyle="#555b42";ctx.fillRect(0,0,512,512);
@@ -85,7 +97,9 @@ export function createRegion(scene){
   }
   ground.geometry.setAttribute("color",new THREE.Float32BufferAttribute(colors,3));ground.geometry.computeVertexNormals();ground.material.vertexColors=true;group.add(ground);
 
-  const bark=mat(0x8a7354),barkLight=mat(0x73573a),leafA=mat(0x244735,.98),leafB=mat(0x31563b,.98),leafC=mat(0x3d6344,.98),rockMat=mat(0x77766a,.96);
+  const bark=mat(0x8a7354),barkLight=mat(0x73573a),leafA=mat(0xffffff,.98),leafB=mat(0xffffff,.98),leafC=mat(0xffffff,.98),rockMat=mat(0x77766a,.96);
+  const leafTexture=makeLeafTexture();leafTexture.repeat.set(2,2);
+  for(const foliage of[leafA,leafB,leafC]){foliage.map=leafTexture;foliage.color.setHex(foliage===leafA?0xb6c49a:foliage===leafB?0x9eae83:0xc0c99a);foliage.needsUpdate=true;}
   // Corteza fotogramétrica CC0 de Poly Haven.
   bark.map=loadPbrTexture("bark_brown_01","diff",2,THREE.SRGBColorSpace);
   bark.normalMap=loadPbrTexture("bark_brown_01","nor_gl",2);bark.normalScale.set(.65,.65);
@@ -126,7 +140,7 @@ export function createRegion(scene){
   // Montañas erosionadas de silueta irregular, en lugar de conos idénticos.
   for(let i=0;i<42;i++){
     const a=i/42*Math.PI*2,r=116+Math.random()*10,h=22+Math.random()*34,w=9+Math.random()*11;
-    const mountainMat=new THREE.MeshStandardMaterial({color:new THREE.Color().setHSL(.19+Math.random()*.035,.16,.58+Math.random()*.08),map:rockMat.map,normalMap:rockMat.normalMap,roughnessMap:rockMat.roughnessMap,normalScale:new THREE.Vector2(.8,.8),roughness:1});
+    const mountainMat=new THREE.MeshStandardMaterial({color:new THREE.Color().setHSL(.19+Math.random()*.035,.16,.58+Math.random()*.08),map:rockMat.map,normalMap:rockMat.normalMap,roughnessMap:rockMat.roughnessMap,normalScale:new THREE.Vector2(.8,.8),roughness:1,vertexColors:true});
     const mesh=new THREE.Mesh(makeMountain(w,h,i*2.31),mountainMat);
     const x=Math.cos(a)*r,z=Math.sin(a)*r;mesh.position.set(x,terrainHeight(x,z)+h*.47,z);mesh.rotation.y=Math.random()*6;mesh.rotation.z=(Math.random()-.5)*.12;mesh.castShadow=true;mesh.receiveShadow=true;group.add(mesh);
   }
