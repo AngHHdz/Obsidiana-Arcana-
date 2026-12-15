@@ -78,10 +78,10 @@ export class CombatSystem{
    const closest=origin.clone().addScaledVector(direction,THREE.MathUtils.clamp(along,0,maxRange));
    if(along>0&&along<maxRange&&center.distanceTo(closest)<3.2){end=center;hit=true;}
   }
-  const outerGeo=this.createLightningGeometry(origin,end),coreGeo=this.createLightningGeometry(origin,end);
+  const outerGeo=this.createLightningGeometry(origin,end),coreGeo=outerGeo.clone();
   const outer=new THREE.LineSegments(outerGeo,new THREE.LineBasicMaterial({color:0x36bfff,transparent:true,opacity:.8,blending:THREE.AdditiveBlending,depthWrite:false}));
   const core=new THREE.LineSegments(coreGeo,new THREE.LineBasicMaterial({color:0xf4ffff,transparent:true,opacity:1,blending:THREE.AdditiveBlending,depthWrite:false}));
-  outer.scale.set(1.015,1.015,1.015);this.scene.add(outer,core);
+  this.scene.add(outer,core);
   const flash=new THREE.PointLight(0x54cfff,5,12,2);flash.position.copy(end);this.scene.add(flash);
   this.beams.push({outer,core,flash,life:.24,max:.24,hit,damage:spell.damage,end:end.clone()});
   if(hit){this.enemyHp=Math.max(0,this.enemyHp-spell.damage);this.burst(end,spell.color,30,5);this.enemy.scale.setScalar(1.08);this.updateBossBar();if(this.enemyHp<=0)this.defeatEnemy();}
