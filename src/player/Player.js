@@ -8,19 +8,19 @@ export class Player {
     this.scene=scene;this.camera=camera;this.canvas=canvas;this.root=new THREE.Group();scene.add(this.root);this.visual=new THREE.Group();this.root.add(this.visual);
     const robeMat=material(0x202b43,.88),trimMat=material(0xb59a5c,.42,.35),darkMat=material(0x101522,.8),skinMat=material(0xb98262,.85);
     const glowMat=new THREE.MeshStandardMaterial({color:0x9ff8ed,emissive:0x28b8ad,emissiveIntensity:2.4,roughness:.22,metalness:.15});
-    this.robe=new THREE.Mesh(new THREE.CapsuleGeometry(.58,1.22,5,16),robeMat);this.robe.position.y=1.18;this.robe.castShadow=true;this.root.add(this.robe);
-    const hem=new THREE.Mesh(new THREE.CylinderGeometry(.78,.9,.24,16),darkMat);hem.position.y=.35;hem.castShadow=true;this.root.add(hem);
-    const belt=new THREE.Mesh(new THREE.TorusGeometry(.59,.055,8,32),trimMat);belt.rotation.x=Math.PI/2;belt.position.y=1.02;this.root.add(belt);
-    this.cape=new THREE.Mesh(new THREE.ConeGeometry(.82,1.8,12,2,true),darkMat);this.cape.position.set(0,1.35,-.43);this.cape.rotation.x=-.16;this.cape.castShadow=true;this.root.add(this.cape);
-    const hood=new THREE.Mesh(new THREE.SphereGeometry(.47,20,16),darkMat);hood.scale.set(1,1.12,.95);hood.position.y=2.3;hood.castShadow=true;this.root.add(hood);
-    const face=new THREE.Mesh(new THREE.SphereGeometry(.29,18,14),skinMat);face.scale.set(.9,.85,.72);face.position.set(0,2.25,.32);this.root.add(face);
-    const hoodFront=new THREE.Mesh(new THREE.ConeGeometry(.42,.65,10),darkMat);hoodFront.position.set(0,2.58,.22);hoodFront.rotation.x=.42;this.root.add(hoodFront);
+    this.robe=new THREE.Mesh(new THREE.CapsuleGeometry(.58,1.22,5,16),robeMat);this.robe.position.y=1.18;this.robe.castShadow=true;this.visual.add(this.robe);
+    const hem=new THREE.Mesh(new THREE.CylinderGeometry(.78,.9,.24,16),darkMat);hem.position.y=.35;hem.castShadow=true;this.visual.add(hem);
+    const belt=new THREE.Mesh(new THREE.TorusGeometry(.59,.055,8,32),trimMat);belt.rotation.x=Math.PI/2;belt.position.y=1.02;this.visual.add(belt);
+    this.cape=new THREE.Mesh(new THREE.ConeGeometry(.82,1.8,12,2,true),darkMat);this.cape.position.set(0,1.35,-.43);this.cape.rotation.x=-.16;this.cape.castShadow=true;this.visual.add(this.cape);
+    const hood=new THREE.Mesh(new THREE.SphereGeometry(.47,20,16),darkMat);hood.scale.set(1,1.12,.95);hood.position.y=2.3;hood.castShadow=true;this.visual.add(hood);
+    const face=new THREE.Mesh(new THREE.SphereGeometry(.29,18,14),skinMat);face.scale.set(.9,.85,.72);face.position.set(0,2.25,.32);this.visual.add(face);
+    const hoodFront=new THREE.Mesh(new THREE.ConeGeometry(.42,.65,10),darkMat);hoodFront.position.set(0,2.58,.22);hoodFront.rotation.x=.42;this.visual.add(hoodFront);
     for(const side of[-1,1]){
-      const pauldron=new THREE.Mesh(new THREE.SphereGeometry(.27,16,12),trimMat);pauldron.scale.set(1.2,.62,1);pauldron.position.set(side*.53,1.83,0);pauldron.castShadow=true;this.root.add(pauldron);
-      const arm=new THREE.Mesh(new THREE.CapsuleGeometry(.13,.58,4,8),robeMat);arm.position.set(side*.72,1.48,.05);arm.rotation.z=side*-.25;arm.castShadow=true;this.root.add(arm);
-      const hand=new THREE.Mesh(new THREE.SphereGeometry(.15,12,10),skinMat);hand.position.set(side*.82,1.13,.15);this.root.add(hand);
+      const pauldron=new THREE.Mesh(new THREE.SphereGeometry(.27,16,12),trimMat);pauldron.scale.set(1.2,.62,1);pauldron.position.set(side*.53,1.83,0);pauldron.castShadow=true;this.visual.add(pauldron);
+      const arm=new THREE.Mesh(new THREE.CapsuleGeometry(.13,.58,4,8),robeMat);arm.position.set(side*.72,1.48,.05);arm.rotation.z=side*-.25;arm.castShadow=true;this.visual.add(arm);
+      const hand=new THREE.Mesh(new THREE.SphereGeometry(.15,12,10),skinMat);hand.position.set(side*.82,1.13,.15);this.visual.add(hand);
     }
-    const staffGroup=new THREE.Group();staffGroup.position.set(.73,1.1,.12);staffGroup.rotation.z=-.12;this.root.add(staffGroup);
+    const staffGroup=new THREE.Group();staffGroup.position.set(.73,1.1,.12);staffGroup.rotation.z=-.12;this.visual.add(staffGroup);
     const staff=new THREE.Mesh(new THREE.CylinderGeometry(.045,.075,2.45,10),material(0x795331,.48));staff.position.y=.5;staff.castShadow=true;staffGroup.add(staff);
     const ring=new THREE.Mesh(new THREE.TorusGeometry(.27,.045,8,28),trimMat);ring.position.y=1.72;ring.rotation.x=Math.PI/2;staffGroup.add(ring);
     this.orb=new THREE.Mesh(new THREE.IcosahedronGeometry(.22,2),glowMat);this.orb.position.y=1.72;this.orb.castShadow=true;staffGroup.add(this.orb);this.staffGroup=staffGroup;
@@ -43,7 +43,7 @@ export class Player {
       const model=gltf.scene;model.updateMatrixWorld(true);const bounds=new THREE.Box3().setFromObject(model),size=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3());
       const scale=2.85/Math.max(size.y,.001);model.scale.setScalar(scale);model.position.set(-center.x*scale,-bounds.min.y*scale,-center.z*scale);
       model.traverse(node=>{if(node.isMesh){node.castShadow=true;node.receiveShadow=true;node.frustumCulled=true;}});
-      this.root.add(model);this.visual.visible=false;
+      this.visual.add(model);this.visual.visible=false;
       if(gltf.animations.length){this.modelMixer=new THREE.AnimationMixer(model);const idle=gltf.animations.find(a=>/idle/i.test(a.name))||gltf.animations[0];this.modelAction=this.modelMixer.clipAction(idle);this.modelAction.play();}
     },undefined,error=>console.warn("No se pudo cargar Mage.glb; se mantiene el modelo alternativo.",error));
   }
