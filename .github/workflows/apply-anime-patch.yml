@@ -50,7 +50,7 @@ jobs:
           if 'import "./styles.css";' not in s:p.write_text('import "./styles.css";\n'+s)
           # Renderizado toon para los modelos existentes, sin sustituir el controlador ni sus físicas.
           add_import("src/player/Player.js",'import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";','import { toonify } from "../render/anime.js";')
-          replace_once("src/player/Player.js",'this.modelRoot=new THREE.Group();this.root.add(this.modelRoot);toonify(model,{outline:.035/scale});this.modelRoot.add(model);this.visual.visible=false;','toonify(model,{outline:.035/scale});this.root.add(model);this.visual.visible=false;')
+          replace_once("src/player/Player.js",'this.modelRoot=new THREE.Group();this.root.add(this.modelRoot);this.modelRoot.add(model);this.visual.visible=false;','this.modelRoot=new THREE.Group();this.root.add(this.modelRoot);toonify(model,{outline:.035/scale});this.modelRoot.add(model);this.visual.visible=false;')
           add_import("src/combat/CombatSystem.js",'import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";','import { toonify } from "../render/anime.js";')
           replace_once("src/combat/CombatSystem.js",'root.add(model);fallback.visible=false;','toonify(model,{outline:.04/scale});root.add(model);fallback.visible=false;')
           # Compatibilidad con la función de altura usada por los recursos KayKit.
