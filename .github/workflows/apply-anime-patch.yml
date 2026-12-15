@@ -45,3 +45,5 @@ jobs:
           git commit -m "Apply anime rendering and KayKit world assets"
           git push origin HEAD:apply-anime-result-20261215
           gh pr create --base main --head apply-anime-result-20261215 --title "Apply anime rendering and KayKit world assets" --body "Applies the uploaded anime patch with three-way merge, includes KayKit CC0 environment assets, anime/toon rendering, and touch controls. Build is run before opening this PR."
+
+# Trigger execution after workflow registration.
