@@ -29,7 +29,7 @@ export class Player {
     // Punto de origen del rayo: palma derecha, separado del bastón.
     this.castHand=new THREE.Object3D();this.castHand.position.set(-.82,1.18,.34);this.root.add(this.castHand);
 
-    this.keys=new Set();this.yaw=0;this.pitch=-.12;this.hp=100;this.mana=100;this.cooldowns={};this.selectedSpell=1;this.velocityY=0;this.grounded=true;this.walkTime=0;this.root.position.y=terrainHeight(0,0);
+    this.keys=new Set();this.yaw=0;this.pitch=-.12;this.hp=100;this.mana=100;this.cooldowns={};this.selectedSpell=1;this.velocityY=0;this.grounded=true;this.walkTime=0;this.velocity=new THREE.Vector3();this.rootYaw=Math.PI;this.locomotion="idle";this.root.position.y=terrainHeight(0,0);
     this.onKeyDown=e=>{if(["Space","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.code))e.preventDefault();this.keys.add(e.code);if(/Digit[1-6]/.test(e.code))this.selectSpell(Number(e.code.slice(-1)));};
     this.onKeyUp=e=>this.keys.delete(e.code);
     this.onMouse=e=>{if(document.pointerLockElement===canvas){this.yaw-=e.movementX*.0025;this.pitch=THREE.MathUtils.clamp(this.pitch-e.movementY*.0018,-.7,.38);}};
@@ -45,23 +45,67 @@ export class Player {
       const model=gltf.scene;model.updateMatrixWorld(true);const bounds=new THREE.Box3().setFromObject(model),size=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3());
       const scale=2.85/Math.max(size.y,.001);model.scale.setScalar(scale);model.position.set(-center.x*scale,-bounds.min.y*scale,-center.z*scale);
       model.traverse(node=>{if(node.isMesh){node.castShadow=true;node.receiveShadow=true;node.frustumCulled=true;}});
-      this.root.add(model);this.visual.visible=false;
-      if(gltf.animations.length){this.modelMixer=new THREE.AnimationMixer(model);const idle=gltf.animations.find(a=>/idle/i.test(a.name))||gltf.animations[0];this.modelAction=this.modelMixer.clipAction(idle);this.modelAction.play();}
+      this.modelRoot=new THREE.Group();this.root.add(this.modelRoot);this.modelRoot.add(model);this.visual.visible=false;
+      if(gltf.animations.length){
+        this.modelMixer=new THREE.AnimationMixer(model);this.modelActions={};
+        const choose=(pattern)=>gltf.animations.find(a=>pattern.test(a.name));
+        const clips={idle:choose(/idle|breath/i),walk:choose(/walk|move/i),run:choose(/run|sprint/i),jump:choose(/jump|leap/i),cast:choose(/cast|spell|attack/i)};
+        for(const [name,clip] of Object.entries(clips))if(clip)this.modelActions[name]=this.modelMixer.clipAction(clip);
+        const first=this.modelActions.idle||this.modelActions.walk||this.modelMixer.clipAction(gltf.animations[0]);
+        this.currentAction=first;first.play();
+      }
     },undefined,error=>console.warn("No se pudo cargar Mage.glb; se mantiene el modelo alternativo.",error));
   }
   selectSpell(index){if(index<1||index>6)return;this.selectedSpell=index;document.querySelectorAll(".spell").forEach((el,i)=>el.classList.toggle("active",i+1===index));}
+  setLocomotion(next){
+    if(!this.modelActions)return;
+    const action=this.modelActions[next]||this.modelActions.idle||this.modelActions.walk;
+    if(!action||action===this.currentAction)return;
+    action.reset().fadeIn(.22).play();this.currentAction?.fadeOut(.22);this.currentAction=action;
+  }
   update(dt){
-    const forward=new THREE.Vector3(-Math.sin(this.yaw),0,-Math.cos(this.yaw)),right=new THREE.Vector3(Math.cos(this.yaw),0,-Math.sin(this.yaw)),move=new THREE.Vector3();
-    if(this.keys.has("KeyW")||this.keys.has("ArrowUp"))move.add(forward);if(this.keys.has("KeyS")||this.keys.has("ArrowDown"))move.sub(forward);if(this.keys.has("KeyD")||this.keys.has("ArrowRight"))move.add(right);if(this.keys.has("KeyA")||this.keys.has("ArrowLeft"))move.sub(right);
-    const moving=move.lengthSq()>.001;
-    // El modelo mira hacia el mismo rumbo horizontal que la cámara, incluso al lanzar hechizos quieto.
-    this.root.rotation.y=this.yaw+Math.PI;
-    if(moving){move.normalize();const speed=this.keys.has("ShiftLeft")||this.keys.has("ShiftRight")?11:6.8;this.root.position.addScaledVector(move,speed*dt);this.walkTime+=dt*(speed>8?13:9);}
-    if(this.keys.has("Space")&&this.grounded){this.velocityY=7.2;this.grounded=false;this.keys.delete("Space");}
-    const floorY=terrainHeight(this.root.position.x,this.root.position.z);this.velocityY-=18*dt;this.root.position.y+=this.velocityY*dt;if(this.root.position.y<=floorY){this.root.position.y=floorY;this.velocityY=0;this.grounded=true;}
+    const forward=new THREE.Vector3(-Math.sin(this.yaw),0,-Math.cos(this.yaw)),right=new THREE.Vector3(Math.cos(this.yaw),0,-Math.sin(this.yaw)),input=new THREE.Vector3();
+    if(this.keys.has("KeyW")||this.keys.has("ArrowUp"))input.add(forward);
+    if(this.keys.has("KeyS")||this.keys.has("ArrowDown"))input.sub(forward);
+    if(this.keys.has("KeyD")||this.keys.has("ArrowRight"))input.add(right);
+    if(this.keys.has("KeyA")||this.keys.has("ArrowLeft"))input.sub(right);
+    const moving=input.lengthSq()>.001,sprinting=this.keys.has("ShiftLeft")||this.keys.has("ShiftRight");
+    if(moving)input.normalize();
+    const maxSpeed=sprinting?8.2:5.1,desired=input.multiplyScalar(maxSpeed);
+    const response=moving?7.5:10.5;
+    this.velocity.lerp(desired,1-Math.exp(-response*dt));
+    if(this.velocity.length()<.035&&!moving)this.velocity.set(0,0,0);
+    this.root.position.addScaledVector(this.velocity,dt);
+    const actualSpeed=Math.hypot(this.velocity.x,this.velocity.z);
+    if(actualSpeed>.12){
+      const desiredYaw=Math.atan2(this.velocity.x,this.velocity.z);
+      let delta=((desiredYaw-this.rootYaw+Math.PI*3)%(Math.PI*2))-Math.PI;
+      this.rootYaw+=delta*(1-Math.exp(-10*dt));
+    }else{
+      let delta=((this.yaw+Math.PI-this.rootYaw+Math.PI*3)%(Math.PI*2))-Math.PI;
+      this.rootYaw+=delta*(1-Math.exp(-5*dt));
+    }
+    this.root.rotation.y=this.rootYaw;
+    if(this.keys.has("Space")&&this.grounded){this.velocityY=6.8;this.grounded=false;this.keys.delete("Space");}
+    const floorY=terrainHeight(this.root.position.x,this.root.position.z);
+    this.velocityY-=17*dt;this.root.position.y+=this.velocityY*dt;
+    if(this.root.position.y<=floorY){this.root.position.y=floorY;this.velocityY=0;this.grounded=true;}
     this.root.position.x=THREE.MathUtils.clamp(this.root.position.x,-108,108);this.root.position.z=THREE.MathUtils.clamp(this.root.position.z,-108,108);
-    const bob=moving&&this.grounded?Math.sin(this.walkTime)*.045:0;this.robe.position.y=1.18+bob;this.cape.rotation.x=-.16+(moving?Math.sin(this.walkTime*.5)*.07:0);this.staffGroup.rotation.z=-.12+(moving?Math.sin(this.walkTime)*.045:0);this.orb.rotation.y+=dt*1.8;this.orb.scale.setScalar(1+Math.sin(performance.now()*.004)*.08);
+    const walkRate=sprinting?13:9.5;this.walkTime+=dt*(actualSpeed>.12?walkRate:2.0);
+    const gait=Math.min(1,actualSpeed/5.1),bob=this.grounded?Math.sin(this.walkTime*2)*.025*gait:0;
+    this.robe.position.y=1.18+bob;this.cape.rotation.x=-.16+(actualSpeed>.12?Math.sin(this.walkTime)*.12*gait:0);
+    this.cape.rotation.z=actualSpeed>.12?-Math.sin(this.walkTime)*.055*gait:0;
+    this.staffGroup.rotation.z=-.12+(actualSpeed>.12?Math.sin(this.walkTime*2)*.035*gait:0);
+    this.orb.rotation.y+=dt*1.8;this.orb.scale.setScalar(1+Math.sin(performance.now()*.004)*.08);
+    const slopeX=terrainHeight(this.root.position.x+.5,this.root.position.z)-terrainHeight(this.root.position.x-.5,this.root.position.z);
+    const slopeZ=terrainHeight(this.root.position.x,this.root.position.z+.5)-terrainHeight(this.root.position.x,this.root.position.z-.5);
+    const airborne=!this.grounded,leanZ=THREE.MathUtils.clamp(-this.velocity.x*.018,-.12,.12);
+    this.root.rotation.z=THREE.MathUtils.lerp(this.root.rotation.z,leanZ+Math.atan2(slopeX,1.0),1-Math.exp(-5*dt));
+    this.root.rotation.x=THREE.MathUtils.lerp(this.root.rotation.x,-Math.atan2(slopeZ,1.0)+(airborne?-.06:0),1-Math.exp(-5*dt));
+    const state=airborne?"jump":actualSpeed>.35?(sprinting?"run":"walk"):"idle";
+    if(state!==this.locomotion){this.locomotion=state;this.setLocomotion(state);}
     if(this.modelMixer)this.modelMixer.update(dt);
+    if(this.modelRoot){this.modelRoot.position.y=airborne?Math.sin(performance.now()*.008)*.018:0;this.modelRoot.rotation.z=THREE.MathUtils.lerp(this.modelRoot.rotation.z,leanZ*.5,1-Math.exp(-6*dt));}
     const target=this.root.position.clone().add(new THREE.Vector3(0,1.8,0)),offset=new THREE.Vector3(Math.sin(this.yaw)*8,3.3-this.pitch*5,Math.cos(this.yaw)*8);
     this.camera.position.lerp(target.clone().add(offset),1-Math.exp(-7*dt));
     const aimTarget=target.clone().add(new THREE.Vector3(-Math.sin(this.yaw),0,-Math.cos(this.yaw)).multiplyScalar(8));
