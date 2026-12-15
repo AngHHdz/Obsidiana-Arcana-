@@ -190,3 +190,6 @@ export function createRegion(scene){
     for(const l of fireLights)l.intensity=1.4+Math.sin(t*9+l.position.x)*.35;
   }};
 }
+
+// Alias para la colocación de assets y sus colisiones.
+export const heightAt=terrainHeight;

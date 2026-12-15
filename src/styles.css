@@ -28,3 +28,9 @@
 .start-card button:hover{filter:brightness(1.12);transform:translateY(-1px)}.start-card small{display:block;color:#aeb6a8;font-size:8px;letter-spacing:2px}.hidden{display:none!important}
 @media(max-width:650px){.brand{top:13px;left:13px}.brand strong{font-size:11px;letter-spacing:1.5px}.brand small{font-size:7px}.sigil{font-size:25px}.status-panel{top:61px;left:12px;width:185px;padding:9px 11px}.status-line{font-size:7px}.status-line b{font-size:8px}#objective{top:14px;right:12px;max-width:135px}#objective strong{font-size:10px}#boss-panel{top:100px;width:min(280px,70vw)}.spell{width:49px;height:51px;gap:3px}.spell kbd{font-size:13px}.spell span{font-size:7px;letter-spacing:.5px}#spellbar{bottom:34px;gap:3px}#help{font-size:7px;bottom:9px;letter-spacing:.3px}.start-card{padding:30px 22px}}
 @media(max-height:500px){.status-panel{top:65px}.spell{height:45px}.spell span{display:none}#spellbar{bottom:8px}#help{display:none}}
+#touch{position:fixed;inset:0;z-index:5;pointer-events:none;touch-action:none}
+#touch #stick{position:absolute;left:28px;bottom:34px;width:126px;height:126px;border-radius:50%;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.35);pointer-events:auto;touch-action:none}
+#touch #stick i{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:rgba(255,255,255,.4)}
+#touch button{position:absolute;right:26px;width:74px;height:74px;border-radius:50%;border:2px solid rgba(255,255,255,.5);background:rgba(255,160,90,.55);color:#fff;font-size:30px;pointer-events:auto;touch-action:none}
+#touch #t-fire{bottom:120px}#touch #t-jump{bottom:34px;width:60px;height:60px;right:34px;background:rgba(120,200,255,.5);font-size:22px}
+@media (pointer:coarse){#spellbar{bottom:auto;top:16px;transform:translateX(-50%) scale(.8);transform-origin:top center}}

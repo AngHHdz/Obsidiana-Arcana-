@@ -1,3 +1,4 @@
+import "./styles.css";
 const startScreen = document.querySelector("#start-screen");
 const startButton = document.querySelector("#start-button");
 const startMessage = document.querySelector("#start-message");
