@@ -40,19 +40,22 @@ jobs:
               if statement not in s:
                   if after not in s: raise SystemExit(f"Import anchor not found: {path}")
                   s=s.replace(after,after+"\n"+statement,1);p.write_text(s)
-          def replace_once(path, old, new):
+          import re
+          def ensure_toon(path, pattern, replacement):
               p=Path(path);s=p.read_text()
-              if new in s:return
-              if old not in s:raise SystemExit(f"Code anchor not found: {path}: {old[:120]}")
-              p.write_text(s.replace(old,new,1))
-          # CSS de controles móviles; se conserva la carga diferida del motor en main.js.
+              if replacement in s:return
+              s2,n=re.subn(pattern,replacement,s,count=1)
+              if not n:raise SystemExit(f"No se pudo adaptar el modelo en {path}")
+              p.write_text(s2)
+          # CSS de controles móviles y carga diferida del motor.
           p=Path("src/main.js");s=p.read_text()
-          if 'import "./styles.css";' not in s:p.write_text('import "./styles.css";\n'+s)
-          # Renderizado toon para los modelos existentes, sin sustituir el controlador ni sus físicas.
+          if 'import "./styles.css";' not in s:p.write_text('import "./styles.css";\\n'+s)
+          # Toon en el modelo del jugador, manteniendo su jerarquía actual.
           add_import("src/player/Player.js",'import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";','import { toonify } from "../render/anime.js";')
-          replace_once("src/player/Player.js",'this.modelRoot=new THREE.Group();this.root.add(this.modelRoot);this.modelRoot.add(model);this.visual.visible=false;','this.modelRoot=new THREE.Group();this.root.add(this.modelRoot);toonify(model,{outline:.035/scale});this.modelRoot.add(model);this.visual.visible=false;')
+          ensure_toon("src/player/Player.js",r'(this.modelRoot=new THREE.Group\\(\\);this.root.add\\(this.modelRoot\\);)(?:toonify\\(model,\\{outline:\\.035/scale\\}\\);)?(this.modelRoot.add\\(model\\);this.visual.visible=false;)',r'\\1toonify(model,{outline:.035/scale});\\2')
+          # Toon en el guardián, conservando animaciones y fallback.
           add_import("src/combat/CombatSystem.js",'import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";','import { toonify } from "../render/anime.js";')
-          replace_once("src/combat/CombatSystem.js",'root.add(model);fallback.visible=false;','toonify(model,{outline:.04/scale});root.add(model);fallback.visible=false;')
+          ensure_toon("src/combat/CombatSystem.js",r'(model.traverse\\(n=>\\{if\\(n.isMesh\\)\\{n.castShadow=true;n.receiveShadow=true;\\}\\}\\);)(root.add\\(model\\);fallback.visible=false;)',r'\\1toonify(model,{outline:.04/scale});\\2')
           # Compatibilidad con la función de altura usada por los recursos KayKit.
           p=Path("src/world/ForestRuins.js");s=p.read_text()
           if "export const heightAt" not in s:
