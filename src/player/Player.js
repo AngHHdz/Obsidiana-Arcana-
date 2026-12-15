@@ -1,58 +1,167 @@
 import * as THREE from "three";
 
+const material = (color, roughness = .72, metalness = 0) =>
+  new THREE.MeshStandardMaterial({ color, roughness, metalness });
+
 export class Player {
   constructor(scene, camera, canvas) {
-    this.scene = scene; this.camera = camera; this.canvas = canvas;
-    this.root = new THREE.Group(); scene.add(this.root);
-    const robe = new THREE.Mesh(new THREE.CapsuleGeometry(.62, 1.25, 4, 8), new THREE.MeshStandardMaterial({ color: 0x293d58, roughness: .8 }));
-    robe.position.y = 1.25; robe.castShadow = true; this.root.add(robe);
-    const hood = new THREE.Mesh(new THREE.SphereGeometry(.48, 12, 10), new THREE.MeshStandardMaterial({ color: 0x182b3d }));
-    hood.position.y = 2.35; hood.castShadow = true; this.root.add(hood);
-    const staff = new THREE.Mesh(new THREE.CylinderGeometry(.055, .08, 2.3, 7), new THREE.MeshStandardMaterial({ color: 0x795a36 }));
-    staff.position.set(.75, 1.2, .15); staff.rotation.z = -.15; this.root.add(staff);
-    const orb = new THREE.Mesh(new THREE.IcosahedronGeometry(.25, 1), new THREE.MeshStandardMaterial({ color: 0x8ce7e3, emissive: 0x237e85, emissiveIntensity: 1.8 }));
-    orb.position.set(.75, 2.42, .15); this.root.add(orb);
-    this.keys = new Set(); this.yaw = 0; this.pitch = -.12; this.hp = 100; this.mana = 100; this.cooldowns = {};
-    this.velocity = new THREE.Vector3(); this.forward = new THREE.Vector3(); this.right = new THREE.Vector3();
-    this.onKeyDown = e => { this.keys.add(e.code); if (/Digit[1-6]/.test(e.code)) this.selectedSpell = Number(e.code.slice(-1)); };
-    this.onKeyUp = e => this.keys.delete(e.code);
-    this.onMouse = e => { if (document.pointerLockElement === canvas) { this.yaw -= e.movementX * .0025; this.pitch = THREE.MathUtils.clamp(this.pitch - e.movementY*.0018, -.75, .42); } };
-    this.onClick = () => { if (document.pointerLockElement !== canvas) canvas.requestPointerLock?.(); };
-    window.addEventListener("keydown", this.onKeyDown); window.addEventListener("keyup", this.onKeyUp);
-    document.addEventListener("mousemove", this.onMouse); canvas.addEventListener("click", this.onClick);
+    this.scene = scene;
+    this.camera = camera;
+    this.canvas = canvas;
+    this.root = new THREE.Group();
+    scene.add(this.root);
+
+    const robeMat = material(0x202b43, .88);
+    const trimMat = material(0xb59a5c, .42, .35);
+    const darkMat = material(0x101522, .8);
+    const skinMat = material(0xb98262, .85);
+    const glowMat = new THREE.MeshStandardMaterial({
+      color: 0x9ff8ed, emissive: 0x28b8ad, emissiveIntensity: 2.4,
+      roughness: .22, metalness: .15
+    });
+
+    this.robe = new THREE.Mesh(new THREE.CapsuleGeometry(.58, 1.22, 5, 12), robeMat);
+    this.robe.position.y = 1.18;
+    this.robe.castShadow = true;
+    this.root.add(this.robe);
+
+    const hem = new THREE.Mesh(new THREE.CylinderGeometry(.78, .9, .24, 12), darkMat);
+    hem.position.y = .35; hem.castShadow = true; this.root.add(hem);
+    const belt = new THREE.Mesh(new THREE.TorusGeometry(.59, .055, 8, 32), trimMat);
+    belt.rotation.x = Math.PI / 2; belt.position.y = 1.02; this.root.add(belt);
+
+    this.cape = new THREE.Mesh(new THREE.ConeGeometry(.82, 1.8, 8, 1, true), darkMat);
+    this.cape.position.set(0, 1.35, -.43);
+    this.cape.rotation.x = -.16;
+    this.cape.castShadow = true;
+    this.root.add(this.cape);
+
+    const hood = new THREE.Mesh(new THREE.SphereGeometry(.47, 16, 12), darkMat);
+    hood.scale.set(1, 1.12, .95); hood.position.y = 2.3; hood.castShadow = true;
+    this.root.add(hood);
+    const face = new THREE.Mesh(new THREE.SphereGeometry(.29, 14, 12), skinMat);
+    face.scale.set(.9, .85, .72); face.position.set(0, 2.25, .32); this.root.add(face);
+    const hoodFront = new THREE.Mesh(new THREE.ConeGeometry(.42, .65, 8), darkMat);
+    hoodFront.position.set(0, 2.58, .22); hoodFront.rotation.x = .42; this.root.add(hoodFront);
+
+    for (const side of [-1, 1]) {
+      const pauldron = new THREE.Mesh(new THREE.SphereGeometry(.27, 12, 10), trimMat);
+      pauldron.scale.set(1.2, .62, 1); pauldron.position.set(side * .53, 1.83, 0);
+      pauldron.castShadow = true; this.root.add(pauldron);
+      const eye = new THREE.Mesh(new THREE.SphereGeometry(.045, 8, 8), glowMat);
+      eye.position.set(side * .12, 2.3, .53); this.root.add(eye);
+    }
+
+    const staffGroup = new THREE.Group();
+    staffGroup.position.set(.73, 1.1, .12);
+    staffGroup.rotation.z = -.12;
+    this.root.add(staffGroup);
+    const staff = new THREE.Mesh(new THREE.CylinderGeometry(.045, .075, 2.45, 9), material(0x795331, .48));
+    staff.position.y = .5; staff.castShadow = true; staffGroup.add(staff);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(.27, .045, 8, 24), trimMat);
+    ring.position.y = 1.72; ring.rotation.x = Math.PI / 2; staffGroup.add(ring);
+    this.orb = new THREE.Mesh(new THREE.IcosahedronGeometry(.22, 2), glowMat);
+    this.orb.position.y = 1.72; this.orb.castShadow = true; staffGroup.add(this.orb);
+    this.staffGroup = staffGroup;
+
+    this.keys = new Set();
+    this.yaw = 0;
+    this.pitch = -.12;
+    this.hp = 100;
+    this.mana = 100;
+    this.cooldowns = {};
     this.selectedSpell = 1;
+    this.velocityY = 0;
+    this.grounded = true;
+    this.walkTime = 0;
+
+    this.onKeyDown = e => {
+      if (["Space", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.code)) e.preventDefault();
+      this.keys.add(e.code);
+      if (/Digit[1-6]/.test(e.code)) this.selectSpell(Number(e.code.slice(-1)));
+    };
+    this.onKeyUp = e => this.keys.delete(e.code);
+    this.onMouse = e => {
+      if (document.pointerLockElement === canvas) {
+        this.yaw -= e.movementX * .0025;
+        this.pitch = THREE.MathUtils.clamp(this.pitch - e.movementY * .0018, -.7, .38);
+      }
+    };
+    this.onClick = () => {
+      if (document.pointerLockElement !== canvas) canvas.requestPointerLock?.();
+    };
+    this.onSpellClick = e => {
+      const button = e.target.closest("[data-spell]");
+      if (button) this.selectSpell(Number(button.dataset.spell));
+    };
+    window.addEventListener("keydown", this.onKeyDown, { passive: false });
+    window.addEventListener("keyup", this.onKeyUp);
+    document.addEventListener("mousemove", this.onMouse);
+    canvas.addEventListener("click", this.onClick);
+    document.querySelector("#spellbar")?.addEventListener("click", this.onSpellClick);
+
     this.camera.position.set(0, 5, 9);
   }
 
+  selectSpell(index) {
+    if (index < 1 || index > 6) return;
+    this.selectedSpell = index;
+    document.querySelectorAll(".spell").forEach((el, i) => el.classList.toggle("active", i + 1 === index));
+  }
+
   update(dt) {
-    const f = new THREE.Vector3(-Math.sin(this.yaw), 0, -Math.cos(this.yaw));
-    const r = new THREE.Vector3(Math.cos(this.yaw), 0, -Math.sin(this.yaw));
+    const forward = new THREE.Vector3(-Math.sin(this.yaw), 0, -Math.cos(this.yaw));
+    const right = new THREE.Vector3(Math.cos(this.yaw), 0, -Math.sin(this.yaw));
     const move = new THREE.Vector3();
-    if (this.keys.has("KeyW")) move.add(f);
-    if (this.keys.has("KeyS")) move.sub(f);
-    if (this.keys.has("KeyD")) move.add(r);
-    if (this.keys.has("KeyA")) move.sub(r);
-    if (move.lengthSq()) {
+    if (this.keys.has("KeyW") || this.keys.has("ArrowUp")) move.add(forward);
+    if (this.keys.has("KeyS") || this.keys.has("ArrowDown")) move.sub(forward);
+    if (this.keys.has("KeyD") || this.keys.has("ArrowRight")) move.add(right);
+    if (this.keys.has("KeyA") || this.keys.has("ArrowLeft")) move.sub(right);
+
+    const moving = move.lengthSq() > .001;
+    if (moving) {
       move.normalize();
-      const speed = this.keys.has("ShiftLeft") ? 13 : 7;
-      this.root.position.addScaledVector(move, speed*dt);
+      const speed = this.keys.has("ShiftLeft") || this.keys.has("ShiftRight") ? 11 : 6.8;
+      this.root.position.addScaledVector(move, speed * dt);
       this.root.rotation.y = Math.atan2(move.x, move.z);
+      this.walkTime += dt * (speed > 8 ? 13 : 9);
     }
-    if (this.keys.has("Space")) {
-      this.root.position.addScaledVector(f, 12*dt);
+
+    if (this.keys.has("Space") && this.grounded) {
+      this.velocityY = 7.2;
+      this.grounded = false;
       this.keys.delete("Space");
     }
-    this.root.position.x = THREE.MathUtils.clamp(this.root.position.x, -118, 118);
-    this.root.position.z = THREE.MathUtils.clamp(this.root.position.z, -118, 118);
+    this.velocityY -= 18 * dt;
+    this.root.position.y += this.velocityY * dt;
+    if (this.root.position.y <= 0) {
+      this.root.position.y = 0;
+      this.velocityY = 0;
+      this.grounded = true;
+    }
+
+    this.root.position.x = THREE.MathUtils.clamp(this.root.position.x, -108, 108);
+    this.root.position.z = THREE.MathUtils.clamp(this.root.position.z, -108, 108);
+
+    const bob = moving && this.grounded ? Math.sin(this.walkTime) * .045 : 0;
+    this.robe.position.y = 1.18 + bob;
+    this.cape.rotation.x = -.16 + (moving ? Math.sin(this.walkTime * .5) * .07 : 0);
+    this.staffGroup.rotation.z = -.12 + (moving ? Math.sin(this.walkTime) * .045 : 0);
+    this.orb.rotation.y += dt * 1.8;
+    this.orb.scale.setScalar(1 + Math.sin(performance.now() * .004) * .08);
+
     const target = this.root.position.clone().add(new THREE.Vector3(0, 2.0, 0));
-    const offset = new THREE.Vector3(Math.sin(this.yaw)*8, 3.3-this.pitch*5, Math.cos(this.yaw)*8);
-    this.camera.position.lerp(target.clone().add(offset), 1-Math.exp(-7*dt));
+    const offset = new THREE.Vector3(Math.sin(this.yaw) * 8, 3.3 - this.pitch * 5, Math.cos(this.yaw) * 8);
+    this.camera.position.lerp(target.clone().add(offset), 1 - Math.exp(-7 * dt));
     this.camera.lookAt(target);
-    this.mana = Math.min(100, this.mana + 5*dt);
+    this.mana = Math.min(100, this.mana + 5 * dt);
   }
 
   dispose() {
-    window.removeEventListener("keydown", this.onKeyDown); window.removeEventListener("keyup", this.onKeyUp);
-    document.removeEventListener("mousemove", this.onMouse); this.canvas.removeEventListener("click", this.onClick);
+    window.removeEventListener("keydown", this.onKeyDown);
+    window.removeEventListener("keyup", this.onKeyUp);
+    document.removeEventListener("mousemove", this.onMouse);
+    this.canvas.removeEventListener("click", this.onClick);
+    document.querySelector("#spellbar")?.removeEventListener("click", this.onSpellClick);
   }
 }
