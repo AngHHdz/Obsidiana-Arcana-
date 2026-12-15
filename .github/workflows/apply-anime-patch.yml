@@ -1,0 +1,47 @@
+name: Prepare anime patch PR
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/apply-anime-patch.yml"
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Fetch uploaded patch and apply three-way
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git fetch origin apply-anime-patch
+          git checkout -b apply-anime-result-20261215 origin/main
+          for part in 01 02 03 04; do
+            git show "origin/apply-anime-patch:tmp/patch-${part}.txt" >> /tmp/parche-anime.patch
+          done
+          set +e
+          git apply --3way --binary /tmp/parche-anime.patch
+          apply_status=$?
+          set -e
+          if [ "$apply_status" -ne 0 ] || [ -n "$(git ls-files -u)" ]; then
+            echo "El parche no se puede fusionar automáticamente. No se publicarán cambios."
+            git status --short
+            git ls-files -u
+            exit 1
+          fi
+          rm -f .github/workflows/apply-anime-patch.yml
+          git add -A
+          npm install --no-audit --no-fund
+          npm run build
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Apply anime rendering and KayKit world assets"
+          git push origin HEAD:apply-anime-result-20261215
+          gh pr create --base main --head apply-anime-result-20261215 --title "Apply anime rendering and KayKit world assets" --body "Applies the uploaded anime patch with three-way merge, includes KayKit CC0 environment assets, anime/toon rendering, and touch controls. Build is run before opening this PR."
