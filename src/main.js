@@ -6,3 +6,4 @@ document.querySelector("#start-button").addEventListener("click", () => {
   game.start();
 });
 window.addEventListener("beforeunload", () => game.dispose());
+
