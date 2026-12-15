@@ -25,7 +25,7 @@ export class Player {
     const ring=new THREE.Mesh(new THREE.TorusGeometry(.27,.045,8,28),trimMat);ring.position.y=1.72;ring.rotation.x=Math.PI/2;staffGroup.add(ring);
     this.orb=new THREE.Mesh(new THREE.IcosahedronGeometry(.22,2),glowMat);this.orb.position.y=1.72;this.orb.castShadow=true;staffGroup.add(this.orb);this.staffGroup=staffGroup;
     // Punto de origen del rayo: palma derecha, separado del bastón.
-    this.castHand=new THREE.Object3D();this.castHand.position.set(.82,1.18,.34);this.root.add(this.castHand);
+    this.castHand=new THREE.Object3D();this.castHand.position.set(-.82,1.18,.34);this.root.add(this.castHand);
 
     this.keys=new Set();this.yaw=0;this.pitch=-.12;this.hp=100;this.mana=100;this.cooldowns={};this.selectedSpell=1;this.velocityY=0;this.grounded=true;this.walkTime=0;
     this.onKeyDown=e=>{if(["Space","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.code))e.preventDefault();this.keys.add(e.code);if(/Digit[1-6]/.test(e.code))this.selectSpell(Number(e.code.slice(-1)));};
@@ -52,7 +52,9 @@ export class Player {
     const forward=new THREE.Vector3(-Math.sin(this.yaw),0,-Math.cos(this.yaw)),right=new THREE.Vector3(Math.cos(this.yaw),0,-Math.sin(this.yaw)),move=new THREE.Vector3();
     if(this.keys.has("KeyW")||this.keys.has("ArrowUp"))move.add(forward);if(this.keys.has("KeyS")||this.keys.has("ArrowDown"))move.sub(forward);if(this.keys.has("KeyD")||this.keys.has("ArrowRight"))move.add(right);if(this.keys.has("KeyA")||this.keys.has("ArrowLeft"))move.sub(right);
     const moving=move.lengthSq()>.001;
-    if(moving){move.normalize();const speed=this.keys.has("ShiftLeft")||this.keys.has("ShiftRight")?11:6.8;this.root.position.addScaledVector(move,speed*dt);this.root.rotation.y=Math.atan2(move.x,move.z);this.walkTime+=dt*(speed>8?13:9);}
+    // El modelo mira hacia el mismo rumbo horizontal que la cámara, incluso al lanzar hechizos quieto.
+    this.root.rotation.y=this.yaw+Math.PI;
+    if(moving){move.normalize();const speed=this.keys.has("ShiftLeft")||this.keys.has("ShiftRight")?11:6.8;this.root.position.addScaledVector(move,speed*dt);this.walkTime+=dt*(speed>8?13:9);}
     if(this.keys.has("Space")&&this.grounded){this.velocityY=7.2;this.grounded=false;this.keys.delete("Space");}
     this.velocityY-=18*dt;this.root.position.y+=this.velocityY*dt;if(this.root.position.y<=0){this.root.position.y=0;this.velocityY=0;this.grounded=true;}
     this.root.position.x=THREE.MathUtils.clamp(this.root.position.x,-108,108);this.root.position.z=THREE.MathUtils.clamp(this.root.position.z,-108,108);
