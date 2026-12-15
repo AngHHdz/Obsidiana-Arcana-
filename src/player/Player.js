@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { assetUrl } from "../utils/assetUrl.js";
+import { terrainHeight } from "../world/ForestRuins.js";
 
 const material=(color,roughness=.72,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
 
@@ -28,7 +29,7 @@ export class Player {
     // Punto de origen del rayo: palma derecha, separado del bastón.
     this.castHand=new THREE.Object3D();this.castHand.position.set(-.82,1.18,.34);this.root.add(this.castHand);
 
-    this.keys=new Set();this.yaw=0;this.pitch=-.12;this.hp=100;this.mana=100;this.cooldowns={};this.selectedSpell=1;this.velocityY=0;this.grounded=true;this.walkTime=0;
+    this.keys=new Set();this.yaw=0;this.pitch=-.12;this.hp=100;this.mana=100;this.cooldowns={};this.selectedSpell=1;this.velocityY=0;this.grounded=true;this.walkTime=0;this.root.position.y=terrainHeight(0,0);
     this.onKeyDown=e=>{if(["Space","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.code))e.preventDefault();this.keys.add(e.code);if(/Digit[1-6]/.test(e.code))this.selectSpell(Number(e.code.slice(-1)));};
     this.onKeyUp=e=>this.keys.delete(e.code);
     this.onMouse=e=>{if(document.pointerLockElement===canvas){this.yaw-=e.movementX*.0025;this.pitch=THREE.MathUtils.clamp(this.pitch-e.movementY*.0018,-.7,.38);}};
@@ -57,7 +58,7 @@ export class Player {
     this.root.rotation.y=this.yaw+Math.PI;
     if(moving){move.normalize();const speed=this.keys.has("ShiftLeft")||this.keys.has("ShiftRight")?11:6.8;this.root.position.addScaledVector(move,speed*dt);this.walkTime+=dt*(speed>8?13:9);}
     if(this.keys.has("Space")&&this.grounded){this.velocityY=7.2;this.grounded=false;this.keys.delete("Space");}
-    this.velocityY-=18*dt;this.root.position.y+=this.velocityY*dt;if(this.root.position.y<=0){this.root.position.y=0;this.velocityY=0;this.grounded=true;}
+    const floorY=terrainHeight(this.root.position.x,this.root.position.z);this.velocityY-=18*dt;this.root.position.y+=this.velocityY*dt;if(this.root.position.y<=floorY){this.root.position.y=floorY;this.velocityY=0;this.grounded=true;}
     this.root.position.x=THREE.MathUtils.clamp(this.root.position.x,-108,108);this.root.position.z=THREE.MathUtils.clamp(this.root.position.z,-108,108);
     const bob=moving&&this.grounded?Math.sin(this.walkTime)*.045:0;this.robe.position.y=1.18+bob;this.cape.rotation.x=-.16+(moving?Math.sin(this.walkTime*.5)*.07:0);this.staffGroup.rotation.z=-.12+(moving?Math.sin(this.walkTime)*.045:0);this.orb.rotation.y+=dt*1.8;this.orb.scale.setScalar(1+Math.sin(performance.now()*.004)*.08);
     if(this.modelMixer)this.modelMixer.update(dt);
