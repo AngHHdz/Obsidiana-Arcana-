@@ -58,8 +58,10 @@ export class Player {
     this.root.position.x=THREE.MathUtils.clamp(this.root.position.x,-108,108);this.root.position.z=THREE.MathUtils.clamp(this.root.position.z,-108,108);
     const bob=moving&&this.grounded?Math.sin(this.walkTime)*.045:0;this.robe.position.y=1.18+bob;this.cape.rotation.x=-.16+(moving?Math.sin(this.walkTime*.5)*.07:0);this.staffGroup.rotation.z=-.12+(moving?Math.sin(this.walkTime)*.045:0);this.orb.rotation.y+=dt*1.8;this.orb.scale.setScalar(1+Math.sin(performance.now()*.004)*.08);
     if(this.modelMixer)this.modelMixer.update(dt);
-    const target=this.root.position.clone().add(new THREE.Vector3(0,2,0)),offset=new THREE.Vector3(Math.sin(this.yaw)*8,3.3-this.pitch*5,Math.cos(this.yaw)*8);
-    this.camera.position.lerp(target.clone().add(offset),1-Math.exp(-7*dt));this.camera.lookAt(target);this.mana=Math.min(100,this.mana+5*dt);
+    const target=this.root.position.clone().add(new THREE.Vector3(0,1.8,0)),offset=new THREE.Vector3(Math.sin(this.yaw)*8,3.3-this.pitch*5,Math.cos(this.yaw)*8);
+    this.camera.position.lerp(target.clone().add(offset),1-Math.exp(-7*dt));
+    const aimTarget=target.clone().add(new THREE.Vector3(-Math.sin(this.yaw),0,-Math.cos(this.yaw)).multiplyScalar(8));
+    this.camera.lookAt(aimTarget);this.mana=Math.min(100,this.mana+5*dt);
   }
   dispose(){window.removeEventListener("keydown",this.onKeyDown);window.removeEventListener("keyup",this.onKeyUp);document.removeEventListener("mousemove",this.onMouse);this.canvas.removeEventListener("click",this.onClick);document.querySelector("#spellbar")?.removeEventListener("click",this.onSpellClick);}
 }
