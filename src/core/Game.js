@@ -62,6 +62,8 @@ export class Game {
   dispose() {
     this.running = false;
     window.removeEventListener("resize", this.onResize);
+    this.player.dispose();
+    this.combat.dispose();
     this.renderer.dispose();
   }
 }
