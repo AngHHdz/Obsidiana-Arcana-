@@ -29,7 +29,7 @@ export class Player {
     // Punto de origen del rayo: palma derecha, separado del bastón.
     this.castHand=new THREE.Object3D();this.castHand.position.set(-.82,1.18,.34);this.root.add(this.castHand);
 
-    this.keys=new Set();this.yaw=0;this.pitch=-.12;this.hp=100;this.mana=100;this.cooldowns={};this.selectedSpell=1;this.velocityY=0;this.grounded=true;this.walkTime=0;this.velocity=new THREE.Vector3();this.rootYaw=Math.PI;this.locomotion="idle";this.root.position.y=terrainHeight(0,0);
+    this.keys=new Set();this.yaw=0;this.pitch=-.12;this.hp=100;this.mana=100;this.cooldowns={};this.selectedSpell=1;this.velocityY=0;this.grounded=true;this.walkTime=0;this.velocity=new THREE.Vector3();this.rootYaw=Math.PI;this.locomotion="idle";this.root.position.set(0,terrainHeight(0,10),10);
     this.onKeyDown=e=>{if(["Space","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.code))e.preventDefault();this.keys.add(e.code);if(/Digit[1-6]/.test(e.code))this.selectSpell(Number(e.code.slice(-1)));};
     this.onKeyUp=e=>this.keys.delete(e.code);
     this.onMouse=e=>{if(document.pointerLockElement===canvas){this.yaw-=e.movementX*.0025;this.pitch=THREE.MathUtils.clamp(this.pitch-e.movementY*.0018,-.7,.38);}};
