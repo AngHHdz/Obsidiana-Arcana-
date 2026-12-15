@@ -25,7 +25,7 @@ export class Game{
   this.lite=new URLSearchParams(location.search).has("lite");this.composer=new EffectComposer(this.renderer);this.composer.addPass(new RenderPass(this.scene,this.camera));this.bloom=new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),.22,.5,.9);this.bloom.enabled=!touch;this.composer.addPass(this.bloom);this.composer.addPass(new OutputPass());
   this.onResize=()=>this.resize();window.addEventListener("resize",this.onResize);this.animate=this.animate.bind(this);this.resize();
  }
- start(){if(this.running)return;this.running=true;this.renderer.domElement.requestPointerLock?.();this.clock.start();this.animate();}
+ start(){if(this.running)return;this.running=true;this.clock.start();this.animate();}
  animate(){if(!this.running)return;requestAnimationFrame(this.animate);const dt=Math.min(this.clock.getDelta(),.04);this.player.update(dt);this.combat.update(dt);this.region.update(dt);this.nature?.update(dt);this.hud.update();if(this.lite)this.renderer.render(this.scene,this.camera);else this.composer.render();}
  resize(){const w=innerWidth,h=innerHeight;this.camera.aspect=w/h;this.camera.updateProjectionMatrix();this.renderer.setSize(w,h);this.composer?.setSize(w,h);}
  dispose(){this.running=false;window.removeEventListener("resize",this.onResize);this.player.dispose();this.combat.dispose();this.touch?.dispose();this.renderer.dispose();}
