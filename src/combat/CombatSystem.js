@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { assetUrl } from "../utils/assetUrl.js";
+import { terrainHeight } from "../world/ForestRuins.js";
 
 const SPELLS=[
  {name:"Brasa",color:0xff713b,cost:8,damage:22,speed:42,radius:.34},
@@ -14,7 +15,7 @@ const SPELLS=[
 export class CombatSystem{
  constructor(scene,player){
   this.scene=scene;this.player=player;this.projectiles=[];this.particles=[];this.beams=[];this.cooldowns=Array(6).fill(0);
-  this.enemyHp=260;this.enemyMaxHp=260;this.enemyAttack=0;this.enemy=this.createEnemy();this.enemy.position.set(0,0,-35);scene.add(this.enemy);
+  this.enemyHp=260;this.enemyMaxHp=260;this.enemyAttack=0;this.enemy=this.createEnemy();this.enemy.position.set(0,terrainHeight(0,-35),-35);scene.add(this.enemy);
   this.onCast=e=>{if(e.button===0&&document.pointerLockElement===this.player.canvas)this.cast();};
   this.onKeyCast=e=>{if(e.code==="KeyQ")this.cast();};
   window.addEventListener("mousedown",this.onCast);window.addEventListener("keydown",this.onKeyCast);this.updateBossBar();
@@ -100,7 +101,7 @@ export class CombatSystem{
  flash(text,color){const el=document.querySelector("#toast");if(!el)return;el.textContent=text;el.style.color="#"+color.toString(16).padStart(6,"0");el.classList.add("show");clearTimeout(this.toastTimer);this.toastTimer=setTimeout(()=>el.classList.remove("show"),850);}
  update(dt){
   this.cooldowns=this.cooldowns.map(v=>Math.max(0,v-dt));
-  if(this.enemyHp>0){if(this.enemy.userData.mixer)this.enemy.userData.mixer.update(dt);this.enemy.userData.rune.rotation.z+=dt*.55;this.enemy.rotation.y=Math.sin(performance.now()*.0005)*.16;this.enemy.scale.lerp(new THREE.Vector3(1,1,1),Math.min(1,dt*8));const delta=this.player.root.position.clone().sub(this.enemy.position),distance=delta.length();if(distance>5.2){delta.y=0;delta.normalize();this.enemy.position.addScaledVector(delta,Math.min(distance-5.2,dt*1.7));}else{this.enemyAttack-=dt;if(this.enemyAttack<=0){this.enemyAttack=1.15;this.player.hp=Math.max(0,this.player.hp-8);this.burst(this.player.root.position.clone().add(new THREE.Vector3(0,1,0)),0xff6a48,9,2.5);}}}
+  if(this.enemyHp>0){if(this.enemy.userData.mixer)this.enemy.userData.mixer.update(dt);this.enemy.userData.rune.rotation.z+=dt*.55;this.enemy.rotation.y=Math.sin(performance.now()*.0005)*.16;this.enemy.scale.lerp(new THREE.Vector3(1,1,1),Math.min(1,dt*8));const delta=this.player.root.position.clone().sub(this.enemy.position);delta.y=0;const distance=delta.length();if(distance>5.2){delta.normalize();this.enemy.position.addScaledVector(delta,Math.min(distance-5.2,dt*1.7));}this.enemy.position.y=terrainHeight(this.enemy.position.x,this.enemy.position.z);if(distance<=5.2){this.enemyAttack-=dt;if(this.enemyAttack<=0){this.enemyAttack=1.15;this.player.hp=Math.max(0,this.player.hp-8);this.burst(this.player.root.position.clone().add(new THREE.Vector3(0,1,0)),0xff6a48,9,2.5);}}}
   for(let i=this.projectiles.length-1;i>=0;i--){const p=this.projectiles[i];p.mesh.position.addScaledVector(p.velocity,dt);p.halo.position.copy(p.mesh.position);p.halo.rotation.z+=dt*4;p.life-=dt;if(this.enemyHp>0&&this.hitEnemy(p)){this.removeProjectile(p);this.projectiles.splice(i,1);continue;}if(p.life<=0){this.removeProjectile(p);this.projectiles.splice(i,1);}}
   for(let i=this.beams.length-1;i>=0;i--){const b=this.beams[i];b.life-=dt;const opacity=Math.max(0,b.life/b.max);b.outer.material.opacity=.82*opacity;b.core.material.opacity=opacity;b.flash.intensity=5*opacity;if(b.life<=0){this.scene.remove(b.outer,b.core,b.flash);b.outer.geometry.dispose();b.core.geometry.dispose();b.outer.material.dispose();b.core.material.dispose();b.flash.dispose();this.beams.splice(i,1);}}
   for(let i=this.particles.length-1;i>=0;i--){const p=this.particles[i];p.mesh.position.addScaledVector(p.velocity,dt);p.velocity.multiplyScalar(Math.max(0,1-dt*2.8));p.life-=dt;p.mesh.scale.multiplyScalar(Math.max(0,1-dt*1.8));if(p.life<=0){this.scene.remove(p.mesh);p.mesh.geometry.dispose();p.mesh.material.dispose();this.particles.splice(i,1);}}
