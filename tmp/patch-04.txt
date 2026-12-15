@@ -1,0 +1,3275 @@
++        },
++        {
++            "bufferView" : 1,
++            "componentType" : 5126,
++            "count" : 35,
++            "type" : "VEC2"
++        },
++        {
++            "bufferView" : 2,
++            "componentType" : 5126,
++            "count" : 35,
++            "type" : "VEC3"
++        },
++        {
++            "bufferView" : 3,
++            "componentType" : 5123,
++            "count" : 54,
++            "type" : "SCALAR"
++        }
++    ],
++    "bufferViews" : [
++        {
++            "buffer" : 0,
++            "byteLength" : 420,
++            "byteOffset" : 0,
++            "target" : 34962
++        },
++        {
++            "buffer" : 0,
++            "byteLength" : 280,
++            "byteOffset" : 420,
++            "target" : 34962
++        },
++        {
++            "buffer" : 0,
++            "byteLength" : 420,
++            "byteOffset" : 700,
++            "target" : 34962
++        },
++        {
++            "buffer" : 0,
++            "byteLength" : 108,
++            "byteOffset" : 1120,
++            "target" : 34963
++        }
++    ],
++    "samplers" : [
++        {
++            "magFilter" : 9729,
++            "minFilter" : 9987
++        }
++    ],
++    "buffers" : [
++        {
++            "byteLength" : 1228,
++            "uri" : "rock_single_A.bin"
++        }
++    ]
++}
+diff --git a/public/assets/world/rock_single_B.bin b/public/assets/world/rock_single_B.bin
+new file mode 100644
+index 0000000000000000000000000000000000000000..b9e0e51fbdba3ba78e5049c0f74d8de82fb06642
+GIT binary patch
+literal 1628
+zcmbu7dq@;f6vmHfS#Ik3$jqk9^0}_MN>Pw=Z%J?03T*{L|EPr$B8`G-6G|&f#YZpg
+zp_w6Bv9P&VQR?n!h>98&S!9u9MruWvl4TF<-aEL=1_MD0_x!%|%{OQ6+#R2<&G+G8
+z)UEi~P0M}$Lk}i&SbEyh`P5dYSUIiDC}f$AH%4Ag4~H0dI;WFl{zbnl_}$q0cm^7;
+zt+dGL#)(P`&AjZ_FPGCl<7#=DS(P=^Ag7h3(JXUDS74E9?Mof=!}sR$a$3cCBOt#A
+zw=Orx=|xXXJk2B|kMnZ6tGdHNGw~!Nr}u65u+q%3gl(}>UF})Ice~}*PC5G4BGsSk
+z_p_NAFGs7K&M}`vRp%qI(3Hp6^&y|pqAg-fY8J_@D`CAgEDs%f;)g{B+vugvXTHc_
+zJW0dhBIb(>#(&eYy8z{AlvpHZV{vaD^F?xak~q1T`64+yNw1+o=8NQT%i<!|i=6B^
+z>>Ym!rIbb5k-k6LT+Dnash<{_$9yTNzvJEs=2Oz%+*!nWO4=vw%V)im)bA6n)B<D+
+zHSG@3|D(_Kbk>nMn0yY|TwJPPDjh)qt5;a}oPJ@ws!*d>BYG^&TpB>a$PHiIz3>8x
+zxqPfH;+ZSf&DYswr1wfQWotL$;ei&UJNF*7eY{gQF>!=Fw`o)-gl{mS)Zt$1;4VNB
+zF*WGdM5d6hyk^U6U78|XG;Bnwqd)BSwq)KN+x}OUt;T^-*U?#{LQqF;!OgiQ6s77%
+zVK8RPTzviw85OtDL;nQ3`O-a?F45ygLp*xc-HoI(N58DWIW4b|Ys(N?(REit&;Qf*
+zl4$8WN;8EA0$HZqDN7@FZacDq*#D?XOV<P@Ckwk?DX^hZXuPQ}XMX!3ooQ_6cjP<s
+zHmV=h3UPgjX8PPJt}eQQPZWAGAEEW;hj!=Y+*V;GXDb|c%+RR86Z}9;Rv3gpAh?j~
+z0?rTw0pLce8z{&XKbTGGY?u$eFb~|ppO98}SO_y<CQJh#m;*|3uQPa%>H*;}mv~B2
+smEZ-_!4)`CIhaKf-sJjJSOAN_iL797AS)E6Km@43k*o#eV+$qSAIuYo?*IS*
+
+literal 0
+HcmV?d00001
+
+diff --git a/public/assets/world/rock_single_B.gltf b/public/assets/world/rock_single_B.gltf
+new file mode 100644
+index 0000000..3b00fed
+--- /dev/null
++++ b/public/assets/world/rock_single_B.gltf
+@@ -0,0 +1,136 @@
++{
++    "asset" : {
++        "generator" : "Khronos glTF Blender I/O v3.4.50",
++        "version" : "2.0"
++    },
++    "scene" : 0,
++    "scenes" : [
++        {
++            "name" : "Scene",
++            "nodes" : [
++                0
++            ]
++        }
++    ],
++    "nodes" : [
++        {
++            "mesh" : 0,
++            "name" : "rock_single_B"
++        }
++    ],
++    "materials" : [
++        {
++            "name" : "hexagons_medieval",
++            "pbrMetallicRoughness" : {
++                "baseColorTexture" : {
++                    "index" : 0
++                },
++                "metallicFactor" : 0,
++                "roughnessFactor" : 0.5
++            }
++        }
++    ],
++    "meshes" : [
++        {
++            "name" : "rock_single_B",
++            "primitives" : [
++                {
++                    "attributes" : {
++                        "POSITION" : 0,
++                        "TEXCOORD_0" : 1,
++                        "NORMAL" : 2
++                    },
++                    "indices" : 3,
++                    "material" : 0
++                }
++            ]
++        }
++    ],
++    "textures" : [
++        {
++            "sampler" : 0,
++            "source" : 0
++        }
++    ],
++    "images" : [
++        {
++            "mimeType" : "image/png",
++            "name" : "hexagons_medieval",
++            "uri" : "hexagons_medieval.png"
++        }
++    ],
++    "accessors" : [
++        {
++            "bufferView" : 0,
++            "componentType" : 5126,
++            "count" : 46,
++            "max" : [
++                0.14463868737220764,
++                0.13458546996116638,
++                0.12174663692712784
++            ],
++            "min" : [
++                -0.14197711646556854,
++                -9.681238033465434e-10,
++                -0.12800288200378418
++            ],
++            "type" : "VEC3"
++        },
++        {
++            "bufferView" : 1,
++            "componentType" : 5126,
++            "count" : 46,
++            "type" : "VEC2"
++        },
++        {
++            "bufferView" : 2,
++            "componentType" : 5126,
++            "count" : 46,
++            "type" : "VEC3"
++        },
++        {
++            "bufferView" : 3,
++            "componentType" : 5123,
++            "count" : 78,
++            "type" : "SCALAR"
++        }
++    ],
++    "bufferViews" : [
++        {
++            "buffer" : 0,
++            "byteLength" : 552,
++            "byteOffset" : 0,
++            "target" : 34962
++        },
++        {
++            "buffer" : 0,
++            "byteLength" : 368,
++            "byteOffset" : 552,
++            "target" : 34962
++        },
++        {
++            "buffer" : 0,
++            "byteLength" : 552,
++            "byteOffset" : 920,
++            "target" : 34962
++        },
++        {
++            "buffer" : 0,
++            "byteLength" : 156,
++            "byteOffset" : 1472,
++            "target" : 34963
++        }
++    ],
++    "samplers" : [
++        {
++            "magFilter" : 9729,
++            "minFilter" : 9987
++        }
++    ],
++    "buffers" : [
++        {
++            "byteLength" : 1628,
++            "uri" : "rock_single_B.bin"
++        }
++    ]
++}
+diff --git a/public/assets/world/rock_single_C.bin b/public/assets/world/rock_single_C.bin
+new file mode 100644
+index 0000000000000000000000000000000000000000..5a4a612c23f8965ec846aea8d98360293be50a5d
+GIT binary patch
+literal 2192
+zcmb`FYfM{Z7{{N1j<F$joB<PxP}*@Rw6=h3w4C?dluPC|Hrzsyiwe_eG=oh1;1{!@
+zWP&lK+*V*FrNaxzU|}GTc}mT6qGq~DHgG85E{0@@$r3Su8{&KMG-n^qw|zLz@Be@D
+zT;B8MtuqXZCkwj89aTSwbqbxgH3-rCF99odHC?`=i}gy@3tly?(b(;DPRq=Cq^9dM
+zKY3}*7l*n<HJxK0WxFogo|Tk(UyVbey{6D}qEefia#($Hf>TuL=67GT+pm8!I;**7
+ze^A=iU=gFr^3m#4y`<DtclWS-PyL5pHGRi0>!rQ3mun?8o!xpuqBZYFPI=Yz?LZfs
+zb7bN<QB98xwz4@nJ4I2c&kl=Y^iH&EzL(T=QSGEeYho&GV`{qXNIar7>sEfZtLduI
+z^CGP&>ss(CHO$<w(fqwl2}n&hPONxoO@GC>sMNbXx7f^qgUg~)=fBf|4wpn?PCZ_z
+zZeyNP_Ih0NK?}=s%3hE2_x<0`D0@A=X>_rAPTA`*vhqBq9?wa9AEzEWH?*@pPCa&6
+z8&RjrjNeOdX6!C#VH^o@F$UMRF^0d{!FcovXX6VeQ1)^V<`i)Hd<*lOvKO#BmghNT
+zFW`a8O{|_%_5v;%;&VA=FW|fbE>_PeVC`@dI}hc@?PlgFdk;BTo>KOdotOB3P|BXt
+z8NvUTlKSO{ldPXo_LM*7@cW>ozN?<sQBuFRIA#do7zPqzEs1zMw-@dI(}cl1<j*^+
+zOR=bPqE{z=8{0YkJU;!I8|B_PkGkV-`fHXKwOAW-3gzZy`3`2ifwvTWf-0K(q|99?
+zU7mmZsq14&u}<_>K?zRIJ&SsrZZvYBlJ2JK*%<<7Y`%uu9;A(n#(#%oNFhJFQMt7S
+zX9bS?cU5M-hEsb7QA7D|)Vj2oCilL4T0kj#&Y=B$hw;<Z-wn$7UB@<KXYCcV5NyGY
+zbAOmf-bWWcD6PBpQii;1vbqc#mL^bbeH*&a+U7r-P&0>?_Ign0SC0Gc=XlSM|D5Bu
+zihcjy=tP;%{EA99rusB#E)+Fk@+oVSdF9NDie1V%$~#n^Gw<6Dw0QR_(iN8ClEQia
+zo#b3A_63f6(DbG0`_2&XdZBrB^(ebH<r(@lbLi^YQ)v5$!{@Ge#Vp^g+M5XvoAmGc
+z`g0?G+u%Wl#Z+H%dw-wYtM*O`KOOM*{&mLebHsblKl4er^h>Kh@A)VZPmwn))tRsk
+zQXvF%<Vz&VM))v<LI7xB1FRz|j68x+@&&+JcoHncYe+tfd;pKYMlh0Sgd`B)QP7ev
+z2x3W$CHisFVIk21TOgRswUKCpt*{2x!!{DPK{h-@NMkmnlj=Z7BQcHaNq}UCCNUaf
+zAdZm67|@e_0@)^z=|(WX6JR3I1o03KDPV>O$N(!m2APlrn~Ac+CX&s7D55eUl4Mih
+EKMr$4mH+?%
+
+literal 0
+HcmV?d00001
+
+diff --git a/public/assets/world/rock_single_C.gltf b/public/assets/world/rock_single_C.gltf
+new file mode 100644
+index 0000000..6d9895f
+--- /dev/null
++++ b/public/assets/world/rock_single_C.gltf
+@@ -0,0 +1,136 @@
++{
++    "asset" : {
++        "generator" : "Khronos glTF Blender I/O v3.4.50",
++        "version" : "2.0"
++    },
++    "scene" : 0,
++    "scenes" : [
++        {
++            "name" : "Scene",
++            "nodes" : [
++                0
++            ]
++        }
++    ],
++    "nodes" : [
++        {
++            "mesh" : 0,
++            "name" : "rock_single_C"
++        }
++    ],
++    "materials" : [
++        {
++            "name" : "hexagons_medieval",
++            "pbrMetallicRoughness" : {
++                "baseColorTexture" : {
++                    "index" : 0
++                },
++                "metallicFactor" : 0,
++                "roughnessFactor" : 0.5
++            }
++        }
++    ],
++    "meshes" : [
++        {
++            "name" : "rock_single_C",
++            "primitives" : [
++                {
++                    "attributes" : {
++                        "POSITION" : 0,
++                        "TEXCOORD_0" : 1,
++                        "NORMAL" : 2
++                    },
++                    "indices" : 3,
++                    "material" : 0
++                }
++            ]
++        }
++    ],
++    "textures" : [
++        {
++            "sampler" : 0,
++            "source" : 0
++        }
++    ],
++    "images" : [
++        {
++            "mimeType" : "image/png",
++            "name" : "hexagons_medieval",
++            "uri" : "hexagons_medieval.png"
++        }
++    ],
++    "accessors" : [
++        {
++            "bufferView" : 0,
++            "componentType" : 5126,
++            "count" : 61,
++            "max" : [
++                0.1586364507675171,
++                0.19468727707862854,
++                0.16218942403793335
++            ],
++            "min" : [
++                -0.18526723980903625,
++                -9.38796074478887e-05,
++                -0.18201489746570587
++            ],
++            "type" : "VEC3"
++        },
++        {
++            "bufferView" : 1,
++            "componentType" : 5126,
++            "count" : 61,
++            "type" : "VEC2"
++        },
++        {
++            "bufferView" : 2,
++            "componentType" : 5126,
++            "count" : 61,
++            "type" : "VEC3"
++        },
++        {
++            "bufferView" : 3,
++            "componentType" : 5123,
++            "count" : 120,
++            "type" : "SCALAR"
++        }
++    ],
++    "bufferViews" : [
++        {
++            "buffer" : 0,
++            "byteLength" : 732,
++            "byteOffset" : 0,
++            "target" : 34962
++        },
++        {
++            "buffer" : 0,
++            "byteLength" : 488,
++            "byteOffset" : 732,
++            "target" : 34962
++        },
++        {
++            "buffer" : 0,
++            "byteLength" : 732,
++            "byteOffset" : 1220,
++            "target" : 34962
++        },
++        {
++            "buffer" : 0,
++            "byteLength" : 240,
++            "byteOffset" : 1952,
++            "target" : 34963
++        }
++    ],
++    "samplers" : [
++        {
++            "magFilter" : 9729,
++            "minFilter" : 9987
++        }
++    ],
++    "buffers" : [
++        {
++            "byteLength" : 2192,
++            "uri" : "rock_single_C.bin"
++        }
++    ]
++}
+diff --git a/public/assets/world/rock_single_D.bin b/public/assets/world/rock_single_D.bin
+new file mode 100644
+index 0000000000000000000000000000000000000000..3e659beb2413c6b1916f2a7a2262c9d0c9bef502
+GIT binary patch
+literal 1348
+zcmbu6ZAep57{?!L%c)D<e7mJK-;qA(77?M_IU`W)i{uowOcK%3UMcN`W?|G4iZoDX
+zP^NR%tt_=#QMtPti3Gi%r6NgbfmRTXzE~I*oqMjr^~3$-h3EPI{(l~xb2!(&`|eZk
+zd}>e3cSo9i8Eh$uHC2rzp^@WfI4OS~58#A+ptYHk<NStBu4?$J$vyKeUCO1_a+=4V
+zzi5)<?92>$ZUUK+<Ebqyoe7xO)hEa6qe2mo&o5`RPmbe<yG_E(=8v-`Iez1O#R)T;
+z$c!9Um1;b~OjAvUQOZtjgJ~qt)*CTD%}Lq&>=@mdHl*;#@pQTawYQ|;e`Ot1$6B0J
+zd(v5|^)6A1cig7l*mM)wwyCkG4BoHnq+ZlT&)~eK4iuddvY<MgTjr!*)J3nu$&=zf
+zQJDqL;Cp{rx>wXi&){(84%%){S)#)I&C$1LE>$5fnsv}zszP32Yp1!Og73M)QZK0B
+zbIeZar7Gm5neDv*wY*}^$FLlZD=@mq9!!2`ZRMUhbTXt16<^NgnZ0K{N9L=sr`aD3
+z8w>djlf9_A@SW#pst+2kYefYI5A!dyS-jb<!>s0|QOdtkllhtn12(^JMpDjrWaaYQ
+zF4P8xFgJM0)95*hFN`RWH23Z-!jbF^lx2O3q<2$1$;3n6>!|XCnwQSV<y%W0>xK7e
+z$!Rdi?f?BCfzAY-v+AeXEc|Qt4EphbU2>m(S0a7q(f$g3{ikw%pXv*;X$RbmgI8&O
+zsV1-c^u|9ZKeP)aS+e<HW$u09TubglgWS6*pI@Uhb$ti)!4LwgAefX2)<Oh?ksbzG
+z&_NUgk{$?Zh=w(wAzcGO5Kl5S>1yzUaEJw8(tRP6Py+aq?oZrmvQI_23Iae03`By0
+X)H?7X6$2|E5#nGaDTe&?7~=i|@i7aN
+
+literal 0
+HcmV?d00001
+
+diff --git a/public/assets/world/rock_single_D.gltf b/public/assets/world/rock_single_D.gltf
+new file mode 100644
+index 0000000..abdc154
+--- /dev/null
++++ b/public/assets/world/rock_single_D.gltf
+@@ -0,0 +1,136 @@
++{
++    "asset" : {
++        "generator" : "Khronos glTF Blender I/O v3.4.50",
++        "version" : "2.0"
++    },
++    "scene" : 0,
++    "scenes" : [
++        {
++            "name" : "Scene",
++            "nodes" : [
++                0
++            ]
++        }
++    ],
++    "nodes" : [
++        {
++            "mesh" : 0,
++            "name" : "rock_single_D"
++        }
++    ],
++    "materials" : [
++        {
++            "name" : "hexagons_medieval",
++            "pbrMetallicRoughness" : {
++                "baseColorTexture" : {
++                    "index" : 0
++                },
++                "metallicFactor" : 0,
++                "roughnessFactor" : 0.5
++            }
++        }
++    ],
++    "meshes" : [
++        {
++            "name" : "rock_single_D",
++            "primitives" : [
++                {
++                    "attributes" : {
++                        "POSITION" : 0,
++                        "TEXCOORD_0" : 1,
++                        "NORMAL" : 2
++                    },
++                    "indices" : 3,
++                    "material" : 0
++                }
++            ]
++        }
++    ],
++    "textures" : [
++        {
++            "sampler" : 0,
++            "source" : 0
++        }
++    ],
++    "images" : [
++        {
++            "mimeType" : "image/png",
++            "name" : "hexagons_medieval",
++            "uri" : "hexagons_medieval.png"
++        }
++    ],
++    "accessors" : [
++        {
++            "bufferView" : 0,
++            "componentType" : 5126,
++            "count" : 38,
++            "max" : [
++                0.14463868737220764,
++                0.16293124854564667,
++                0.12004894018173218
++            ],
++            "min" : [
++                -0.14197711646556854,
++                -9.681238033465434e-10,
++                -0.12970057129859924
++            ],
++            "type" : "VEC3"
++        },
++        {
++            "bufferView" : 1,
++            "componentType" : 5126,
++            "count" : 38,
++            "type" : "VEC2"
++        },
++        {
++            "bufferView" : 2,
++            "componentType" : 5126,
++            "count" : 38,
++            "type" : "VEC3"
++        },
++        {
++            "bufferView" : 3,
++            "componentType" : 5123,
++            "count" : 66,
++            "type" : "SCALAR"
++        }
++    ],
++    "bufferViews" : [
++        {
++            "buffer" : 0,
++            "byteLength" : 456,
++            "byteOffset" : 0,
++            "target" : 34962
++        },
++        {
++            "buffer" : 0,
++            "byteLength" : 304,
++            "byteOffset" : 456,
++            "target" : 34962
++        },
++        {
++            "buffer" : 0,
++            "byteLength" : 456,
++            "byteOffset" : 760,
++            "target" : 34962
++        },
++        {
++            "buffer" : 0,
++            "byteLength" : 132,
++            "byteOffset" : 1216,
++            "target" : 34963
++        }
++    ],
++    "samplers" : [
++        {
++            "magFilter" : 9729,
++            "minFilter" : 9987
++        }
++    ],
++    "buffers" : [
++        {
++            "byteLength" : 1348,
++            "uri" : "rock_single_D.bin"
++        }
++    ]
++}
+diff --git a/public/assets/world/rock_single_E.bin b/public/assets/world/rock_single_E.bin
+new file mode 100644
+index 0000000000000000000000000000000000000000..54de0d6949e86c674384d8b2aae14ce010efec21
+GIT binary patch
+literal 4300
+zcmb_deN<Id7T+SFiQi8lP(Xb?z=uARj}&<49P_C-lPHjY8YqVP`~*_VtkDoe)NJ)o
+z;|XerspMj&Qkc=?y?4vXnkFk<S?XBR$C$3n$;?*Tj5hn6+hHBo>ip4K@z&kH-~O%N
+zK4;&3&%F$s?+EOe@&XAObdd~H_}<`JKiAg{2&Ou|!CmI$p5wD76CJ-Dv{<Yko?#<8
+z?*8Nf;i;JH_3QZBRTZM2!dDIumG7@|iQ1jbSx%L23W*lFZ{B*M^2c|c^Jjei#*u=A
+zV;R2}FMedJKe8~BuG$wyRGyN&%g6Pvj4MtZe>LT@sO?kssb9yhrfqEJ>s)VOejVT4
+zoEYF9$BB7<9si+6gz#*x+|jOb>&qSj_?LdPxc#^Ci8Es9!7ERbx|BZ?9e+7zt&@9-
+z6TT!mzGeL!KlikB-|y4$^`E#1_x#}M9MJLL#&pq7;<8G=jwihrPhsQzWbe^xqVh^h
+zBpsXo8mT-#pXm6EC(aO28+w?iyvy645nlWL>}QFNe{WkSYH30&QF)nfzo?yJ8%%V(
+zQ~cjWZP)N(pUPV@J`%OCtaFBrpXxJI+%K#?m9FycC&R@3j!DgO>Uiuwg97}0u~8Dx
+z@!CIaBHVNJ(+0nef8(qW@7?l{XsYA6E91pFAFeMYDqrcZ6g|9mixM4o&RQruYqtCR
+zDzB`fLif0PQ<abVCY$mzUtWBR==eR$`}w%%;;vY#<M$R`@N-XT&A)v*{!>+ic)#9_
+zApsqqTU;vo`J&*cU&k{m8|c!R;mkxUyI!_k<R;48%9d~5CUg^JZe^L-ztjtqxs`os
+z_X@v>GPg21%G6D?vVZx^{Y<nnPiVcUGttU&E_vu~uY-}0tpew!ZxeW9kXPWMUE2j-
+ze6c~`=Kebb*3Pb@&YNABi58Z8ahu3Zl(~g9#+bT^GPkgUA8ZkR6J>5;`EBO9Cd%Bx
+zCQkDTzlj$1)VgOx9}ZWo!1MjhzBgQ|6Zx=avv01)M@29bZ5>!t<rTV#HYPDSrB3K3
+z+L*+3Kh_G}L>rSh{RNNEO|&tIe7_lW4zZuaU+d#|?|R{rsO#&*Ft6}Q)b)9(Q?2kx
+z)b;&s<TJu2QFk8$|F%WUljGic2b0(`-#j-Qxh`?{`{vv^a$TY)%zQo^xqdUuJVzX5
+z&hf-}^W1Ud`STl0A4i`5+FbehmGe`P>vCQya$U|xMXt+vsL1sv++l416%0Qc6{oAd
+z3;bh33q5cyn-#1&HcINDU*Gn(H8;|O)`!`nmtz?j?4kCw6c)8OJVknTw&Qup-$(bP
+zxmjCH5sQr4Lu0=>PTw5qJ|sQWH_MH<7!Td_It|1bV~qozMtY>AAN#l{I8}O{Dqm#u
+zIN3-~m#?KCpPgiE{JM!=uIXwt9;--}o}%j2B(bHH4o@m$6Z$2l{QUEiqW^0#GYxyz
+zOSD`2J2Wz6Ovin#IeaUyW$lM_z%&<|{cY6<^c(zse=mM^PfM%pt)_mQ-*)2^-G6lf
+zd$RUmtL#mkPxbgx_S4iRdOVua>H}>ZwT+M4jQ@SHo4Rg~GR`;rhxSVH(vqq?L-pLD
+zE9>yRWDn{L)iu>V4Hq$P{P#3{Fun_)9Uq67$#3Ng>?b>(@0zd(TEDd?>l>TH68yQ$
+zi~PBBpA*${t$&75gL-JMcc|*ud3+ZljMeC`|7%}E^{D#3?+(*y^pv!+J3Okc_VeoY
+zBQ)#Qvox;tA(lC41<OUg>4T@m|4#Y5bRIkQpNjrBPDe4-!{;Vzb)MUory4`BHaM=6
+zp?cI>ok!Kr<}9M4ah)^GOZhYF*jMLK{kr?rc_R1K{zbkod!05T_^l>t4^Fz{eA>@k
+z=y<2p^SQ)P%1(vsp(_>>+AYu1BF~uad*V(X>5!hhiahq%&?efe`z1PO`pOPn_YIl+
+zS;334)_FMBC>+v6uiteoaOKeO5mG<2=4#+Pe&4Rxa+rGd)U)x+JjJ`9JF7a6dM3F?
+z?yKtRndA;RTUFQfGZ<z-4;YMBJTf=pUC<MPpf`j<S7d#0y`FdlK^J%kiZJhudSAQ%
+zx<enZW3)pYSfCdS#47}%F-9Yg!HOb`MPP%waa}h?H_U}j&<*BcoCgb`Ga`=*VK%yh
+zp%`N^?h^~cU;xGe5Cww}d5i)p?q|W>EV#NIhC(6C#5fa%z#<q0sTfnC6qZ5?jK(+`
+z%Hd%c1L+vkVL99j$uJUsPDsO;hWQG}0D_Ugqp%VvBw<W~#lT=3Ou{$`Cct>ege;6%
+z@JILqOokkcIWPt8hly|>{_-FjV>aefAs6y7=EDOp4GO@8(FJ3nKTL-QAq?igEQo*-
+sm=E_LTLAq~odc1`N+2B7=`aG8Kp7<BwG141Jp#k=dJGcqT7vWbKbfOfwEzGB
+
+literal 0
+HcmV?d00001
+
+diff --git a/public/assets/world/rock_single_E.gltf b/public/assets/world/rock_single_E.gltf
+new file mode 100644
+index 0000000..a8d6bdd
+--- /dev/null
++++ b/public/assets/world/rock_single_E.gltf
+@@ -0,0 +1,136 @@
++{
++    "asset" : {
++        "generator" : "Khronos glTF Blender I/O v3.4.50",
++        "version" : "2.0"
++    },
++    "scene" : 0,
++    "scenes" : [
++        {
++            "name" : "Scene",
++            "nodes" : [
++                0
++            ]
++        }
++    ],
++    "nodes" : [
++        {
++            "mesh" : 0,
++            "name" : "rock_single_E"
++        }
++    ],
++    "materials" : [
++        {
++            "name" : "hexagons_medieval",
++            "pbrMetallicRoughness" : {
++                "baseColorTexture" : {
++                    "index" : 0
++                },
++                "metallicFactor" : 0,
++                "roughnessFactor" : 0.5
++            }
++        }
++    ],
++    "meshes" : [
++        {
++            "name" : "rock_single_E",
++            "primitives" : [
++                {
++                    "attributes" : {
++                        "POSITION" : 0,
++                        "TEXCOORD_0" : 1,
++                        "NORMAL" : 2
++                    },
++                    "indices" : 3,
++                    "material" : 0
++                }
++            ]
++        }
++    ],
++    "textures" : [
++        {
++            "sampler" : 0,
++            "source" : 0
++        }
++    ],
++    "images" : [
++        {
++            "mimeType" : "image/png",
++            "name" : "hexagons_medieval",
++            "uri" : "hexagons_medieval.png"
++        }
++    ],
++    "accessors" : [
++        {
++            "bufferView" : 0,
++            "componentType" : 5126,
++            "count" : 121,
++            "max" : [
++                0.23278957605361938,
++                0.19468727707862854,
++                0.1627117246389389
++            ],
++            "min" : [
++                -0.2553517520427704,
++                -9.38796074478887e-05,
++                -0.18480737507343292
++            ],
++            "type" : "VEC3"
++        },
++        {
++            "bufferView" : 1,
++            "componentType" : 5126,
++            "count" : 121,
++            "type" : "VEC2"
++        },
++        {
++            "bufferView" : 2,
++            "componentType" : 5126,
++            "count" : 121,
++            "type" : "VEC3"
++        },
++        {
++            "bufferView" : 3,
++            "componentType" : 5123,
++            "count" : 213,
++            "type" : "SCALAR"
++        }
++    ],
++    "bufferViews" : [
++        {
++            "buffer" : 0,
++            "byteLength" : 1452,
++            "byteOffset" : 0,
++            "target" : 34962
++        },
++        {
++            "buffer" : 0,
++            "byteLength" : 968,
++            "byteOffset" : 1452,
++            "target" : 34962
++        },
++        {
++            "buffer" : 0,
++            "byteLength" : 1452,
++            "byteOffset" : 2420,
++            "target" : 34962
++        },
++        {
++            "buffer" : 0,
++            "byteLength" : 426,
++            "byteOffset" : 3872,
++            "target" : 34963
++        }
++    ],
++    "samplers" : [
++        {
++            "magFilter" : 9729,
++            "minFilter" : 9987
++        }
++    ],
++    "buffers" : [
++        {
++            "byteLength" : 4300,
++            "uri" : "rock_single_E.bin"
++        }
++    ]
++}
+diff --git a/public/assets/world/tent.bin b/public/assets/world/tent.bin
+new file mode 100644
+index 0000000000000000000000000000000000000000..182c7763f3fbfc2e091596612e2087d2fcd4d5d7
+GIT binary patch
+literal 6148
+zcmeH|TWl3o6o&t5tKbEw)KU}yMT)54g%&T^In+x<iXb9Xynra;g%*k;Y5|!R6wy{u
+zDppavwM7e9qv#vwn3xiMFeXMoC6GQezWCsaZ^YpG_sp8knX}Ivi27i{PP*1VYk%wC
+z>rCg&>DXJDtp0YRGpu>K(-G0Xt>3P7C&Z-b5Mz9P>8T5RRFm<w>9uKPmd~qjAd5Lp
+z_l*9`?31x+_h>`l6Q{M8j7{qd+>g`jRmP@u2Ie@ey<}`!XJ|Uwkc`vpRmP@u1~PG4
+zdvzY=wXQQr4(73G@>;iPoq<f8)?S@Q`A|K{=f|Hjt0u3EP19F>;<WaXv1ysp`1o^X
+z)$CQqrgaA9IIX>8Y&tX#pF^D|L;Jm^ZquO|%-p<JQp?cV8=A*3TGtsQ2Q%0-d9B;D
+z&O;_nYp>3uyw>GCXx?Ld7e+PTQIR^|kIEbEGtR-DI;|(8T7Bd_s0`naX<B{cJcsYz
+zp>j@Clkw}OcZA2JX)=D@`1~a2sE=wgzBavwJSI((VZBg(Cpb^L%oWvSSRd&#yjM|8
+zhV>uicY;2h!bde3){poM`KVSOK6kAp`3Xtx@#xl)4d#0x**QU-4DoT=ytjS-6Vdck
+zK29h5I<`5!e=cq2^!ccELO!{)nJ46<d~)X>(-Qe@#g3OtP43;dw_?jT)u!&{Qiqv!
+za<zRPU)$&L^$U}RXPum8)@}azZC>BkEvwDG`u6TSY(1AeeaY(_UOsG{N9XEIt}**M
+zNBzPh);Y-=KjE46^N>F|Kc9n>_n*(fzxDk5*Wa)IlmD)tCnUNycRAT|=dWWELmIoC
+zaNhdocjj7i-2UeW%1wVbvya!B*`ICScJ5a-hph9kZu5z&^Ec01ZYq>rzbHxTtf)5G
+zWyM=s=atLfQfB(ORNl%}C#8(hsbk01`7^0c*we5sNpHCpo;y05*DId>e1RvgU6S51
+zJ`sjHZsG*z$-xJnk+U*B7kwg(=}q;2Hl08I{$%p%6J(d4lUK4_6TNF+v%)i?jHyeX
+z-s_-O*g(_QCFw1C#POsI!#*z8#LRi<6JZRViuX4?zGpUG>p>PidY0A4HV@~NnamO&
+zE_3Y~Y5!a?yy>T>{F&wYiPyenh5J#))Ggna*m*3x=ffyxq!==v)y(^o$(a5e-<J%Z
+z9DLxJ^ZumIlYXyc&wQ@*dw5(7`|v~2vM-oJKB2nzJj5}Js*-!y&+}&=teK?uIb09x
+zY|Q?@wv_oksW5Xq^)Ta~kG$`TzMR!Dyj<rA*TXu7G5?o6zZaB8n4ER-519QJl&Z{|
+z%WIdPZ>s16QVZ#XFo`h3J@xQ;>G%E@+(`G#RyQWZ!)K+^&q{wzybiC{f9^l=>7UK_
+z<}9wx<Y{lGzh-*K$Y(Z7v@WeF6V%05_w?PO%qb`ktN^Ft44jDp5(nTk<RKpeB@V>t
+zI158iEU_5ppa{b-M&cNZ#wc8b5fVqB1jBIw3MCfeY+Q(QF<9bYoR2{mijfjW;yhf8
+zOE6L5L|lr?aRsJGoPuj{4X#I-#4=oot5A;d631gKuEPY3lQ<5OP>RbiS>j||jT<l(
+zRT8UkBW}j6m?Lox?!YYEi5U`SU>a`2?WmMki3-fdEl5aApc)Qt!c2)XF&%f|ZY+?v
+z0QcZNEW}cYOYtZk!Q)sgaWNjiB0P-w66a$s9>e{pkywL=Fc0@)iNqy%5Vcr_6%toq
+zIiAAPSSfKOo<JSyu}b19Jc(z}fVC3WVl|quUj7M9^7kB`#Tqn9Y{WWjzzf(UaT7M;
+z6}*aOiOqNk&*Me3NNmB&cnu$58@Avbe2CZa2HwMFyoEQh6>ZodaR)lE9j$1W*p8ie
+d8}DPc#NGH9AK_heN$kR>=)@=Jme`G5_#34Z){g)H
+
+literal 0
+HcmV?d00001
+
+diff --git a/public/assets/world/tent.gltf b/public/assets/world/tent.gltf
+new file mode 100644
+index 0000000..cf47e09
+--- /dev/null
++++ b/public/assets/world/tent.gltf
+@@ -0,0 +1,136 @@
++{
++    "asset" : {
++        "generator" : "Khronos glTF Blender I/O v3.4.50",
++        "version" : "2.0"
++    },
++    "scene" : 0,
++    "scenes" : [
++        {
++            "name" : "Scene",
++            "nodes" : [
++                0
++            ]
++        }
++    ],
++    "nodes" : [
++        {
++            "mesh" : 0,
++            "name" : "tent"
++        }
++    ],
++    "materials" : [
++        {
++            "name" : "hexagons_medieval",
++            "pbrMetallicRoughness" : {
++                "baseColorTexture" : {
++                    "index" : 0
++                },
++                "metallicFactor" : 0,
++                "roughnessFactor" : 0.5
++            }
++        }
++    ],
++    "meshes" : [
++        {
++            "name" : "tent",
++            "primitives" : [
++                {
++                    "attributes" : {
++                        "POSITION" : 0,
++                        "TEXCOORD_0" : 1,
++                        "NORMAL" : 2
++                    },
++                    "indices" : 3,
++                    "material" : 0
++                }
++            ]
++        }
++    ],
++    "textures" : [
++        {
++            "sampler" : 0,
++            "source" : 0
++        }
++    ],
++    "images" : [
++        {
++            "mimeType" : "image/png",
++            "name" : "hexagons_medieval",
++            "uri" : "hexagons_medieval.png"
++        }
++    ],
++    "accessors" : [
++        {
++            "bufferView" : 0,
++            "componentType" : 5126,
++            "count" : 176,
++            "max" : [
++                0.2580000162124634,
++                0.5160000324249268,
++                0.2580000162124634
++            ],
++            "min" : [
++                -0.2580000162124634,
++                0,
++                -0.2580000162124634
++            ],
++            "type" : "VEC3"
++        },
++        {
++            "bufferView" : 1,
++            "componentType" : 5126,
++            "count" : 176,
++            "type" : "VEC2"
++        },
++        {
++            "bufferView" : 2,
++            "componentType" : 5126,
++            "count" : 176,
++            "type" : "VEC3"
++        },
++        {
++            "bufferView" : 3,
++            "componentType" : 5123,
++            "count" : 258,
++            "type" : "SCALAR"
++        }
++    ],
++    "bufferViews" : [
++        {
++            "buffer" : 0,
++            "byteLength" : 2112,
++            "byteOffset" : 0,
++            "target" : 34962
++        },
++        {
++            "buffer" : 0,
++            "byteLength" : 1408,
++            "byteOffset" : 2112,
++            "target" : 34962
++        },
++        {
++            "buffer" : 0,
++            "byteLength" : 2112,
++            "byteOffset" : 3520,
++            "target" : 34962
++        },
++        {
++            "buffer" : 0,
++            "byteLength" : 516,
++            "byteOffset" : 5632,
++            "target" : 34963
++        }
++    ],
++    "samplers" : [
++        {
++            "magFilter" : 9729,
++            "minFilter" : 9987
++        }
++    ],
++    "buffers" : [
++        {
++            "byteLength" : 6148,
++            "uri" : "tent.bin"
++        }
++    ]
++}
+diff --git a/public/assets/world/tree_single_A.bin b/public/assets/world/tree_single_A.bin
+new file mode 100644
+index 0000000000000000000000000000000000000000..a3baf092cbc2c649bbfc40b9ffe81d6b27dd60ea
+GIT binary patch
+literal 3340
+zcmb7GYfMx}6h0^@52;v1L3#Knj|Bx3?YgWp;{#kC%1Z%xh=$Y$lqwW$jdI1d8dN}3
+zw8phHsG&hCmPVyT_wFUyS{p*eHMNbBmiTC5ZHUs^WKEPFu1-4L<fiM7{l0I`oO9-z
+zJLkuyHt(mdTTC>v@sgaXp}(B3r;qDQbjYupsFwD77Hjn^G12i+Td0;ku5YmR%{9@Y
+zu#2*mE-ZR-;hhu{-Lu(j)za(xj<ydBsbxEV+tvQ6I{W5o8XjY(m8FMeExj(<hnn?v
+z`qk|PR7)Fe-qy`JJ00JWK(%yE-x_POznzxuZjiNf(3Kx9lmyzTOJ0RlOS=WSQb-4u
+z_kFbNj6O89iA>4_W{vJ8&gi&`<Faomuq*L*h%>tFnya-u3D_)eo$QSM<krRujmf}b
+zmw8#8(T7~Fwx@U&Q}>!3vNQUuMIs-MDW*3kH(Q+1+xG>L7QbTpU2+a_Mpx8Mkbn0n
+zrgxKai8H$Aqph;LJN7?)%;JphDh0z?Z<`!@{g>IVs^2bJDob8A+2`y5qNNjVx5(d4
+zvB@7)_gJ*_ypUW%{=P0B$!Z{4+J2&il)KpEjOF(&T3SEyLHoWyoBViFo2;e74=2*o
+zawK!)?#t<F+>zfaGOBS$4sZ!o<Bt4IWRx0r<iYw8bR7FXcJ#&9j=uQX(HCDk`r>Ox
+zUwr+ve?ASr6u~(2b2*n4q|q?k=giON%+KY#Gh(iq&zYak`DsDKi}PM`y6;qV&6)e+
+zd@m=0?tY|Wd~H9N%o^Q;$>ZHAtmBrEbP!5waDUKm3%+kzeHv@U{p8S0){Xo9F{x@j
+z_dBO{iCX_x%u=<U`#u#KujU>7IaQ6H^2kv0xbME_)6{*_wj_1mQkA0a2i2vp-aqu@
+z*!e}Q*BVDYOh{)F19YS_G=p{H+D}FwxbN7P_vigM^S+KgxnIZo@q0Rc7yf<fSGieN
+z?3WZjw^$N!#GUE%UDVP<m6%N{*yW8~^pNKs`e@~6a`gd8nUr@&uD#f9yt=B3hHNci
+zVoqmcp<)W`qGfFjRLrq?H<9&wC1u0Ld$O1_)Za^ypo{A6&ry0U!)Qm1q;$tlC1Sj7
+zbW_})wUY8E)tidm9-LgGG{0r0;g-WRMD|fGFErD0_3_G+uP+&Id|{?>?i-js@-?=(
+z%1rkaEmWS@uVrgG%ryVU2Kunn!x~U3DZYiXiB`_};?L!*b&@hN=7B8s6#IxC#GJ~3
+zlO(7_QcmSRl*Js;XZlr7n!HL<_Ai@G#Q3?&=D6*vC8fS@6cxSQMb8t^^ZV#o{0?GV
+ze2W(JpN;;<qJOQp_(tNpoI(G==zkab7jwk8_(qHHE{S*-1@9vE5#wV1uIhj9C~EOu
+z#rW?1FW+6%pH`1kwzsb%J)Mh{fO}(@n_C%~cs@<pi!;0uXLu~mu&BixsiuPM*;Y=J
+zpUmn!@5FhYjPpD=+gyt|{t?%Vjlt!_qppf|zntL;oMBNn*S@QSuU${3yB(uqKA-0s
+zIM1RM{fo8jJ30-|2db2;gRO>F)ncFe6EFIBRkj*LKjOKCb)AN1cvg?pY7lG1yVqc!
+z!JPin|Lr4w&+hyeXW7oQ8pK-htgO;b!vOYqcA(WD)`mhjxIrlXhCl>NgW-t7!4)E5
+zI(Q&@z%Yo0SQvpg0z6?1Oo3U5vtSa827ed}qhJE~!AJ;%@!$g!Aqd`tH^2qa1zv+-
+z%$tcg6JoGx9E2f;K?te<h(e449jaiMfj9%Ef){v$9#Ib_02m4kk-;2P?hua{4|7p@
+zK_X%zEC34gAR93o^05-Yh-ie_kOT%OKrDbIkO0Y$g_wnZlH-6tE@Cbe!hBc=nTVON
+e3?{?t;0uc(1C~M><RGU)9`Yhsj+}zg<?s);|6rQ{
+
+literal 0
+HcmV?d00001
+
+diff --git a/public/assets/world/tree_single_A.gltf b/public/assets/world/tree_single_A.gltf
+new file mode 100644
+index 0000000..0c23009
+--- /dev/null
++++ b/public/assets/world/tree_single_A.gltf
+@@ -0,0 +1,136 @@
++{
++    "asset" : {
++        "generator" : "Khronos glTF Blender I/O v3.4.50",
++        "version" : "2.0"
++    },
++    "scene" : 0,
++    "scenes" : [
++        {
++            "name" : "Scene",
++            "nodes" : [
++                0
++            ]
++        }
++    ],
++    "nodes" : [
++        {
++            "mesh" : 0,
++            "name" : "tree_single_A"
++        }
++    ],
++    "materials" : [
++        {
++            "name" : "hexagons_medieval",
++            "pbrMetallicRoughness" : {
++                "baseColorTexture" : {
++                    "index" : 0
++                },
++                "metallicFactor" : 0,
++                "roughnessFactor" : 0.5
++            }
++        }
++    ],
++    "meshes" : [
++        {
++            "name" : "tree_single_A",
++            "primitives" : [
++                {
++                    "attributes" : {
++                        "POSITION" : 0,
++                        "TEXCOORD_0" : 1,
++                        "NORMAL" : 2
++                    },
++                    "indices" : 3,
++                    "material" : 0
++                }
++            ]
++        }
++    ],
++    "textures" : [
++        {
++            "sampler" : 0,
++            "source" : 0
++        }
++    ],
++    "images" : [
++        {
++            "mimeType" : "image/png",
++            "name" : "hexagons_medieval",
++            "uri" : "hexagons_medieval.png"
++        }
++    ],
++    "accessors" : [
++        {
++            "bufferView" : 0,
++            "componentType" : 5126,
++            "count" : 95,
++            "max" : [
++                0.28644031286239624,
++                1.0938414335250854,
++                0.2452930510044098
++            ],
++            "min" : [
++                -0.28753381967544556,
++                -0.10260728746652603,
++                -0.30171626806259155
++            ],
++            "type" : "VEC3"
++        },
++        {
++            "bufferView" : 1,
++            "componentType" : 5126,
++            "count" : 95,
++            "type" : "VEC2"
++        },
++        {
++            "bufferView" : 2,
++            "componentType" : 5126,
++            "count" : 95,
++            "type" : "VEC3"
++        },
++        {
++            "bufferView" : 3,
++            "componentType" : 5123,
++            "count" : 150,
++            "type" : "SCALAR"
++        }
++    ],
++    "bufferViews" : [
++        {
++            "buffer" : 0,
++            "byteLength" : 1140,
++            "byteOffset" : 0,
++            "target" : 34962
++        },
++        {
++            "buffer" : 0,
++            "byteLength" : 760,
++            "byteOffset" : 1140,
++            "target" : 34962
++        },
++        {
++            "buffer" : 0,
++            "byteLength" : 1140,
++            "byteOffset" : 1900,
++            "target" : 34962
++        },
++        {
++            "buffer" : 0,
++            "byteLength" : 300,
++            "byteOffset" : 3040,
++            "target" : 34963
++        }
++    ],
++    "samplers" : [
++        {
++            "magFilter" : 9729,
++            "minFilter" : 9987
++        }
++    ],
++    "buffers" : [
++        {
++            "byteLength" : 3340,
++            "uri" : "tree_single_A.bin"
++        }
++    ]
++}
+diff --git a/public/assets/world/tree_single_B.bin b/public/assets/world/tree_single_B.bin
+new file mode 100644
+index 0000000000000000000000000000000000000000..e548757b12d728fbe86291e86521624eedb014c0
+GIT binary patch
+literal 7368
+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
+D3m&qI
+
+literal 0
+HcmV?d00001
+
+diff --git a/public/assets/world/tree_single_B.gltf b/public/assets/world/tree_single_B.gltf
+new file mode 100644
+index 0000000..174c5b4
+--- /dev/null
++++ b/public/assets/world/tree_single_B.gltf
+@@ -0,0 +1,136 @@
++{
++    "asset" : {
++        "generator" : "Khronos glTF Blender I/O v3.4.50",
++        "version" : "2.0"
++    },
++    "scene" : 0,
++    "scenes" : [
++        {
++            "name" : "Scene",
++            "nodes" : [
++                0
++            ]
++        }
++    ],
++    "nodes" : [
++        {
++            "mesh" : 0,
++            "name" : "tree_single_B"
++        }
++    ],
++    "materials" : [
++        {
++            "name" : "hexagons_medieval",
++            "pbrMetallicRoughness" : {
++                "baseColorTexture" : {
++                    "index" : 0
++                },
++                "metallicFactor" : 0,
++                "roughnessFactor" : 0.5
++            }
++        }
++    ],
++    "meshes" : [
++        {
++            "name" : "tree_single_B",
++            "primitives" : [
++                {
++                    "attributes" : {
++                        "POSITION" : 0,
++                        "TEXCOORD_0" : 1,
++                        "NORMAL" : 2
++                    },
++                    "indices" : 3,
++                    "material" : 0
++                }
++            ]
++        }
++    ],
++    "textures" : [
++        {
++            "sampler" : 0,
++            "source" : 0
++        }
++    ],
++    "images" : [
++        {
++            "mimeType" : "image/png",
++            "name" : "hexagons_medieval",
++            "uri" : "hexagons_medieval.png"
++        }
++    ],
++    "accessors" : [
++        {
++            "bufferView" : 0,
++            "componentType" : 5126,
++            "count" : 189,
++            "max" : [
++                0.34244194626808167,
++                1.1126774549484253,
++                0.360063761472702
++            ],
++            "min" : [
++                -0.34244003891944885,
++                -0.09999983757734299,
++                -0.3600638508796692
++            ],
++            "type" : "VEC3"
++        },
++        {
++            "bufferView" : 1,
++            "componentType" : 5126,
++            "count" : 189,
++            "type" : "VEC2"
++        },
++        {
++            "bufferView" : 2,
++            "componentType" : 5126,
++            "count" : 189,
++            "type" : "VEC3"
++        },
++        {
++            "bufferView" : 3,
++            "componentType" : 5123,
++            "count" : 660,
++            "type" : "SCALAR"
++        }
++    ],
++    "bufferViews" : [
++        {
++            "buffer" : 0,
++            "byteLength" : 2268,
++            "byteOffset" : 0,
++            "target" : 34962
++        },
++        {
++            "buffer" : 0,
++            "byteLength" : 1512,
++            "byteOffset" : 2268,
++            "target" : 34962
++        },
++        {
++            "buffer" : 0,
++            "byteLength" : 2268,
++            "byteOffset" : 3780,
++            "target" : 34962
++        },
++        {
++            "buffer" : 0,
++            "byteLength" : 1320,
++            "byteOffset" : 6048,
++            "target" : 34963
++        }
++    ],
++    "samplers" : [
++        {
++            "magFilter" : 9729,
++            "minFilter" : 9987
++        }
++    ],
++    "buffers" : [
++        {
++            "byteLength" : 7368,
++            "uri" : "tree_single_B.bin"
++        }
++    ]
++}
+diff --git a/public/assets/world/trees_A_large.bin b/public/assets/world/trees_A_large.bin
+new file mode 100644
+index 0000000000000000000000000000000000000000..760ccaf8958e7a42a9e61a3bcb9565a8fcf0d971
+GIT binary patch
+literal 57024
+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
+VfqY-K0Jb0?bYt@blAdh7Yyi5@tF-_C
+
+literal 0
+HcmV?d00001
+
+diff --git a/public/assets/world/trees_A_large.gltf b/public/assets/world/trees_A_large.gltf
+new file mode 100644
+index 0000000..e3717a0
+--- /dev/null
++++ b/public/assets/world/trees_A_large.gltf
+@@ -0,0 +1,136 @@
++{
++    "asset" : {
++        "generator" : "Khronos glTF Blender I/O v3.4.50",
++        "version" : "2.0"
++    },
++    "scene" : 0,
++    "scenes" : [
++        {
++            "name" : "Scene",
++            "nodes" : [
++                0
++            ]
++        }
++    ],
++    "nodes" : [
++        {
++            "mesh" : 0,
++            "name" : "trees_A_large"
++        }
++    ],
++    "materials" : [
++        {
++            "name" : "hexagons_medieval",
++            "pbrMetallicRoughness" : {
++                "baseColorTexture" : {
++                    "index" : 0
++                },
++                "metallicFactor" : 0,
++                "roughnessFactor" : 0.5
++            }
++        }
++    ],
++    "meshes" : [
++        {
++            "name" : "trees_A_large",
++            "primitives" : [
++                {
++                    "attributes" : {
++                        "POSITION" : 0,
++                        "TEXCOORD_0" : 1,
++                        "NORMAL" : 2
++                    },
++                    "indices" : 3,
++                    "material" : 0
++                }
++            ]
++        }
++    ],
++    "textures" : [
++        {
++            "sampler" : 0,
++            "source" : 0
++        }
++    ],
++    "images" : [
++        {
++            "mimeType" : "image/png",
++            "name" : "hexagons_medieval",
++            "uri" : "hexagons_medieval.png"
++        }
++    ],
++    "accessors" : [
++        {
++            "bufferView" : 0,
++            "componentType" : 5126,
++            "count" : 1620,
++            "max" : [
++                0.9767483472824097,
++                0.9131718277931213,
++                0.975165843963623
++            ],
++            "min" : [
++                -0.9684115052223206,
++                -0.013254642486572266,
++                -0.9914640188217163
++            ],
++            "type" : "VEC3"
++        },
++        {
++            "bufferView" : 1,
++            "componentType" : 5126,
++            "count" : 1620,
++            "type" : "VEC2"
++        },
++        {
++            "bufferView" : 2,
++            "componentType" : 5126,
++            "count" : 1620,
++            "type" : "VEC3"
++        },
++        {
++            "bufferView" : 3,
++            "componentType" : 5123,
++            "count" : 2592,
++            "type" : "SCALAR"
++        }
++    ],
++    "bufferViews" : [
++        {
++            "buffer" : 0,
++            "byteLength" : 19440,
++            "byteOffset" : 0,
++            "target" : 34962
++        },
++        {
++            "buffer" : 0,
++            "byteLength" : 12960,
++            "byteOffset" : 19440,
++            "target" : 34962
++        },
++        {
++            "buffer" : 0,
++            "byteLength" : 19440,
++            "byteOffset" : 32400,
++            "target" : 34962
++        },
++        {
++            "buffer" : 0,
++            "byteLength" : 5184,
++            "byteOffset" : 51840,
++            "target" : 34963
++        }
++    ],
++    "samplers" : [
++        {
++            "magFilter" : 9729,
++            "minFilter" : 9987
++        }
++    ],
++    "buffers" : [
++        {
++            "byteLength" : 57024,
++            "uri" : "trees_A_large.bin"
++        }
++    ]
++}
+diff --git a/public/assets/world/trees_A_medium.bin b/public/assets/world/trees_A_medium.bin
+new file mode 100644
+index 0000000000000000000000000000000000000000..f4af83b43b5086d12eac5ba13d1e3a12d2f27681
+GIT binary patch
+literal 31680
+zcmeI4cT^Nfw8pEd6$1i-f`~aGVg>`qbd@>lf;q><xGJI|7%}IZz?|0{FcP|2*DU6Y
+zku_jg^D4&GcYBt3=gN6~-t7M#4qyMK{Ho{H)Scp1^`5QVprF`z>!SK`_6J$ngtJ!6
+zBQ`z1rmh?sEzQ_R-^r_e_@Ive(q5Wzlo-t4Zc_N9+&82dHz<FWuRQun^|<Mwn{mRE
+zxBSw<s)EcuDgP_)a`6z)4#aTF+!xY}m!vt1>IY)^@KbZ78L#erh*u6+&C5qbOEZ2(
+z7V*dGI$rJQ6=}v>7F_2AmaXI;J#*=1y!W+(=yPHfKcn4|_Hg6tOw4V+nvZebB<<nn
+z)h_UZZtHne!&TBA=3Nf(4QDs-{WH!>dpLE(9UkPpj_)d!F7098w43}v$6Wk<|GUy2
+z{;S|y9#}L7?|k5rw1*p3c*%d;mV=-Aa8TOAy{28^iQI|L{bR4Rhxe~M$(KKN=G~qo
+zOM963T;b%;-;<6GO_OG<ru}X8_zbxw%~+rG((2i(?vZAEdT6rMvuo6LX~qF%690{-
+z#93*^hc4$y>ht9{{$lkTX~x@#kd@Z<<GEk{p_y^Xq51W?Asu=1y!oUV*KJ!~5Abir
+zheSK;W<2lKDw(@*S3cr$E!~XQ&O0S1RahtHH@_<XD~E;up}lG1CN>5=mu8&3O_+?m
+z>MBm|^O0uU?iUyR+(l<G^mz+u#`iuH)_wXriE5Rz>1O=!+7{V(o{RWpX+_<Pn<loG
+z?mOH?;U}rm9-eY#k!;h?U0ixUP1?iph2P8QU3o+<$Hmeft~6QE%Rg`v{=?o$dpPD=
+zoGe^8uXx+ZRkw$0M8wGfB`5Oi7t^IZd@gOS^jJTMFA&$IJv?#ddYQlHB%XEVc4-es
+z)x0F@Cr;q2+wPI}aAL|$*)n}R_gtMS?coa-w@PE(*mRBRW<2!PNULY=_#4uUBa&mR
+zo|sXqq#0LheBJ5^?)$qm<J!3%SUq`LKaytb8ssA)Zy#2F+376II3hlsA6;@>J-WJ*
+zFk`p%OL?y$kJK!aatkwFJUo%NJN>ts9<h&`af`p)#faoPY8Ssf+>C3ipkhOK88Jc2
+zCjKi=y--wC_ngf;eQ^?I-1F0CzR_V0ci!hC%s44BjxWu>h*uooBFwl+$QfSg`4S#n
+z`ZPD=Wub23!jc8Ne3z5ljN49k74>#4<P8Vr5ccrnHJ|yhfJOXkf~T;D+ZDaY-^Rso
+zQah)xhrOTQ<4c2=^2ZJjxjo#YQ4W#!+7e!kKH&CnY#b5kSr~s<<qfxo9X4eVpTGa3
+zhULv7?BShH-}4(;zpJ16ISPAtD80`w-eCMoR2E?mm-BkcSB7Tced6A5dw8ld6~?;p
+zY|vwF#?2!gte)TcD#DD%_kGKa`;-fJ5@vk4(siq+!8=8man47nR?o}=Pq-P!bzjZ{
+z0&l5nd$!_cOde(72exJ7mIOtZ@zNt5WK7!{+-3Ej+>B+RX!&}H;Nh?LsAl|a+FbQX
+z+1z~U%3hio7yaPKb9hb?BP$Q(|CLL2nFrs`^W3FiM{dU53c2&Tn^O48u1~oc7n=HA
+zTfOuJPg$JI&A4&hLh|<3SA4<X_o^8O967DVkUN~LKObbq36Y#fm%hu7zY68{a6s}+
+zwMw>!yxh%rZV!(iTvv+>f5mg0-NfzTzrRn=!q&XzTMk#?_HgZz>(xGQ9`POnZ>aWg
+zuG%RU&r<>XP=G(Thn<_QRKtQR^Ea^rxIKK?shE26Z8aWpCWhO?4Rg9^AJb~_oh#>Z
+zd-!}<MQv%0I{bX`mfRkWZn!VO_`Z|i0^E$>cbK6Xo^B=kb2F~tIMHHwf?d{gGfqg`
+zp&6dA)EI8YN1cvYJx~6w&&{~`gZ8>{z7b7^N;B>~qL^-+Zwzj<UYc>vTpwisoNvsZ
+znM<1S$A*P;<9y@7(=gSH?>A|y8|NF*-3BC@@&2w=bmM%ZVtXI?Upa1c3*9*1NO$QY
+z&3JAeZ{0ZGsMB(hG-Hp&*>&T5WBW1>X~sQ|7uSvR4N~=0kQuid6095N8(D^z)y%k1
+zmAbldzEMB1wzP*oANSRb^NnvQeWX3?_9(w@oNrvtpI6$$MIQL*#`(s%-n}$?IDd{h
+zx^ccS?)o;(9*%Vi(2etrIpr>C_Hfn}0lIO%@j81UX%83ZUrsm9HwK4Pl=iTtMM>Q_
+z-x#yiLE6KP6Uyqw`NpIv`!#!b+0#JX_%5%0vqdxG`0X{Uo?YV#N;5u8e660;aaE-m
+z*Lzvm>Zz3SMKj}pM|`ZFZY3vaW_<NZPw}g-6JPW7xoXCDdY2N}hvnuY;$pcOv$)gz
+zx96pJo4tga@%7FhdEvB*JnLFtX~u^;G!`VbC|~@hk~HIWUKK=-Rs#gty-NMB96F)B
+zh)6lfca?dhn(>ZKKB97|)7)p%1a8KuDSz>0F_(B2{$4fXKOScjuP0sOvgm!yjQxk!
+z6Su}*;OBBb*UY$how~x=;Szr^E>5+FFBS0-AC6q&)q7Ro_Hc=sjv{jDb>4q}qG}Hp
+zo8d0LrKE80`Xx1cxa)}kQK9!Wp1QH3W)J&cDJPQrgZS$;GZXFM3T^yEQ&OF$JsP0e
+z!!53t6cPKY^Xscls`hZvZysV)2Mh0z5TV+`FJ2T7bH{T|{;rj14|}yLFN}2~dhORF
+zGcIwviq%81bydwct#@&&=aAn$)r^Zoy8L?|ul}kT*AMXc_dfexB$@Gn&h@!le7c%F
+zS0~+!1LsZQ3+H@QPdVq;&A4IRLaJAYE9VW<q!|~EuOtta@#4X8g>^GNn6g~U8k38c
+zpW0P7<86OR)q%ATr*iu1|CKL}s>&z$@8<D;w$#nI&dGs%cl$W*TcU_=#<g>FSF7HL
+z=W`lT-HhXQJkYe38c$qMLO0`4CtbCGuLrpA>NdI=yH3o)MVojYI;O5}51$Dx#kYKm
+z=VP0C>-KQHW<%5u4JEHv)m^uT&s1~M+B7)COJ4WU?ctL}J_bbuXnbbw`no;5c-|4q
+ziHarp%Jcx;9$q<blbSc8DA%h7==N}_>?hUL`HJyY31xJ9_<U>w)wgOX{$NTm-5w?r
+zng+?jrFrOE`1@}MhecNmGS-c4tAcbheqU^}b)WKjNe$hM@0Y$}^|U+ft($R5We=<8
+z;lcvC86TW-DanW@_b?ybjI%H5pd0nZz>m+k8Ana+r00No<HXB?+>Be_chik}W3F2(
+z)r?PHIWCQQ<9ga+ZpHx#F1k@~47=+n%s3&`UpMNFly@une`UvGEp?;b5bbYqGj7nl
+zwQkfK3q(zB#vMZn=tjK}cKfz!#!v45C5?I`pHD0|V~?wzx>0W=#eCyt+&rkZZqyrZ
+zsvhF@aNmM;bfez5(s~HDhaI04(~Wu~+t|9?9$q#vmu}P>K_N@IJ$!0(QQfFFl6qd@
+z_VC*o#dM?ISU6-Kw}-bSRMw4p<DX+&xjnqW+fO&@jp*0YxIMhFMseM!H%PzH+#X)=
+zA)jv48?9nvxjh^lQcyR(r?)FfZpJ?0epb)Bce}V5pUvuT_2k|?o||!%nuV+$&n>;U
+z89%HJ-$97yf>#VT<84ut?~f(C-}5kG#urw+)^e;-__7?$gc)}mIaKS_Js<CM&_S4S
+zHQt@)ol}(0Z}N?s@#TqIdD;j!{`_Q3VaDgKZB~79br99w3h`e#;Nf5DbDx8}$<^M%
+zj6K6wXx<&-Ia%05nDLX5L`x`om@luESD10f_O-aK9p!auItw!n$Tf%G_S1RD%UZ&W
+z%lw|AK8!uYAIxqk?BSYPSmN4-hxxbeb%Z?}-1>l}QqnQ*w5x=$i@)XLiDysn8ug2c
+zU^{rfM>8J2<|y~QtqObCW1ttG{N9(}YFu5|!}BNIP>E-0o@GxhVGmDtY_G1+OY`*C
+zfx;g4EHqh7$Wo5C*L;ON{4|~LI8uSv_9`Rn;jd-=tj{mT)~hPa*e!3GwN98ET}PPl
+zrR0)U&!L9_!i?9S>}T~fDo|3G@znM%)_AJjEhfykdEd{P@f<d3Lw;e#Ia|$<#&g)d
+z*J}zh_K1BejpwkdS9=RHo)CCX8qZ;$Mcn0PJUzXuG@ipQ>3@!!@#}XprSTm0)|h<a
+zzjFLPUeb6DTk&>&Va6q#XG!BZY@LGv!i;NIza@?5u%q&p6lUB!Jy{yhVfVdw&CPhe
+z-bWhGVNW!9$j!L!?e@}m4*RfrK4A~%4w)y7=dfe$`v`mZs*9AybJ#7eg@iraxz#>t
+zJcnJ7KZ~%3UsjwTjpwkBM-pKVr;na5t<PZ>Wf%5vxr<Yz@f^0^=sdz6K3g|d8qZ<-
+zq!$qOu$Hhx8qZ<ZH1QDj@T}=ur12c~Zb(jH50CmhUmAbk7wlGq887cX(dwDA)J>SN
+z#+O??J1P|xW?Xwoyw!6%%tM%Q(K~yro^81ugc<w9Hsss1vLf^K!jWKWd**9Ik05J%
+z=4(OfZEeqdJzBPcwLSCI=%0({6aU{eb6mF9nd7p(&K#HRb>_HiuQSJGd;R%sZSM1j
+zudrQh?`yk;b^3*uhJUwRZSQZp+TPc8o$6cD>bG5O?{B+)?&SOL`(<2%-OE{D+pe~_
+zY}bcvefjj)WrXeZr$vp$>g+|-H`AMlLpOueLn`Mp;NOjSx5NB~&G|*_f`4!9-9lV|
+ze}7x4xwXG7Udzmu*8cA*wX*iN#l6M5uGP2lMssWXmK-5gpDpf}-^yG6y+L#%>%S+B
+zZDRfR%<<Ub${dF+p3LuWizD;<+TP#xezvRaeQooT`Dz<y=BsU-nXk6-Wxm=z@61=D
+z|Id6bD{P<F&wT#z`}8xP|NVQC`Fm!2ZOfa?*UaBD+iTmpY`bRuzT4Ji+x7qZ-rLq?
+z+ck3>KlAx#J{xt?|CdKU^Z94J@qgusEpKf3k@=c=y|KNvt#_HPM*pAn#?N}=XZ`%|
+z{?+#V%6!fIJ+r;GeZMkaGk?!)uWfaP?fSFc__-f6)_GfgWWN4fpMN|L`dL5!te^j{
+zy2!R3XTD}$mu;^zf6r{MZR@h_`g48$xjz3~pUYa$*NxA?cCKN&+P+V=>(BN1=lc9}
+zeg648CG+!?ego=Aetd+!qsch+@YGb^HNWIDCWh#}dJPnjQ@8Qe@11z1zP?gc9jR|_
+zd0ZP1=g%jPIKkHq=`FBl<H?44V%$^Ss^E1V+V4r?ja*~&U+#YS!H+#J$`sKP(;o0$
+zpG)c?UenZsE@SnG-?vzBdyjOk4QV%8_b=?oacs-Kwa~veILKXZ-s5+6l-7@kIR0@*
+zS-niMAD^~$A)k6HOthN)h<|)Cod;#_pbyItAqv(W%)=A%a98gJ(lTd+Ua8U~)y(t0
+zTY2fhM(Wj@p3(3<@qKU%jr_MHy1yE&--@Ra`>_Ydxoh@3wM3J#`s>p>Ex3J&i$xPv
+zN9(c8T{w;{TSm<7A!htJ;C4J0FEiq=1M!=+<9WpMQn=EVL=PCtSr`ju?8kGoEn_T=
+zl6PA0eQ-PW*Mu?FgfT9LF=EE!>V)PUbL;9=^zSVgubJwndtFQ8WO+-qL6KkezL3K;
+zA%}NC4r9ii0y#&ELwh1E{i3~ig^YaO0{M&?dm2QR=HqkBQ!l2C6tf_ouV>^l=52o6
+z_4db|`0zJRIQAR)91r<C1o9a(jvx2M?diwD{0NEG2?&lKGxp$^F=G#o4Zp9M$1EP)
+z_r2pe?ex?!dbYuN)N9`hii^jt@Hg+u>O}?wi$|aC@a_6BUT#VjS?>0EzBZ<}xHq3_
+z-J6fm8+qN=u;+S8UwzL@jeqtn`-8vHV}*~rI7*)|=%9u@$96uEA3hx7fh(Kq^Dh+V
+zQAJ1TaV2J{xc%~{nU*gVN9z^ad2k%ts}|vUp|#Wb=yv|x(fzf|mpqI2+t)_-OU^1U
+zG+M!b2_7u2^eHKh_FBu=uk+J`UbGkOK5ymWq33wF->zx3`;XC^F7Z&!JorAPFXhlY
+zD~{1~&wi@m``{R`|MMva9=~yv-fykcum{H(x5k_Ics)}8L(WxkyZ_XwmfYD#>w9N<
+zaU5H_jF`7W%=mM_?RYL+A?ExLbAE^!x8r%l9y~9(Pdo4gh`%1hkNvnE&(V&IvD}8S
+z;QQcq?7s<PbcHb<fH7jm<2nKJ{xxIXF;5?mF4wi|qxO2yRj=Q=f>?g)m>PB^P=5zG
+zd=hfl8FCmi_M|%W65alMroKzN!P6jzdt~G=X6z}mmCDbDcdPk7j1rAAa(EKtFy;;Z
+zBlQt~HCI;+;2isnd>#S$ychBrGmank#qF?Okni8eTGtI6KW6N~F=NK@U_X9eGmlw3
+zxbI<~Kq+9YK5}c1R;q-X7y&iLv#mnho!dinhuWj_nK^PpMXJw&8e>R}dSXkKR+<L2
+zN9<!&V*l-D9rPrqH*&2V`GeoP+6L9AJ+^I;8uo0>KO`st>J3jdR1b2>p(eumJham&
+zbwQva!=c7#dV8XZJvg4-4MX)$P;YcTJxRJf$)-<)8l%XCCZg*7^n}w;du0DQNcUXk
+zA&NkaaVlGV5!I}pNQc_vM0AWytDs5_^~RlA`!zEUzNe3WE6u1qsuZd%vEM9)xsA4~
+zdEoDL?OzXT*n?v`)jf||66%eH-zTc>tFy{l@b@<{b%u&PIObOwF>i*L@#lcs@m#o~
+zm~lIvN9@7#vKHdc3-LQc{Me7%@w{w?u^6>e3m6N&4{mqJ7~>@vBkqga@wnz?<Un)C
+z0nBBG&rVwJ#CWp@qxJS@28%hRTdH^RY?MY08}-If$YIRbbAGUw=wBw%GNEWwu^n>Q
+zsGnmXhcRQ%x^=Glt%SL%emF!JIc(G$J0XWLKUg2G*Bt4@6Fe43?B^Nz90B=^8OM+N
+z;`ZJS)8lOQ296&y_TZQ?<9M(izpt6cEFRo<nm$XuOCP4w<%2C9{DVZxnz4NUlY)B0
+zy0+q0gL(W`>@z+*tdV^7DpKFpgUEJA9b|>NDSUmqP=P(m0^8~Ij)REJdql+^SI3fC
+ztpiZcXo(v3MD$%HkCaK{i(0qQgWBpz3xmh%X^&>9xV_xT@{&A>(l0d0$#HB40z>tB
+zmb-k5SF-9KvO`YFy^mMP-c=9DUr6>}|2vo42a3`$TugUr%)i$wp_i}JNi>WI<a>SI
+z@$SiUWcZe0`n_$D7Bf$xOA{HA5UG!^lSSft;``tjuqS)9d|H(qWAylbhc)cMasD}L
+zO;V|*WA!qn=Km1CI=_Ov8y}_533ui=wr&|Q_umou!yMsuJQuqm{uU7bWQgCa9nTS-
+zm!nnlY1JV9`4B($;C4JmPP5k}dBa#NFcy3t+>ZS|Fvfc@#sx4&%y@pwXUzLKn0L%Y
+zY9-58BZ}}|vwQ0?&$(C_dMoK`FJIlr;rEck*&v58W6$Wboki$Up#@I)#v>u0|H{Z`
+z%-D0uqq$sqh4L>OBSl`w;X07R*&&B9Z>T(6pXoV_-_CzQ#eNm?c@gCEQ^;q`IDXt0
+zw;Q#AZQa1}W5ymFGiDqQ_T%?8^O(hh`vz?up!a~fBI)>a%b$O4k%OV$VBNaw&2Hr5
+z#u|R>Q%;WCKkBU#je28l@p`<!V-+zU>X7Pzo_h4&E1FSPgl?Il;`Z3bLP)4XW`w@y
+z|3pue5^9X#VI4)4qyb6BnZ~3MGd1kN@nC<q1G%|z){#=?Qc|6e2;Hb3Quds(+`Y6@
+zmVmmVx9p?Oy+1{2P;adB?Im7xvWTfrhpbpxP#?Irq4)~*$)qSM%=$L(RDi2chuo;=
+z#PL02y39$;2ld9`3XM3v=aqmvn(=pe-=`@mZpZJ1<B5MXKFO#t$f$)H_TYH1e{q()
+z+&JqvvE*?Q{!BVRoW}Xg5r`Adi&=YAw>gPMy(A%i%y^Ej!&r<njnOa`JQuhf`|-RC
+zhjAJ8h69WXGrkY@Plj<B^;M6UAIF8;d%#>9HRm;$Ys?q?rpixnzOie?P%(JWSbf&A
+zmg*+ys~Wj#oYCEcT*Zt%kM{17)8Tw0ddDDrAmp%7Z_I}r#*97gJsOB5aK3SJdJ$`G
+z8}&wS$ZaFfZ9I5cOVJF@H-6jbD6qd6<hD^iPlnva{6qYx?+@*0T=@HLHWuu`@#A(J
+z8;;q`gX6&-+&3X(pCX~gD*^kI;jnJJgnh~#*r#-Y^`t-SQ`W&gWd^Jd!(pGY4Qjk3
+z_{^6;jrW5e_9+RlKDfa?1^e@7)Oc}F<K01?Bc4Nol3)#Shkc4)MqL*Mb=~}o8nrdl
+zsMv$!*#rBOFR%`@f_;h$>{E>Op&0B_#=l5UFwRIFVV~j-`;=0!o}7k#N+j%4-oZK}
+zVV`2u_Qv<_A=Lb49(>P688v@#*r#B>Sq!02=No6F#h}i|9vs`QjD1RLsO_sm4R4$i
+zCO{33Jvip{jD5;}h#7wlxE;@hZ$`{TAZFZ-=LLK4yhLTh|Fq{}4f}CBo|mN=`;^Ww
+z7JMJvUOHo+av8>m`{H&yE@Q81{EaYj0CQN)*-00xDg1cKXx%G$u<*^_TCL`~Q6^>V
+zQ#8n7%-C}T_9=cNMp(MRK4oLZKE>E;W5%BQt6lZhPV?1&^bld>u<<u>FXS-hzDvXP
+zD@o40y7K~w{r(yGJP`63Gmank#qIceisQ$OJve5}I3DcB?`!5UiwE}&p5|%Y8%9>o
+z$#Y(xtwzFHF(BIjop$bHJ?oh69xbzds3VQF;??r)NyU%AUIf;V>=CsD_Ed1qWj)`x
+zy3$|t8P?0XCRZMms$u`jkXE{Jrt#0cZ4&##*3Gs)PdS*PBw<hg$i@~Uf2vJ$`ysYx
+zm%8XjVSQ+%#>v@h^XT7T4f&`Ci6-kNsc&I@IDTcA{<Kq0u@Kgix}_V7$}b05pQn6S
+zJwYz^E?_<1_&wT*V?Xwg2MwfAV;sF6pJa9){JyhBg=)rH5%K1UhW%!7-g&UtdcN`Y
+zihC0F?5-YWG1idHZXQ3xHZCLP0}wNwBixSX;`{vu(i7r$x)Gmb){f@|&qcwEv4q1|
+zFk?TSqx&!xqu#K<Snz#tJN7>c2(uXV#!46?W<0J=8S`Ep<{k6P@&ojMtBfbA`{as{
+zmhk_OX{Gjn{eY3f#u;4%<S=IJxtwLV7<?eg(%XNsbcB31>W$lw&zP|%gy#|gE9a>*
+zer+v&%gARx$Y;#Yj~3S3wshvf>+1>Z4~Kj<>Wwpy&zN!ixG!%1-lppRo^RmzF=G#o
+z88i0a*zo(BdCcO$edoOh(~TPAZ_6FaypaoJ2Us^eKXn&b9IJ9;E@nSIqG8YX1DmC>
+zH|hPcqaIQ&kQ<+Wa^EQ`Zg+BfW--?1Tz%fF3s3q9<N0i@;!gUKh}oL)c?J%3Ny6>B
+ze-9M#u%1khau7I%i_7*}jCyrz8&`=vZhIp2GEhsz?7wMQuwa`U2kV1dy-+=M&?0F(
+zdp(}qPfT*P2%{!hRU?n?6i`Q;f_0|JLPvr7Vt?Jv0o*t*eV_A`hCTTHgH~F&JA5Cn
+zi<v5JzvP~3G4?ElX8)t&_w`hkXvW?oIL;{vx8rzl3?a&9>v!r%Yj=q~_%o@N5obQf
+zQ$Ng$S$jW-+1RK22{Ge2!tHnRrdo`BiX+62=LP$*#~7EfR=kCA;d#OB_&(umvvoZ@
+z2;;(jJTB}>&Y1UYFz=Wx$-&|P)Em>na|;ij1u`7!je^&P3I%f2*r&{gT*Zt%sSn2L
+zGonUVRvtKGX@T+<Gxp4bJ$q%SH!7|P(;YJM*%9&?^YFk%;w01?pUQjb*l*;yu?KGk
+zd5#&!kNe_w9CN}l=l@+pa666@dvH6B2Yc}Qnt8Av$A<eVD_+Xcux?Bm5F(C^_O=*j
+z8toT0la~^`gmLciIjo9Mv-i=bz*^C{acPPDm-BjY<E&%3L%N1Nl^fpCPQhByB3}>v
+zfZJ<pjrVuH0xE7-5Bgcx5cgBv)F)kA3Junc`{BFg*So2ju~yt$uW2|2?BNH)^qH_$
+zG}fxh1((yMv4$LQXeaixN!5(C;-5+b^l?Xui4U-b%)A{aj_mCuj>Ec9XjIY<{<7Z+
+zTZ}V}t%pJ+_M6>bye?#2H~RMaq+t(!-@lUHTc1Zfxl&ri?Rt$M>l(6l)gTqebG6D-
+z>wmLRwuP?Y7_evU*TNQKZ?zHP#GeVC3+%z|wIF6=-RKH2<2l0ZcwP==#9!@dX%+i%
+z`#l(ov2M(PvEX^Z_rac27^6{RFc>5D<90l*FOUO9o%s-Q0CVVz-lEGp#+}!klhLny
+zMdQt_RKEgTY=OKr{>HU~yv2+?-E)1HUEfDp{NHpImmqJA`q{`^%-FN!Ym~n3@I2M2
+zcCg$7Ic%J1e1IIrT)9+=mVKBr-{>?-$Nu_|+s1#t;R?Bp8OM+N;&!~J!0}_oabiDi
+z$MIkfeqS>W_T$)a-+(i<t^1S<IVWj#=J<#~u!h7nEGM4A_pm3d8?LR7%d_9l%W<%7
+zc*nF9MXxNeK8Nj+UR7d$>X&Z%epoBKxbqMGJF{n6Kl9S#E^650IzL6*3u{HGRXz2*
+z-@L7LUErF&YEhqe)|?4&Td!gdj_27Q{dLmtAiwt6Q(ioHOHPM1B<NiS5jXmkCSiSO
+zUT~n^>3DgO7uJ(&j(*};*{<RftRX3PFUa<<>s!w^Iu4qwnR)O%-~An<88t@t;x#1p
+zo5i503$5!$N&l-F_TboFJoB^eQ$imOQ@gr+w0@_)t=g($501H0M$FY9X8bwec03np
+z5VNsX^njRgJDx}E!ShlG;y3nOZ~d-n*pJ)syd=X|j5TBuj0N8Zw{sYyvHx;ez4eDV
+z#qD@p#WHdr5OM%BYwawTz;oD#{YUC|kB5rB@Emq;g;ZG$a@eRh&O;7k#vcFHej>~#
+z(o$x1bx{Ix*r=1cLJnibo~;XC$jk5?wrZ{(A{BDjsGq%!97bH`T9n=tp2OC^SWaSp
+z;f#FtgM7w}<Hvn*dtZl~ezyO91ILdUdvMH{aXi?M-`C7z77y<0O?*gJ;tjuy_>u}F
+zJ7{*2g_I?gNe<8)#DP>K{v;P@E|QbvB_&8z(5j>u$wTrJ58_G+5>Mhn3K1`on-nF5
+zNi|ZEP*6&oNfGc>0j)wRL9cwIG-zp33a9`n4_cm-0V+cLK>bKL;z*oGb<pah0W5n8
+z5uk!tfU=Rgpmj-2AV<;=v>~ZOIH^TKKto6{^duw*G>8O{MkJ6l0c}Fsl6s^uX%E_-
+zv?4W#N}7W<C(TH0QlGQ|Z9`g;;>3-(lV~!YbOr57I*|!v3h55oopdIX$PCgGv?u9C
+zrjc2s7icf?D;Y>elR2Ps$Vf7P3?X5pKN&^_lfGm)8A|$*5hRk#C1XfO(2k@Ji2~nj
+z(Ai`<^a>~AK*y1>KoMjr=u|QhD2mJkok=E>P|};s1D!|KkPf5^i3N=%i-CHOm7puh
+zQlL<>7IZCHL1M@<vK4eI*#bQ~kVT-2$b7PnEFc>|H;~<A6<JUAfbJnX$U?G&Yy#ax
+zekaSxYO)h_C)q|uk>AK5a+BO9@u2Z!AGt&RB#EGj<N&!x9uW;xBMIaIc|s0@9ww5U
+zB-hDP(5K`IIZn=!Q{*T)Pm;+Ia*>=P$H-N3i991W$bQiM<PUNge2+mNlZVjj47mk*
+zi=+TuAooG<le<8dNg8MxNhLZtME(N(i+mw_$wBfr=-=cuP!jnF`jNZ?(#coQujB)H
+zOWu>L^ey~mp@+cx3i`hy&&faJ1^Ev8ojB4@<Qs7Ub)wnnOY(*=P(~?DC!a|U&>Yl(
+zULz;SX;Ot&qj_i*_{~iNXb^P=b*FALkP4a)G#|}NRa%RBfqGF-TAWs<bwKOTinJIl
+zO-s@uv<&s8g=ksoLkrUiv>dHV{iqA53oS^?gReGdZOWlnDOwe@D)k5Qr4~>NtqxS4
+z)&#9dYta0(0IdgFkG7`H)Ri^^ZAKdddC(T1EogI~{Im^d8yZ5J(qCv-(5|!#^mL|;
+zKpWBev@LBw+k>{Jp|mA!M|*?zrafpw+Jtrj?L<4$VA_iI1no(?(Mq%^EkS3|IkZ1$
+zf7+MMr;F(z&_Q$nT}YSGA)rHO7+pe_(P5y&=wLdA&ZH|rSJLS;l8&XL=?FT3j-w;#
+z6grVc(P?xNT|sBiKA?T*P&yfW%R!gZ80ZyE=Yr0qvw_CbMWBo5JfO)m7BrSFpy4!v
+zt^!>}chY|JH~Ks1?{q!TK)MZd8{GsHPIrOsqFd=kx|zm<#?u4Pvmadtx{j`<yXhLb
+z2XqhB>2?}N4}%`2NpvmUK=*_0r+euZx`RqkNfYT*I-HK8Pv|px0`vquLjR(#=qb=s
+z^ca0X|E9^H$@C<BL(}Pb(DU>Ry+$9=51=3DeR_r7qSxsqdWWXai}W77O)t|2G?jj&
+zY4j-QQF?*?3BLEB@9A6Ub(1~?eM%n#-KDQVU(@G6f6{lL@90Z<mY$=ZKtItO><@aJ
+zQc%ji0iC7}>^S@~b{hUYCumNVl@X?}JfL})8#_n;p#MPsf9PlG$i7e~=E$5_ewK~p
+zVg*18Fc0>Xey6!Xb2Ar~g=J^?K=ZM@>><5MZ_wJTE-S`r!*5|$pEYJBK})ittO0Ar
+zyg|KLan^+W!hAq|SSePC2^Inx!c<m~Rb_sx0t;YOSUFaMRbyqDg$1$}tR^c2T8R0w
+zAn*l)2D7Hn%b(Q&t;1>oRcDPr8?kyoL997wbJmcRW@T7Q(3Y$xE69qlj-VY`JD?J*
+z8)!Gy38*yt74%oum33g9*#OW1>^JCHkhKME%UZEe)|&MO?ahX;?yMIZ20Dy|u{Nwd
+z>j&D8^<`aH4;Bs@&IU2g%CpLB8C$`kK%-a$TgBF~QJ|yP2)34OV$q<{Yz*7Twy=qy
+z6WKU6lPzW2K)10aY!aKrrnAXxE}PA!vW09uo5o_;BDR&qvf-e^*?6`9e49ZxvklN|
+z4qFMjk}U_C$JT?cXRCo0u-`#{XKUD4Hi2yi-Oe-?$wsn$p!--H&}fzbn!xr0jb##4
+zvUs+a9bhLwPq1UqGm`BF-OY9|o$X|YK@YQYERh{z=Rwc2(`*;p!;XR;Wq+`PEQuw9
+zCbN@lF`L3>u=nf(y8?QJU0|QsKkORlHFlYOVN^*0O<~s=QL-p^LGQ9#>=FB$WmO)*
+z?`xLIp0J1P9(%?fvp?Aj_7{7=-m+KBL3zh6fnH*F*h}`BDauRu{SJMfvX7u2Svt^j
+z_6_tK`waAwG37b@eq}e=ZI(^B3BUQ2i|i_M0d-MwDOcGImKQXyl3Td}E>BQTC6D5)
+zxGKd!iz!8v+w3B91a(xhEBTciN&(OUijU&1cqwH-%P1w4oQjiD7__ibNO4m<lv1Fj
+zl;X-8cAurOV5NmpQ3;0MvPw&(tx_4ZvQl1Yt#nlULH(6VN_(Y?QXRCqQbplPGo>qN
+zSEaFHQR*l{siD+UYAJzA1EsDKq%=_)D&3UkN;%MSN`TS`e4Rl%D;=O$Z6yRWMEM1%
+zzS0h~oze=Zk<tmYlhQ`1s#H_DgLYR2E51qvr7vh-r5BK&G7xm2(hsPr5)K-!3{d(g
+z{gsiRBb5=*(^m-v4OMz5LzJG%FwkMjIAxGBRG9!eK^dd`s`OSOK_ivn%5O@TG8S~K
+zGD>Nxs7g(x1!+y%!B1223+OMT1=&t^kvRC-NH&9RhS%9>PMQmT2vtB8nvHg+ztUdt
+z(}8vd?F_FIs74RL&pvt(^dP);XP(Rpew>*rs4H`41KD6U6n^@!{-FKg^(l6SorRwx
+l>^SIgcwIvAR!YN9L8T~YQKf`3T8UQ1!%u_~1sVmf{|D!`)@%R(
+
+literal 0
+HcmV?d00001
+
+diff --git a/public/assets/world/trees_A_medium.gltf b/public/assets/world/trees_A_medium.gltf
+new file mode 100644
+index 0000000..600b235
+--- /dev/null
++++ b/public/assets/world/trees_A_medium.gltf
+@@ -0,0 +1,136 @@
++{
++    "asset" : {
++        "generator" : "Khronos glTF Blender I/O v3.4.50",
++        "version" : "2.0"
++    },
++    "scene" : 0,
++    "scenes" : [
++        {
++            "name" : "Scene",
++            "nodes" : [
++                0
++            ]
++        }
++    ],
++    "nodes" : [
++        {
++            "mesh" : 0,
++            "name" : "trees_A_medium"
++        }
++    ],
++    "materials" : [
++        {
++            "name" : "hexagons_medieval",
++            "pbrMetallicRoughness" : {
++                "baseColorTexture" : {
++                    "index" : 0
++                },
++                "metallicFactor" : 0,
++                "roughnessFactor" : 0.5
++            }
++        }
++    ],
++    "meshes" : [
++        {
++            "name" : "trees_A_medium",
++            "primitives" : [
++                {
++                    "attributes" : {
++                        "POSITION" : 0,
++                        "TEXCOORD_0" : 1,
++                        "NORMAL" : 2
++                    },
++                    "indices" : 3,
++                    "material" : 0
++                }
++            ]
++        }
++    ],
++    "textures" : [
++        {
++            "sampler" : 0,
++            "source" : 0
++        }
++    ],
++    "images" : [
++        {
++            "mimeType" : "image/png",
++            "name" : "hexagons_medieval",
++            "uri" : "hexagons_medieval.png"
++        }
++    ],
++    "accessors" : [
++        {
++            "bufferView" : 0,
++            "componentType" : 5126,
++            "count" : 900,
++            "max" : [
++                0.8899663090705872,
++                1.2748571634292603,
++                0.9411073923110962
++            ],
++            "min" : [
++                -0.8614574074745178,
++                -0.020493030548095703,
++                -0.8731716275215149
++            ],
++            "type" : "VEC3"
++        },
++        {
++            "bufferView" : 1,
++            "componentType" : 5126,
++            "count" : 900,
++            "type" : "VEC2"
++        },
++        {
++            "bufferView" : 2,
++            "componentType" : 5126,
++            "count" : 900,
++            "type" : "VEC3"
++        },
++        {
++            "bufferView" : 3,
++            "componentType" : 5123,
++            "count" : 1440,
++            "type" : "SCALAR"
++        }
++    ],
++    "bufferViews" : [
++        {
++            "buffer" : 0,
++            "byteLength" : 10800,
++            "byteOffset" : 0,
++            "target" : 34962
++        },
++        {
++            "buffer" : 0,
++            "byteLength" : 7200,
++            "byteOffset" : 10800,
++            "target" : 34962
++        },
++        {
++            "buffer" : 0,
++            "byteLength" : 10800,
++            "byteOffset" : 18000,
++            "target" : 34962
++        },
++        {
++            "buffer" : 0,
++            "byteLength" : 2880,
++            "byteOffset" : 28800,
++            "target" : 34963
++        }
++    ],
++    "samplers" : [
++        {
++            "magFilter" : 9729,
++            "minFilter" : 9987
++        }
++    ],
++    "buffers" : [
++        {
++            "byteLength" : 31680,
++            "uri" : "trees_A_medium.bin"
++        }
++    ]
++}
+diff --git a/public/assets/world/trees_B_large.bin b/public/assets/world/trees_B_large.bin
+new file mode 100644
+index 0000000000000000000000000000000000000000..2072b15b6137eb3a65149823ea1c54d740f6de41
+GIT binary patch
+literal 51960
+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
+KWu}DXZ~YGjG*h(z
+
+literal 0
+HcmV?d00001
+
+diff --git a/public/assets/world/trees_B_large.gltf b/public/assets/world/trees_B_large.gltf
+new file mode 100644
+index 0000000..b719290
+--- /dev/null
++++ b/public/assets/world/trees_B_large.gltf
+@@ -0,0 +1,136 @@
++{
++    "asset" : {
++        "generator" : "Khronos glTF Blender I/O v3.4.50",
++        "version" : "2.0"
++    },
++    "scene" : 0,
++    "scenes" : [
++        {
++            "name" : "Scene",
++            "nodes" : [
++                0
++            ]
++        }
++    ],
++    "nodes" : [
++        {
++            "mesh" : 0,
++            "name" : "trees_B_large"
++        }
++    ],
++    "materials" : [
++        {
++            "name" : "hexagons_medieval",
++            "pbrMetallicRoughness" : {
++                "baseColorTexture" : {
++                    "index" : 0
++                },
++                "metallicFactor" : 0,
++                "roughnessFactor" : 0.5
++            }
++        }
++    ],
++    "meshes" : [
++        {
++            "name" : "trees_B_large",
++            "primitives" : [
++                {
++                    "attributes" : {
++                        "POSITION" : 0,
++                        "TEXCOORD_0" : 1,
++                        "NORMAL" : 2
++                    },
++                    "indices" : 3,
++                    "material" : 0
++                }
++            ]
++        }
++    ],
++    "textures" : [
++        {
++            "sampler" : 0,
++            "source" : 0
++        }
++    ],
++    "images" : [
++        {
++            "mimeType" : "image/png",
++            "name" : "hexagons_medieval",
++            "uri" : "hexagons_medieval.png"
++        }
++    ],
++    "accessors" : [
++        {
++            "bufferView" : 0,
++            "componentType" : 5126,
++            "count" : 1335,
++            "max" : [
++                0.9422738552093506,
++                1.1525464057922363,
++                0.9467577934265137
++            ],
++            "min" : [
++                -0.9069904088973999,
++                -0.022003119811415672,
++                -0.9857243895530701
++            ],
++            "type" : "VEC3"
++        },
++        {
++            "bufferView" : 1,
++            "componentType" : 5126,
++            "count" : 1335,
++            "type" : "VEC2"
++        },
++        {
++            "bufferView" : 2,
++            "componentType" : 5126,
++            "count" : 1335,
++            "type" : "VEC3"
++        },
++        {
++            "bufferView" : 3,
++            "componentType" : 5123,
++            "count" : 4620,
++            "type" : "SCALAR"
++        }
++    ],
++    "bufferViews" : [
++        {
++            "buffer" : 0,
++            "byteLength" : 16020,
++            "byteOffset" : 0,
++            "target" : 34962
++        },
++        {
++            "buffer" : 0,
++            "byteLength" : 10680,
++            "byteOffset" : 16020,
++            "target" : 34962
++        },
++        {
++            "buffer" : 0,
++            "byteLength" : 16020,
++            "byteOffset" : 26700,
++            "target" : 34962
++        },
++        {
++            "buffer" : 0,
++            "byteLength" : 9240,
++            "byteOffset" : 42720,
++            "target" : 34963
++        }
++    ],
++    "samplers" : [
++        {
++            "magFilter" : 9729,
++            "minFilter" : 9987
++        }
++    ],
++    "buffers" : [
++        {
++            "byteLength" : 51960,
++            "uri" : "trees_B_large.bin"
++        }
++    ]
++}
+diff --git a/public/styles.css b/public/styles.css
+deleted file mode 100644
+index 8bd77df..0000000
+--- a/public/styles.css
++++ /dev/null
+@@ -1,30 +0,0 @@
+-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+-:root{font-family:Manrope,system-ui,sans-serif;color:#f5f0e4;background:#080b10;font-synthesis:none;text-rendering:optimizeLegibility}
+-*{box-sizing:border-box}html,body,#app,#game-root{width:100%;height:100%;margin:0;overflow:hidden}body{background:#080b10}
+-#game-root{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 30%,#314a42,#101b1c 58%,#080b10)}
+-#game-root canvas{display:block;width:100%;height:100%;outline:none}
+-#hud{position:fixed;inset:0;pointer-events:none}
+-.brand{position:absolute;top:26px;left:30px;display:flex;gap:12px;align-items:center;text-shadow:0 2px 14px #000}.brand strong{display:block;font:700 16px Cinzel,serif;letter-spacing:2.5px}.brand small{display:block;margin-top:4px;color:#c7c3b4;font-size:8px;letter-spacing:3px}.sigil{font-size:34px;color:#d9c184;text-shadow:0 0 20px #d9c18477}
+-.status-panel{position:absolute;top:88px;left:30px;width:245px;padding:14px 16px;background:linear-gradient(120deg,#0a1111dd,#14201bd9);border:1px solid #c9b77a55;box-shadow:0 10px 36px #0005;backdrop-filter:blur(12px);clip-path:polygon(0 0,96% 0,100% 14%,100% 100%,4% 100%,0 86%)}
+-.status-line{display:flex;justify-content:space-between;font-size:9px;letter-spacing:1.7px;color:#e4dfd0}.status-line b{font-size:10px;font-variant-numeric:tabular-nums}
+-.meter{height:5px;background:#352b2a;margin:8px 0 13px;overflow:hidden}.meter i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#8d282d,#f28d69);box-shadow:0 0 12px #e35a4c88;transition:width .16s}
+-.meter.mana{background:#20383a;margin-bottom:1px}.meter.mana i{background:linear-gradient(90deg,#328d9c,#a5f2df);box-shadow:0 0 12px #69d6d188}.mana-line{color:#bce9df}
+-#objective{position:absolute;top:28px;right:30px;text-align:right;text-shadow:0 2px 12px #000;max-width:260px}#objective small{display:block;color:#d7c58f;font-size:8px;letter-spacing:2.5px}#objective strong{display:block;margin-top:7px;font:600 14px Cinzel,serif;color:#f2ead4}
+-#boss-panel{position:absolute;top:92px;left:50%;transform:translateX(-50%);width:min(390px,42vw);padding:9px 13px;background:#0a0e10a8;border:1px solid #c4a76a55;opacity:.9}
+-.boss-name{display:flex;justify-content:space-between;font:600 8px Cinzel,serif;letter-spacing:1.8px;color:#e9d7a7}.boss-meter{height:6px;margin-top:7px;background:#382626}.boss-meter i{display:block;width:100%;height:100%;background:linear-gradient(90deg,#852c31,#e45a45);box-shadow:0 0 12px #d43f36;transition:width .2s}
+-#crosshair{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:20px;color:#fff9;text-shadow:0 0 9px #000}
+-#spellbar{position:absolute;bottom:38px;left:50%;transform:translateX(-50%);display:flex;gap:7px;pointer-events:auto}
+-.spell{width:68px;height:60px;background:linear-gradient(145deg,#0b1314e8,#18211de8);border:1px solid #b9ad8666;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:#d4d0c3;cursor:pointer;box-shadow:0 8px 22px #0006;transition:transform .15s,border-color .15s,background .15s}
+-.spell:hover{transform:translateY(-3px);border-color:#e5d49b}.spell kbd{font:600 16px Cinzel,serif}.spell span{font-size:8px;letter-spacing:1.2px}
+-.spell.active{border-color:#e3ca83;background:linear-gradient(145deg,#645331dd,#242b20ee);box-shadow:0 0 22px #e2c77b35,inset 0 0 12px #e2c77b22}
+-#help{position:absolute;bottom:13px;left:50%;transform:translateX(-50%);font-size:9px;color:#e6e0d0c9;white-space:nowrap;text-shadow:0 1px 7px #000;letter-spacing:1px}
+-#toast{position:absolute;top:25%;left:50%;transform:translate(-50%,-10px);opacity:0;font:600 12px Cinzel,serif;letter-spacing:3px;transition:.2s;text-shadow:0 2px 10px #000}#toast.show{opacity:1;transform:translate(-50%,0)}
+-#start-screen{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 44%,#24352fd9 0%,#0a1110e8 54%,#05080def 100%);backdrop-filter:blur(5px);pointer-events:auto}
+-.start-card{position:relative;width:min(470px,90vw);padding:42px 40px 36px;text-align:center;background:linear-gradient(145deg,#101a17ed,#0b1113f2);border:1px solid #c5b27a77;box-shadow:0 24px 100px #000b,inset 0 0 40px #b59b4610}
+-.start-card:before,.start-card:after{content:"";position:absolute;width:38px;height:38px;border-color:#d5bd7d;border-style:solid}.start-card:before{top:9px;left:9px;border-width:1px 0 0 1px}.start-card:after{bottom:9px;right:9px;border-width:0 1px 1px 0}
+-.start-sigil{font-size:42px;color:#d7c28a;text-shadow:0 0 25px #e5c66a88}.eyebrow{font-size:8px;letter-spacing:4px;color:#cdbb84}
+-.start-card h1{font:700 clamp(30px,7vw,42px)/1.08 Cinzel,serif;letter-spacing:5px;margin:15px 0 18px;color:#f0e7d0;text-shadow:0 4px 24px #000}
+-.start-card p:not(.eyebrow){font-size:12px;line-height:1.8;color:#c7cbbf}.start-card button{margin:22px 0 16px;padding:15px 26px;background:linear-gradient(110deg,#9b824d,#d9c184);border:1px solid #f0d99c;color:#151911;font:800 10px Manrope;letter-spacing:2px;cursor:pointer;box-shadow:0 7px 26px #b99b4b33}
+-.start-card button:hover{filter:brightness(1.12);transform:translateY(-1px)}.start-card small{display:block;color:#aeb6a8;font-size:8px;letter-spacing:2px}.hidden{display:none!important}
+-@media(max-width:650px){.brand{top:13px;left:13px}.brand strong{font-size:11px;letter-spacing:1.5px}.brand small{font-size:7px}.sigil{font-size:25px}.status-panel{top:61px;left:12px;width:185px;padding:9px 11px}.status-line{font-size:7px}.status-line b{font-size:8px}#objective{top:14px;right:12px;max-width:135px}#objective strong{font-size:10px}#boss-panel{top:100px;width:min(280px,70vw)}.spell{width:49px;height:51px;gap:3px}.spell kbd{font-size:13px}.spell span{font-size:7px;letter-spacing:.5px}#spellbar{bottom:34px;gap:3px}#help{font-size:7px;bottom:9px;letter-spacing:.3px}.start-card{padding:30px 22px}}
+-@media(max-height:500px){.status-panel{top:65px}.spell{height:45px}.spell span{display:none}#spellbar{bottom:8px}#help{display:none}}
+diff --git a/src/combat/CombatSystem.js b/src/combat/CombatSystem.js
+index 6f9588b..fbed2fd 100644
+--- a/src/combat/CombatSystem.js
++++ b/src/combat/CombatSystem.js
+@@ -1,5 +1,7 @@
+ import * as THREE from "three";
+ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
++import { toonify } from "../render/anime.js";
++import { heightAt } from "../world/ForestRuins.js";
+ 
+ const SPELLS=[
+  {name:"Brasa",color:0xff713b,cost:8,damage:22,speed:42,radius:.34},
+@@ -13,7 +15,7 @@ const SPELLS=[
+ export class CombatSystem{
+  constructor(scene,player){
+   this.scene=scene;this.player=player;this.projectiles=[];this.particles=[];this.beams=[];this.cooldowns=Array(6).fill(0);
+-  this.enemyHp=260;this.enemyMaxHp=260;this.enemyAttack=0;this.enemy=this.createEnemy();this.enemy.position.set(0,0,-35);scene.add(this.enemy);
++  this.enemyHp=260;this.enemyMaxHp=260;this.enemyAttack=0;this.enemy=this.createEnemy();this.enemy.position.set(0,heightAt(0,-35),-35);scene.add(this.enemy);
+   this.onCast=e=>{if(e.button===0&&document.pointerLockElement===this.player.canvas)this.cast();};
+   this.onKeyCast=e=>{if(e.code==="KeyQ")this.cast();};
+   window.addEventListener("mousedown",this.onCast);window.addEventListener("keydown",this.onKeyCast);this.updateBossBar();
+@@ -26,7 +28,7 @@ export class CombatSystem{
+   add(new THREE.ConeGeometry(.32,1.05,7),gold,-.48,4.5,-.03).rotation.z=-.42;add(new THREE.ConeGeometry(.32,1.05,7),gold,.48,4.5,-.03).rotation.z=.42;
+   for(const side of[-1,1]){add(new THREE.SphereGeometry(.16,12,10),glow,side*.3,3.95,.76);const arm=add(new THREE.DodecahedronGeometry(.68,0),armor,side*1.65,2.15,0,.8,1.45,.85);arm.rotation.z=side*.18;add(new THREE.CylinderGeometry(.35,.5,1.25,7),stone,side*.55,.65,0,.9,1,.9);add(new THREE.BoxGeometry(.52,.22,.65),gold,side*.56,.23,.12);for(let i=0;i<3;i++)add(new THREE.ConeGeometry(.13,.55,5),gold,side*(1.85+i*.12),1.35-i*.18,.22).rotation.z=side*.55;}
+   const rune=add(new THREE.TorusGeometry(2.5,.045,8,64),glow,0,1.1,0);rune.rotation.x=Math.PI/2;const rune2=add(new THREE.TorusGeometry(2.9,.025,6,64),gold,0,.22,0);rune2.rotation.x=Math.PI/2;root.userData.rune=rune;
+-  new GLTFLoader().load("/assets/models/Skeleton_Warrior.glb",gltf=>{const model=gltf.scene;model.updateMatrixWorld(true);const bounds=new THREE.Box3().setFromObject(model),size=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3()),scale=5.1/Math.max(size.y,.001);model.scale.setScalar(scale);model.position.set(-center.x*scale,-bounds.min.y*scale,-center.z*scale);model.traverse(n=>{if(n.isMesh){n.castShadow=true;n.receiveShadow=true;}});root.add(model);fallback.visible=false;if(gltf.animations.length){root.userData.mixer=new THREE.AnimationMixer(model);const idle=gltf.animations.find(a=>/idle/i.test(a.name))||gltf.animations[0];root.userData.mixer.clipAction(idle).play();}},undefined,e=>console.warn("No se pudo cargar Skeleton_Warrior.glb; se mantiene el guardián alternativo.",e));
++  new GLTFLoader().load(`${import.meta.env.BASE_URL}assets/models/Skeleton_Warrior.glb`,gltf=>{const model=gltf.scene;model.updateMatrixWorld(true);const bounds=new THREE.Box3().setFromObject(model),size=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3()),scale=5.1/Math.max(size.y,.001);model.scale.setScalar(scale);model.position.set(-center.x*scale,-bounds.min.y*scale,-center.z*scale);model.traverse(n=>{if(n.isMesh){n.castShadow=true;n.receiveShadow=true;}});toonify(model,{outline:.04/scale});root.add(model);fallback.visible=false;if(gltf.animations.length){root.userData.mixer=new THREE.AnimationMixer(model);const idle=gltf.animations.find(a=>/idle/i.test(a.name))||gltf.animations[0];root.userData.mixer.clipAction(idle).play();}},undefined,e=>console.warn("No se pudo cargar Skeleton_Warrior.glb; se mantiene el guardián alternativo.",e));
+   return root;
+  }
+  cast(){
+diff --git a/src/core/Game.js b/src/core/Game.js
+index 5c0458c..bcf7e7d 100644
+--- a/src/core/Game.js
++++ b/src/core/Game.js
+@@ -3,22 +3,30 @@ import { createRegion } from "../world/ForestRuins.js";
+ import { Player } from "../player/Player.js";
+ import { CombatSystem } from "../combat/CombatSystem.js";
+ import { HUD } from "../ui/HUD.js";
++import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
++import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
++import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
++import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
++import { createSky, toonify } from "../render/anime.js";
++import { populateNature } from "../world/NatureAssets.js";
++import { TouchControls } from "../ui/TouchControls.js";
+ 
+ export class Game{
+  constructor(root){
+-  this.root=root;this.scene=new THREE.Scene();this.scene.background=new THREE.Color(0x8c9d91);this.scene.fog=new THREE.FogExp2(0x8c9d91,.0048);
++  this.root=root;this.scene=new THREE.Scene();this.scene.fog=new THREE.FogExp2(0xcfe8f2,.0032);createSky(this.scene);const touch=matchMedia("(pointer:coarse)").matches;
+   this.camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,.1,600);
+   this.renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:"high-performance",alpha:false});
+-  this.renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));this.renderer.setSize(innerWidth,innerHeight);
++  this.renderer.setPixelRatio(Math.min(devicePixelRatio,touch?1.25:1.75));this.renderer.setSize(innerWidth,innerHeight);
+   this.renderer.shadowMap.enabled=true;this.renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+-  this.renderer.outputColorSpace=THREE.SRGBColorSpace;this.renderer.toneMapping=THREE.ACESFilmicToneMapping;this.renderer.toneMappingExposure=1.12;
+-  this.renderer.physicallyCorrectLights=true;this.renderer.domElement.style.touchAction="none";root.appendChild(this.renderer.domElement);
+-  this.clock=new THREE.Clock();this.running=false;this.region=createRegion(this.scene);
+-  this.player=new Player(this.scene,this.camera,this.renderer.domElement);this.combat=new CombatSystem(this.scene,this.player);this.hud=new HUD(this.player,this.combat);
++  this.renderer.outputColorSpace=THREE.SRGBColorSpace;this.renderer.toneMapping=THREE.NeutralToneMapping;this.renderer.toneMappingExposure=1.05;
++  this.renderer.domElement.style.touchAction="none";root.appendChild(this.renderer.domElement);
++  this.clock=new THREE.Clock();this.running=false;this.region=createRegion(this.scene);toonify(this.region.group);this.nature=null;populateNature(this.scene,this.region).then(n=>{this.nature=n;}).catch(e=>console.warn("Naturaleza no disponible",e));
++  this.player=new Player(this.scene,this.camera,this.renderer.domElement);this.combat=new CombatSystem(this.scene,this.player);this.hud=new HUD(this.player,this.combat);this.touch=touch?new TouchControls(this.player,this.combat):null;
++  this.lite=new URLSearchParams(location.search).has("lite");this.composer=new EffectComposer(this.renderer);this.composer.addPass(new RenderPass(this.scene,this.camera));this.bloom=new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),.22,.5,.9);this.bloom.enabled=!touch;this.composer.addPass(this.bloom);this.composer.addPass(new OutputPass());
+   this.onResize=()=>this.resize();window.addEventListener("resize",this.onResize);this.animate=this.animate.bind(this);this.resize();
+  }
+  start(){if(this.running)return;this.running=true;this.renderer.domElement.requestPointerLock?.();this.clock.start();this.animate();}
+- animate(){if(!this.running)return;requestAnimationFrame(this.animate);const dt=Math.min(this.clock.getDelta(),.04);this.player.update(dt);this.combat.update(dt);this.region.update(dt);this.hud.update();this.renderer.render(this.scene,this.camera);}
+- resize(){const w=innerWidth,h=innerHeight;this.camera.aspect=w/h;this.camera.updateProjectionMatrix();this.renderer.setSize(w,h);}
+- dispose(){this.running=false;window.removeEventListener("resize",this.onResize);this.player.dispose();this.combat.dispose();this.renderer.dispose();}
++ animate(){if(!this.running)return;requestAnimationFrame(this.animate);const dt=Math.min(this.clock.getDelta(),.04);this.player.update(dt);this.combat.update(dt);this.region.update(dt);this.nature?.update(dt);this.hud.update();if(this.lite)this.renderer.render(this.scene,this.camera);else this.composer.render();}
++ resize(){const w=innerWidth,h=innerHeight;this.camera.aspect=w/h;this.camera.updateProjectionMatrix();this.renderer.setSize(w,h);this.composer?.setSize(w,h);}
++ dispose(){this.running=false;window.removeEventListener("resize",this.onResize);this.player.dispose();this.combat.dispose();this.touch?.dispose();this.renderer.dispose();}
+ }
+\ No newline at end of file
+diff --git a/src/main.js b/src/main.js
+index 154fcd6..67ed48b 100644
+--- a/src/main.js
++++ b/src/main.js
+@@ -1,3 +1,4 @@
++import "./styles.css";
+ import { Game } from "./core/Game.js";
+ 
+ const game = new Game(document.querySelector("#game-root"));
+diff --git a/src/player/Player.js b/src/player/Player.js
+index 33649a8..9241ec8 100644
+--- a/src/player/Player.js
++++ b/src/player/Player.js
+@@ -1,5 +1,7 @@
+ import * as THREE from "three";
+ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
++import { toonify } from "../render/anime.js";
++import { heightAt } from "../world/ForestRuins.js";
+ 
+ const material=(color,roughness=.72,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
+ 
+@@ -39,11 +41,11 @@ export class Player {
+   }
+   loadMageModel(){
+     const loader=new GLTFLoader();
+-    loader.load("/assets/models/Mage.glb",gltf=>{
++    loader.load(`${import.meta.env.BASE_URL}assets/models/Mage.glb`,gltf=>{
+       const model=gltf.scene;model.updateMatrixWorld(true);const bounds=new THREE.Box3().setFromObject(model),size=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3());
+       const scale=2.85/Math.max(size.y,.001);model.scale.setScalar(scale);model.position.set(-center.x*scale,-bounds.min.y*scale,-center.z*scale);
+       model.traverse(node=>{if(node.isMesh){node.castShadow=true;node.receiveShadow=true;node.frustumCulled=true;}});
+-      this.root.add(model);this.visual.visible=false;
++      toonify(model,{outline:.035/scale});this.root.add(model);this.visual.visible=false;
+       if(gltf.animations.length){this.modelMixer=new THREE.AnimationMixer(model);const idle=gltf.animations.find(a=>/idle/i.test(a.name))||gltf.animations[0];this.modelAction=this.modelMixer.clipAction(idle);this.modelAction.play();}
+     },undefined,error=>console.warn("No se pudo cargar Mage.glb; se mantiene el modelo alternativo.",error));
+   }
+@@ -56,7 +58,7 @@ export class Player {
+     this.root.rotation.y=this.yaw+Math.PI;
+     if(moving){move.normalize();const speed=this.keys.has("ShiftLeft")||this.keys.has("ShiftRight")?11:6.8;this.root.position.addScaledVector(move,speed*dt);this.walkTime+=dt*(speed>8?13:9);}
+     if(this.keys.has("Space")&&this.grounded){this.velocityY=7.2;this.grounded=false;this.keys.delete("Space");}
+-    this.velocityY-=18*dt;this.root.position.y+=this.velocityY*dt;if(this.root.position.y<=0){this.root.position.y=0;this.velocityY=0;this.grounded=true;}
++    this.velocityY-=18*dt;this.root.position.y+=this.velocityY*dt;const gy=heightAt(this.root.position.x,this.root.position.z);if(this.root.position.y<=gy){this.root.position.y=gy;this.velocityY=0;this.grounded=true;}
+     this.root.position.x=THREE.MathUtils.clamp(this.root.position.x,-108,108);this.root.position.z=THREE.MathUtils.clamp(this.root.position.z,-108,108);
+     const bob=moving&&this.grounded?Math.sin(this.walkTime)*.045:0;this.robe.position.y=1.18+bob;this.cape.rotation.x=-.16+(moving?Math.sin(this.walkTime*.5)*.07:0);this.staffGroup.rotation.z=-.12+(moving?Math.sin(this.walkTime)*.045:0);this.orb.rotation.y+=dt*1.8;this.orb.scale.setScalar(1+Math.sin(performance.now()*.004)*.08);
+     if(this.modelMixer)this.modelMixer.update(dt);
+diff --git a/src/render/anime.js b/src/render/anime.js
+new file mode 100644
+index 0000000..1faf1fa
+--- /dev/null
++++ b/src/render/anime.js
+@@ -0,0 +1,42 @@
++import * as THREE from "three";
++
++// Degradado de 4 tonos: da el sombreado plano típico del anime.
++const ramp=new THREE.DataTexture(new Uint8Array([95,155,215,255]),4,1,THREE.RedFormat);
++ramp.minFilter=ramp.magFilter=THREE.NearestFilter;ramp.needsUpdate=true;
++export const gradientMap=ramp;
++
++const inks=new Map();
++// Contorno: copia de la malla con las caras invertidas, inflada a lo largo de la normal.
++export function ink(width){
++  let m=inks.get(width);
++  if(!m){
++    m=new THREE.MeshBasicMaterial({color:0x1b1530,side:THREE.BackSide});
++    m.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace("#include <begin_vertex>",`vec3 transformed=position+normalize(normal)*${width.toFixed(5)};`);};
++    m.customProgramCacheKey=()=>"ink"+width;inks.set(width,m);
++  }
++  return m;
++}
++export function toonMaterial(m){
++  return new THREE.MeshToonMaterial({color:m.color,map:m.map,vertexColors:m.vertexColors,emissive:m.emissive,emissiveIntensity:m.emissiveIntensity,transparent:m.transparent,opacity:m.opacity,side:m.side,gradientMap:ramp});
++}
++// Convierte materiales PBR a toon y (opcional) añade contorno.
++export function toonify(root,{outline=0}={}){
++  const meshes=[];root.traverse(o=>{if(o.isMesh&&!o.userData.anime)meshes.push(o);});
++  for(const o of meshes){
++    o.userData.anime=true;
++    if(!Array.isArray(o.material)&&o.material.type==="MeshStandardMaterial")o.material=toonMaterial(o.material);
++    if(outline&&!o.isInstancedMesh){
++      const h=o.isSkinnedMesh?new THREE.SkinnedMesh(o.geometry,ink(outline)):new THREE.Mesh(o.geometry,ink(outline));
++      if(o.isSkinnedMesh)h.bind(o.skeleton,o.bindMatrix);
++      h.userData.anime=true;h.frustumCulled=false;o.add(h);
++    }
++  }
++}
++export function createSky(scene){
++  const sky=new THREE.Mesh(new THREE.SphereGeometry(480,24,16),new THREE.ShaderMaterial({
++    side:THREE.BackSide,depthWrite:false,fog:false,
++    vertexShader:"varying vec3 p;void main(){p=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
++    fragmentShader:"varying vec3 p;void main(){float h=clamp(p.y,0.,1.);vec3 c=mix(vec3(.80,.93,.97),vec3(.28,.56,.93),pow(h,.55));float s=max(dot(p,normalize(vec3(-.45,.75,.35))),0.);c+=vec3(1.,.86,.6)*pow(s,300.)*1.3+vec3(1.,.9,.7)*pow(s,8.)*.12;gl_FragColor=vec4(c,1.);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}"
++  }));
++  sky.renderOrder=-1;scene.add(sky);return sky;
++}
+diff --git a/src/styles.css b/src/styles.css
+index 8bd77df..a4b3d25 100644
+--- a/src/styles.css
++++ b/src/styles.css
+@@ -28,3 +28,9 @@
+ .start-card button:hover{filter:brightness(1.12);transform:translateY(-1px)}.start-card small{display:block;color:#aeb6a8;font-size:8px;letter-spacing:2px}.hidden{display:none!important}
+ @media(max-width:650px){.brand{top:13px;left:13px}.brand strong{font-size:11px;letter-spacing:1.5px}.brand small{font-size:7px}.sigil{font-size:25px}.status-panel{top:61px;left:12px;width:185px;padding:9px 11px}.status-line{font-size:7px}.status-line b{font-size:8px}#objective{top:14px;right:12px;max-width:135px}#objective strong{font-size:10px}#boss-panel{top:100px;width:min(280px,70vw)}.spell{width:49px;height:51px;gap:3px}.spell kbd{font-size:13px}.spell span{font-size:7px;letter-spacing:.5px}#spellbar{bottom:34px;gap:3px}#help{font-size:7px;bottom:9px;letter-spacing:.3px}.start-card{padding:30px 22px}}
+ @media(max-height:500px){.status-panel{top:65px}.spell{height:45px}.spell span{display:none}#spellbar{bottom:8px}#help{display:none}}
++#touch{position:fixed;inset:0;z-index:5;pointer-events:none;touch-action:none}
++#touch #stick{position:absolute;left:28px;bottom:34px;width:126px;height:126px;border-radius:50%;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.35);pointer-events:auto;touch-action:none}
++#touch #stick i{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:rgba(255,255,255,.4)}
++#touch button{position:absolute;right:26px;width:74px;height:74px;border-radius:50%;border:2px solid rgba(255,255,255,.5);background:rgba(255,160,90,.55);color:#fff;font-size:30px;pointer-events:auto;touch-action:none}
++#touch #t-fire{bottom:120px}#touch #t-jump{bottom:34px;width:60px;height:60px;right:34px;background:rgba(120,200,255,.5);font-size:22px}
++@media (pointer:coarse){#spellbar{bottom:auto;top:16px;transform:translateX(-50%) scale(.8);transform-origin:top center}}
+diff --git a/src/ui/TouchControls.js b/src/ui/TouchControls.js
+new file mode 100644
+index 0000000..b7a845f
+--- /dev/null
++++ b/src/ui/TouchControls.js
+@@ -0,0 +1,25 @@
++import * as THREE from "three";
++
++// Controles táctiles: joystick a la izquierda, arrastrar a la derecha para mirar, botones de lanzar y saltar.
++export class TouchControls{
++  constructor(player,combat){
++    this.player=player;this.combat=combat;
++    const el=this.el=document.createElement("div");el.id="touch";
++    el.innerHTML='<div id="stick"><i></i></div><button id="t-fire" type="button">✦</button><button id="t-jump" type="button">▲</button>';
++    document.body.appendChild(el);
++    const stick=el.querySelector("#stick"),knob=stick.querySelector("i"),keys=player.keys;let sid=null,lid=null,lx=0,ly=0;
++    const setKeys=(dx,dy)=>{const f=(c,on)=>on?keys.add(c):keys.delete(c);f("KeyW",dy<-.35);f("KeyS",dy>.35);f("KeyA",dx<-.35);f("KeyD",dx>.35);f("ShiftLeft",Math.hypot(dx,dy)>.95);};
++    const move=e=>{const r=stick.getBoundingClientRect(),dx=THREE.MathUtils.clamp((e.clientX-r.left-r.width/2)/(r.width/2),-1,1),dy=THREE.MathUtils.clamp((e.clientY-r.top-r.height/2)/(r.height/2),-1,1);knob.style.transform=`translate(${dx*38}px,${dy*38}px)`;setKeys(dx,dy);};
++    stick.addEventListener("pointerdown",e=>{sid=e.pointerId;stick.setPointerCapture(sid);move(e);});
++    stick.addEventListener("pointermove",e=>{if(e.pointerId===sid)move(e);});
++    const end=e=>{if(e.pointerId!==sid)return;sid=null;knob.style.transform="";setKeys(0,0);};
++    stick.addEventListener("pointerup",end);stick.addEventListener("pointercancel",end);
++    el.querySelector("#t-fire").addEventListener("pointerdown",e=>{e.preventDefault();combat.cast();});
++    el.querySelector("#t-jump").addEventListener("pointerdown",e=>{e.preventDefault();keys.add("Space");});
++    this.onDown=e=>{if(e.pointerType!=="touch"||lid!==null||e.target.closest("#touch,#spellbar,#start-screen"))return;lid=e.pointerId;lx=e.clientX;ly=e.clientY;};
++    this.onMove=e=>{if(e.pointerId!==lid)return;player.yaw-=(e.clientX-lx)*.005;player.pitch=THREE.MathUtils.clamp(player.pitch-(e.clientY-ly)*.004,-.7,.38);lx=e.clientX;ly=e.clientY;};
++    this.onUp=e=>{if(e.pointerId===lid)lid=null;};
++    window.addEventListener("pointerdown",this.onDown);window.addEventListener("pointermove",this.onMove);window.addEventListener("pointerup",this.onUp);window.addEventListener("pointercancel",this.onUp);
++  }
++  dispose(){window.removeEventListener("pointerdown",this.onDown);window.removeEventListener("pointermove",this.onMove);window.removeEventListener("pointerup",this.onUp);window.removeEventListener("pointercancel",this.onUp);this.el.remove();}
++}
+diff --git a/src/world/ForestRuins.js b/src/world/ForestRuins.js
+index ff5ab67..1738c1d 100644
+--- a/src/world/ForestRuins.js
++++ b/src/world/ForestRuins.js
+@@ -2,17 +2,20 @@ import * as THREE from "three";
+ const mat=(color,roughness=.9,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
+ function makeGroundTexture(){
+  const canvas=document.createElement("canvas");canvas.width=canvas.height=512;const ctx=canvas.getContext("2d");
+- ctx.fillStyle="#46533c";ctx.fillRect(0,0,512,512);
++ ctx.fillStyle="#7cc15a";ctx.fillRect(0,0,512,512);
+  for(let i=0;i<18000;i++){const x=Math.random()*512,y=Math.random()*512,r=Math.random()*2.2,g=45+Math.random()*55;ctx.fillStyle=Math.random()>.55?"rgba(128,112,74,"+(Math.random()*.18)+")":"rgba("+(25+g*.3)+","+g+","+(28+g*.25)+","+(Math.random()*.22)+")";ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();}
+  for(let i=0;i<260;i++){ctx.strokeStyle="rgba(22,34,19,.18)";ctx.lineWidth=Math.random()*1.5;ctx.beginPath();ctx.moveTo(Math.random()*512,Math.random()*512);ctx.lineTo(Math.random()*512,Math.random()*512);ctx.stroke();}
+  const tex=new THREE.CanvasTexture(canvas);tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.repeat.set(18,18);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=8;return tex;
+ }
++const GROUND_Y=(x,y)=>(Math.sin(x*.045)*1.8+Math.cos(y*.035)*1.4+Math.sin((x+y)*.018)*2.2)*.3;
++// Altura real del terreno en el punto (x,z) del mundo.
++export const heightAt=(x,z)=>GROUND_Y(x,-z);
+ export function createRegion(scene){
+  const group=new THREE.Group();scene.add(group);
+  const groundGeo=new THREE.PlaneGeometry(260,260,110,110),groundMat=new THREE.MeshStandardMaterial({color:0x9aa28a,map:makeGroundTexture(),roughness:1});
+  const ground=new THREE.Mesh(groundGeo,groundMat);ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;
+  const pos=ground.geometry.attributes.position,colors=[],c=new THREE.Color();
+- for(let i=0;i<pos.count;i++){const x=pos.getX(i),y=pos.getY(i),h=Math.sin(x*.045)*1.8+Math.cos(y*.035)*1.4+Math.sin((x+y)*.018)*2.2;pos.setZ(i,h);const v=Math.sin(x*.12)*Math.cos(y*.1)*.05;c.setHSL(.27+v,.32,.65+Math.max(0,Math.sin(x*.07+y*.05))*.08);colors.push(c.r,c.g,c.b);}
++ for(let i=0;i<pos.count;i++){const x=pos.getX(i),y=pos.getY(i),h=GROUND_Y(x,y);pos.setZ(i,h);const v=Math.sin(x*.12)*Math.cos(y*.1)*.05;c.setHSL(.27+v,.5,.7+Math.max(0,Math.sin(x*.07+y*.05))*.08);colors.push(c.r,c.g,c.b);}
+  ground.geometry.setAttribute("color",new THREE.Float32BufferAttribute(colors,3));ground.geometry.computeVertexNormals();ground.material.vertexColors=true;group.add(ground);
+  const barkMat=mat(0x493b2d),leafMat=mat(0x294b39,.95),leafLight=mat(0x3b6142,.95),rockMat=mat(0x626b62,.94);
+  const trunkGeo=new THREE.CylinderGeometry(.35,.58,5.5,9,3),crownGeo=new THREE.IcosahedronGeometry(2.25,1);
+@@ -28,11 +31,11 @@ export function createRegion(scene){
+  const temple=new THREE.Group(),base=new THREE.Mesh(new THREE.BoxGeometry(19,1.5,14),rockMat);base.position.y=.8;base.castShadow=true;base.receiveShadow=true;temple.add(base);const pillarGeo=new THREE.CylinderGeometry(1.1,1.35,10,10);
+  for(const x of[-7,-2.4,2.4,7]){const p=new THREE.Mesh(pillarGeo,mat(0x8b9183));p.position.set(x,6.2,-4);p.castShadow=true;temple.add(p);const cap=new THREE.Mesh(new THREE.BoxGeometry(3,.7,3),mat(0xb5a47c));cap.position.set(x,11.2,-4);temple.add(cap);}
+  const roof=new THREE.Mesh(new THREE.ConeGeometry(12,5,4),mat(0x344a42));roof.position.set(0,13,-4);roof.rotation.y=Math.PI/4;roof.castShadow=true;temple.add(roof);const door=new THREE.Mesh(new THREE.BoxGeometry(4,6,.6),mat(0x101a1a));door.position.set(0,3.8,3.1);temple.add(door);const lintel=new THREE.Mesh(new THREE.BoxGeometry(6,.6,1),mat(0xc4a76a));lintel.position.set(0,7,3.2);temple.add(lintel);temple.position.set(0,0,-72);group.add(temple);
+- const waterMat=new THREE.MeshPhysicalMaterial({color:0x246c70,roughness:.12,metalness:.15,transparent:true,opacity:.88,clearcoat:.8,clearcoatRoughness:.1});const water=new THREE.Mesh(new THREE.CircleGeometry(12,72),waterMat);water.rotation.x=-Math.PI/2;water.position.set(34,.12,-24);group.add(water);
++ const waterMat=new THREE.MeshPhysicalMaterial({color:0x35c9dc,roughness:.12,metalness:.15,transparent:true,opacity:.88,clearcoat:.8,clearcoatRoughness:.1});const water=new THREE.Mesh(new THREE.CircleGeometry(12,72),waterMat);water.rotation.x=-Math.PI/2;water.position.set(34,.12,-24);group.add(water);
+  const crystals=[],crystalMat=new THREE.MeshStandardMaterial({color:0x55c9c4,emissive:0x176c72,emissiveIntensity:1.4,roughness:.16,metalness:.3}),runeMat=new THREE.MeshBasicMaterial({color:0x9af8e9,transparent:true,opacity:.55});
+  for(const[x,z,h]of[[-18,-8,5],[19,-14,7],[28,20,4],[-25,25,6]]){const ob=new THREE.Group(),stone=new THREE.Mesh(new THREE.OctahedronGeometry(.9,0),crystalMat);stone.scale.set(.8,h/2,.8);stone.position.y=h/2+1;stone.castShadow=true;ob.add(stone);const ring=new THREE.Mesh(new THREE.TorusGeometry(1.35,.035,6,36),runeMat);ring.rotation.x=Math.PI/2;ring.position.y=1.5;ob.add(ring);ob.position.set(x,0,z);group.add(ob);crystals.push({stone,ring,phase:Math.random()*Math.PI*2});}
+  const fireMat=new THREE.MeshStandardMaterial({color:0xffa45b,emissive:0xd94b19,emissiveIntensity:2});
+  for(const x of[-5.5,5.5]){const brazier=new THREE.Group(),stem=new THREE.Mesh(new THREE.CylinderGeometry(.18,.32,1.7,8),mat(0x766344));stem.position.y=.85;brazier.add(stem);const flame=new THREE.Mesh(new THREE.IcosahedronGeometry(.34,1),fireMat);flame.position.y=1.9;brazier.add(flame);brazier.position.set(x,0,-64);group.add(brazier);}
+- const hemi=new THREE.HemisphereLight(0xd9e8dc,0x34402c,1.2);scene.add(hemi);const sun=new THREE.DirectionalLight(0xffe5bd,2.8);sun.position.set(-45,75,35);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=sun.shadow.camera.bottom=-100;sun.shadow.camera.right=sun.shadow.camera.top=100;sun.shadow.bias=-.00015;scene.add(sun);const fill=new THREE.DirectionalLight(0x9cc9d1,.55);fill.position.set(45,28,-60);scene.add(fill);
++ const hemi=new THREE.HemisphereLight(0xd6ecff,0x7da05a,1.9);scene.add(hemi);const sun=new THREE.DirectionalLight(0xfff0d0,3.1);sun.position.set(-45,75,35);sun.castShadow=true;sun.shadow.mapSize.set(matchMedia("(pointer:coarse)").matches?1024:2048,matchMedia("(pointer:coarse)").matches?1024:2048);sun.shadow.camera.left=sun.shadow.camera.bottom=-100;sun.shadow.camera.right=sun.shadow.camera.top=100;sun.shadow.bias=-.00015;scene.add(sun);const fill=new THREE.DirectionalLight(0x9cc9d1,.55);fill.position.set(45,28,-60);scene.add(fill);
+  return{group,update(dt){const t=performance.now()*.001;for(const c of crystals){c.stone.position.y=3+Math.sin(t*1.4+c.phase)*.18;c.stone.rotation.y+=dt*.45;c.ring.rotation.z+=dt*.35;}water.material.opacity=.82+Math.sin(t*1.7)*.06;}};
+ }
+\ No newline at end of file
+diff --git a/src/world/NatureAssets.js b/src/world/NatureAssets.js
+new file mode 100644
+index 0000000..073061c
+--- /dev/null
++++ b/src/world/NatureAssets.js
+@@ -0,0 +1,89 @@
++import * as THREE from "three";
++import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
++import { clone } from "three/addons/utils/SkeletonUtils.js";
++import { toonify, toonMaterial, ink } from "../render/anime.js";
++import { heightAt } from "./ForestRuins.js";
++
++const BASE=import.meta.env.BASE_URL,loader=new GLTFLoader();
++const load=path=>new Promise(res=>loader.load(BASE+"assets/"+path,res,undefined,e=>{console.warn("No se pudo cargar "+path,e);res(null);}));
++const seeded=s=>()=>(s=(s*16807)%2147483647)/2147483647;
++
++// Mide el modelo y devuelve la transformación que lo deja con la altura pedida y apoyado en y=0.
++function fit(gltf,height){
++  const model=gltf.scene;model.updateMatrixWorld(true);
++  const b=new THREE.Box3().setFromObject(model),size=b.getSize(new THREE.Vector3()),c=b.getCenter(new THREE.Vector3()),k=height/Math.max(size.y,.001);
++  return new THREE.Matrix4().makeScale(k,k,k).multiply(new THREE.Matrix4().makeTranslation(-c.x,-b.min.y,-c.z));
++}
++// Una sola InstancedMesh por pieza (y su contorno): cientos de árboles con pocas llamadas de dibujo.
++function instanced(group,gltf,height,placements,{shadows=true,outline=.05}={}){
++  if(!gltf||!placements.length)return;
++  const F=fit(gltf,height),k=F.elements[0],P=new THREE.Matrix4(),M=new THREE.Matrix4();
++  gltf.scene.traverse(o=>{
++    if(!o.isMesh)return;
++    const mat=o.material.type==="MeshStandardMaterial"?toonMaterial(o.material):o.material;
++    const part=new THREE.InstancedMesh(o.geometry,mat,placements.length),line=new THREE.InstancedMesh(o.geometry,ink(outline/k),placements.length);
++    placements.forEach((p,i)=>{P.compose(p.pos,new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),p.rot),new THREE.Vector3(p.s,p.s,p.s));M.copy(P).multiply(F).multiply(o.matrixWorld);part.setMatrixAt(i,M);line.setMatrixAt(i,M);});
++    part.frustumCulled=line.frustumCulled=false;part.castShadow=shadows;part.receiveShadow=true;group.add(part,line);
++  });
++}
++
++export async function populateNature(scene,region){
++  const group=new THREE.Group(),mixers=[];scene.add(group);
++  const names=["tree_single_A","tree_single_B","trees_A_large","trees_B_large","trees_A_medium","rock_single_A","rock_single_B","rock_single_C","rock_single_D","rock_single_E","hills_A_trees","hills_B_trees","hills_C_trees","mountain_A_grass","mountain_B_grass_trees","mountain_C_grass_trees","building_home_A_blue","building_home_B_red","building_well_blue","tent","cloud_big","cloud_small"];
++  const [fox,knight,barbarian,...rest]=await Promise.all([load("models/Fox.glb"),load("models/Knight.glb"),load("models/Barbarian.glb"),...names.map(n=>load(`world/${n}.gltf`))]);
++  const A=Object.fromEntries(names.map((n,i)=>[n,rest[i]]));
++  if(!A.tree_single_A&&!A.rock_single_A)return null;
++  // Se ocultan los árboles, arbustos, rocas y montañas geométricas del mapa original.
++  region.group.traverse(o=>{if(o.isInstancedMesh||(o.geometry?.type==="ConeGeometry"&&o.geometry.parameters.radius>=8))o.visible=false;});
++
++  const R=seeded(11),ok=(x,z)=>Math.hypot(x,z)>16&&Math.abs(x)>7&&Math.hypot(x-34,z+24)>15&&Math.hypot(x,z+72)>16&&Math.hypot(x+38,z+34)>14;
++  const spots=(n,fn=ok,r=105)=>{const out=[];for(let t=0;out.length<n&&t<n*30;t++){const x=(R()*2-1)*r,z=(R()*2-1)*r;if(fn(x,z))out.push({pos:new THREE.Vector3(x,heightAt(x,z),z),rot:R()*6.28,s:.75+R()*.6});}return out;};
++  const ring=(n,r0,r1,y=0)=>Array.from({length:n},(_,i)=>{const a=i/n*6.283+R()*.2,r=r0+R()*(r1-r0);return{pos:new THREE.Vector3(Math.cos(a)*r,y,Math.sin(a)*r),rot:R()*6.28,s:.85+R()*.5};});
++  const split=(list,k)=>list.filter((_,i)=>i%k===0);
++  const trees=spots(190);
++  instanced(group,A.tree_single_A,9,split(trees,3));
++  instanced(group,A.tree_single_B,8,trees.filter((_,i)=>i%3===1));
++  instanced(group,A.trees_A_large,11,trees.filter((_,i)=>i%6===2));
++  instanced(group,A.trees_B_large,11,trees.filter((_,i)=>i%6===5));
++  instanced(group,A.trees_A_medium,8,spots(26));
++  const rocks=spots(110,ok,110);
++  ["rock_single_A","rock_single_B","rock_single_C","rock_single_D","rock_single_E"].forEach((n,i)=>instanced(group,A[n],1.6,rocks.filter((_,j)=>j%5===i)));
++  instanced(group,A.hills_A_trees,16,ring(16,118,128),{shadows:false});instanced(group,A.hills_B_trees,16,ring(16,120,130),{shadows:false});instanced(group,A.hills_C_trees,18,ring(14,124,134),{shadows:false});
++  instanced(group,A.mountain_A_grass,46,ring(10,150,170),{shadows:false,outline:.12});instanced(group,A.mountain_B_grass_trees,52,ring(9,155,175),{shadows:false,outline:.12});instanced(group,A.mountain_C_grass_trees,58,ring(9,160,180),{shadows:false,outline:.12});
++
++  // Aldea.
++  const hy=heightAt(-38,-34),v=(x,z,r=0,s=1)=>({pos:new THREE.Vector3(x,heightAt(x,z),z),rot:r,s});
++  instanced(group,A.building_home_A_blue,7,[v(-38,-34,.5),v(-46,-26,.9)]);instanced(group,A.building_home_B_red,7,[v(-30,-40,-.4)]);
++  instanced(group,A.building_well_blue,3,[v(-37,-26)]);instanced(group,A.tent,4,[v(-28,-30,2.6)]);
++  const live=[];
++  const spawn=(gltf,h,x,z,clipRe,rot=0)=>{
++    if(!gltf)return null;
++    const holder=new THREE.Group(),model=clone(gltf.scene);model.updateMatrixWorld(true);
++    const b=new THREE.Box3().setFromObject(model),k=h/Math.max(b.getSize(new THREE.Vector3()).y,.001);
++    model.scale.setScalar(k);model.position.y=-b.min.y*k;toonify(model,{outline:.04/k});
++    model.traverse(o=>{if(o.isMesh)o.castShadow=true;});
++    holder.add(model);holder.position.set(x,heightAt(x,z),z);holder.rotation.y=rot;group.add(holder);
++    const mixer=new THREE.AnimationMixer(model),clip=gltf.animations.find(a=>clipRe.test(a.name))||gltf.animations[0];
++    if(clip)mixer.clipAction(clip).play();mixers.push(mixer);return holder;
++  };
++  // Aldeanos y zorros.
++  spawn(knight,2.7,-34,-30,/idle/i,.8);spawn(barbarian,2.9,-41,-30,/idle/i,-.6);
++  for(let i=0;i<5;i++){const x=R()*120-60,z=R()*120-60;if(!ok(x,z))continue;const f=spawn(fox,1.1,x,z,/walk/i);if(f)live.push({f,tx:x,tz:z,wait:0});}
++
++  // Nubes a la deriva.
++  const clouds=[];
++  for(const [name,h,n] of [["cloud_big",16,7],["cloud_small",10,8]]){
++    const g=A[name];if(!g)continue;const F=fit(g,h);
++    for(let i=0;i<n;i++){const c=new THREE.Group();g.scene.traverse(o=>{if(!o.isMesh)return;const m=new THREE.Mesh(o.geometry,new THREE.MeshBasicMaterial({map:o.material.map,color:0xffffff,fog:false}));m.applyMatrix4(F.clone().multiply(o.matrixWorld));c.add(m);});c.position.set(R()*360-180,62+R()*28,R()*360-180);c.scale.setScalar(1.5+R()*1.5);group.add(c);clouds.push(c);}
++  }
++  return{update(dt){
++    mixers.forEach(m=>m.update(dt));
++    for(const c of clouds){c.position.x+=dt*1.6;if(c.position.x>190)c.position.x=-190;}
++    for(const a of live){
++      const p=a.f.position,dx=a.tx-p.x,dz=a.tz-p.z,d=Math.hypot(dx,dz);
++      if(d<1){a.wait-=dt;if(a.wait<=0){a.tx=THREE.MathUtils.clamp(p.x+(Math.random()-.5)*30,-100,100);a.tz=THREE.MathUtils.clamp(p.z+(Math.random()-.5)*30,-100,100);a.wait=Math.random()*3;}continue;}
++      p.x+=dx/d*1.7*dt;p.z+=dz/d*1.7*dt;p.y=heightAt(p.x,p.z);
++      a.f.rotation.y+=Math.atan2(Math.sin(Math.atan2(dx,dz)-a.f.rotation.y),Math.cos(Math.atan2(dx,dz)-a.f.rotation.y))*Math.min(1,6*dt);
++    }
++  }};
++}
