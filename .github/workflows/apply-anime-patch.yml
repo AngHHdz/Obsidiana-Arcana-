@@ -26,42 +26,38 @@ jobs:
           for part in $(seq -w 1 12); do
             git show "origin/${HEAD_REF}:tmp/patch-${part}.txt" >> /tmp/parche-anime.patch
           done
-      - name: Apply non-conflicting files and adapt changed modules
+      - name: Apply assets and adapt current game modules
         run: |
           set -euo pipefail
           git checkout -b apply/anime-patch-${{ github.run_id }} origin/main
           git apply --reject --binary /tmp/parche-anime.patch || true
-          # Conserva las versiones actuales de la shell y módulos que cambiaron desde el parche.
+          # Conserva la versión vigente de los módulos principales; se portan los cambios funcionales explícitamente.
           git checkout origin/main -- index.html public/styles.css src/main.js src/combat/CombatSystem.js src/player/Player.js src/world/ForestRuins.js
           python3 - <<'PY'
           from pathlib import Path
-          def edit(path, pairs):
+          def add_import(path, after, statement):
               p=Path(path); s=p.read_text()
-              for old,new in pairs:
-                  if new in s: continue
-                  if old not in s: raise SystemExit(f"No se encontró el punto de adaptación en {path}: {old[:100]}")
-                  s=s.replace(old,new,1)
-              p.write_text(s)
-          edit("src/main.js", [
-              ('import { Game } from "./core/Game.js";','import "./styles.css";\nimport { Game } from "./core/Game.js";')
-          ])
-          edit("src/player/Player.js", [
-              ('import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";','import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";\nimport { toonify } from "../render/anime.js";\nimport { heightAt } from "../world/ForestRuins.js";'),
-              ('loader.load("/assets/models/Mage.glb",gltf=>{','loader.load(\x60\x24{import.meta.env.BASE_URL}assets/models/Mage.glb\x60,gltf=>{'),
-              ('this.root.add(model);this.visual.visible=false;','toonify(model,{outline:.035/scale});this.root.add(model);this.visual.visible=false;'),
-              ('this.velocityY-=18*dt;this.root.position.y+=this.velocityY*dt;if(this.root.position.y<=0){this.root.position.y=0;this.velocityY=0;this.grounded=true;}','this.velocityY-=18*dt;this.root.position.y+=this.velocityY*dt;const gy=heightAt(this.root.position.x,this.root.position.z);if(this.root.position.y<=gy){this.root.position.y=gy;this.velocityY=0;this.grounded=true;}')
-          ])
-          edit("src/combat/CombatSystem.js", [
-              ('import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";','import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";\nimport { toonify } from "../render/anime.js";\nimport { heightAt } from "../world/ForestRuins.js";'),
-              ('this.enemy.position.set(0,0,-35);','this.enemy.position.set(0,heightAt(0,-35),-35);'),
-              ('new GLTFLoader().load("/assets/models/Skeleton_Warrior.glb",gltf=>{','new GLTFLoader().load(\x60\x24{import.meta.env.BASE_URL}assets/models/Skeleton_Warrior.glb\x60,gltf=>{'),
-              ('root.add(model);fallback.visible=false;','toonify(model,{outline:.04/scale});root.add(model);fallback.visible=false;')
-          ])
+              if statement not in s:
+                  if after not in s: raise SystemExit(f"Import anchor not found: {path}")
+                  s=s.replace(after,after+"\n"+statement,1);p.write_text(s)
+          def replace_once(path, old, new):
+              p=Path(path);s=p.read_text()
+              if new in s:return
+              if old not in s:raise SystemExit(f"Code anchor not found: {path}: {old[:120]}")
+              p.write_text(s.replace(old,new,1))
+          # CSS de controles móviles; se conserva la carga diferida del motor en main.js.
+          p=Path("src/main.js");s=p.read_text()
+          if 'import "./styles.css";' not in s:p.write_text('import "./styles.css";\n'+s)
+          # Renderizado toon para los modelos existentes, sin sustituir el controlador ni sus físicas.
+          add_import("src/player/Player.js",'import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";','import { toonify } from "../render/anime.js";')
+          replace_once("src/player/Player.js",'this.root.add(model);this.visual.visible=false;','toonify(model,{outline:.035/scale});this.root.add(model);this.visual.visible=false;')
+          add_import("src/combat/CombatSystem.js",'import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";','import { toonify } from "../render/anime.js";')
+          replace_once("src/combat/CombatSystem.js",'root.add(model);fallback.visible=false;','toonify(model,{outline:.04/scale});root.add(model);fallback.visible=false;')
+          # Compatibilidad con la función de altura usada por los recursos KayKit.
           p=Path("src/world/ForestRuins.js");s=p.read_text()
           if "export const heightAt" not in s:
-              if "export function terrainHeight" not in s: raise SystemExit("ForestRuins no exporta terrainHeight; revisar manualmente")
-              s += "\n// Alias compatible con los recursos anime y sus colisiones.\nexport const heightAt=terrainHeight;\n"
-              p.write_text(s)
+              if "export function terrainHeight" not in s:raise SystemExit("terrainHeight export not found")
+              p.write_text(s+"\n// Alias para la colocación de assets y sus colisiones.\nexport const heightAt=terrainHeight;\n")
           PY
           find . -name '*.rej' -delete
           rm -rf tmp
@@ -76,4 +72,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh pr create --base main --head "apply/anime-patch-${{ github.run_id }}" --title "Apply corrected anime patch and KayKit assets" --body "Adapts the uploaded patch to current main, preserving the current web shell and gameplay modules. Non-conflicting assets and modules are added, the player/combat terrain and toon changes are ported explicitly, and npm run build passes before proposing the change."
+          gh pr create --base main --head "apply/anime-patch-${{ github.run_id }}" --title "Apply corrected anime patch and KayKit assets" --body "Ports anime shading and KayKit assets onto the current game without replacing its newer gameplay modules. The implementation is proposed only after npm run build passes."
