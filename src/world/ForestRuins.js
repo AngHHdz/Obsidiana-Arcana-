@@ -34,19 +34,38 @@ function organicGeometry(radius=1,detail=2,seed=1){
   const geo=new THREE.IcosahedronGeometry(radius,detail),p=geo.attributes.position;
   for(let i=0;i<p.count;i++){
     const x=p.getX(i),y=p.getY(i),z=p.getZ(i);
-    const n=1+Math.sin(x*8+seed)*.045+Math.cos(y*11+z*4+seed)*.035;
+    const n=1+Math.sin(x*5.7+seed)*.105+Math.cos(y*7.3+z*3.8+seed)*.075+Math.sin(z*11.1-x*4.2)*.045;
     p.setXYZ(i,x*n,y*n,z*n);
   }
   geo.computeVertexNormals();return geo;
 }
 function makeMountain(radius,height,seed){
-  const geo=new THREE.ConeGeometry(radius,height,18,9),p=geo.attributes.position;
-  for(let i=0;i<p.count;i++){
-    const x=p.getX(i),y=p.getY(i),z=p.getZ(i),t=(y+height/2)/height;
-    const wobble=1+Math.sin(x*.7+seed)*.055+Math.cos(z*.8-seed)*.05+Math.sin((x+z)*1.4)*.025;
-    p.setXYZ(i,x*wobble,y,z*wobble);
+  // Malla por anillos con crestas desiguales y cimas desplazadas: evita el cono repetido.
+  const radial=32,levels=14,positions=[],indices=[],colors=[];
+  const tint=new THREE.Color();
+  for(let iy=0;iy<=levels;iy++){
+    const t=iy/levels,profile=Math.pow(Math.max(0,1-t),.72);
+    const cx=Math.sin(seed*1.71)*radius*.13*t,cz=Math.cos(seed*1.13)*radius*.12*t;
+    for(let ix=0;ix<=radial;ix++){
+      const a=ix/radial*Math.PI*2;
+      const ridge=1+.17*Math.sin(a*3+seed)+.09*Math.cos(a*5-seed*.7)+.055*Math.sin(a*9+seed*1.9);
+      const erosion=.035*Math.sin(iy*1.7+a*6+seed);
+      const r=radius*profile*Math.max(.55,ridge+erosion);
+      const x=cx+Math.cos(a)*r,z=cz+Math.sin(a)*r;
+      const y=height*t+(iy>2&&iy<levels-2?Math.sin(a*4+seed)*.22+Math.cos(a*7-seed)*.12:0);
+      positions.push(x,y,z);
+      const strata=.035*Math.sin(iy*.9+a*3+seed);
+      tint.setHSL(.105+strata,.16,.37+strata*.6);colors.push(tint.r,tint.g,tint.b);
+    }
   }
-  geo.computeVertexNormals();return geo;
+  for(let iy=0;iy<levels;iy++)for(let ix=0;ix<radial;ix++){
+    const p=iy*(radial+1)+ix,q=p+radial+1;
+    indices.push(p,q,p+1,p+1,q,q+1);
+  }
+  const geo=new THREE.BufferGeometry();
+  geo.setAttribute("position",new THREE.Float32BufferAttribute(positions,3));
+  geo.setAttribute("color",new THREE.Float32BufferAttribute(colors,3));
+  geo.setIndex(indices);geo.computeVertexNormals();return geo;
 }
 export function createRegion(scene){
   const group=new THREE.Group();scene.add(group);
