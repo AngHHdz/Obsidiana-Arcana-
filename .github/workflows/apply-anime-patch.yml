@@ -1,0 +1,38 @@
+name: Apply anime patch
+on:
+  push:
+    branches: [apply-anime-patch]
+    paths:
+      - "tmp/patch-*.txt"
+      - ".github/workflows/apply-anime-patch.yml"
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: apply-anime-patch
+          fetch-depth: 0
+      - name: Reassemble and apply uploaded patch
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat tmp/patch-01.txt tmp/patch-02.txt tmp/patch-03.txt tmp/patch-04.txt > tmp/parche-anime.patch
+          set +e
+          git apply --3way --binary tmp/parche-anime.patch
+          apply_status=$?
+          set -e
+          if [ "$apply_status" -ne 0 ] || [ -n "$(git ls-files -u)" ]; then
+            echo "No se pudo aplicar el parche sin conflictos. No se publicarán cambios."
+            git status --short
+            git ls-files -u
+            exit 1
+          fi
+          rm -rf tmp
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Apply anime rendering and KayKit world assets"
+          git push origin HEAD:apply-anime-patch
