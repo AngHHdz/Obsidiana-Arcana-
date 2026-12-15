@@ -1,6 +1,5 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { assetUrl } from "../utils/assetUrl.js";
 import { terrainHeight } from "../world/ForestRuins.js";
 
 const material=(color,roughness=.72,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
@@ -41,7 +40,7 @@ export class Player {
   }
   loadMageModel(){
     const loader=new GLTFLoader();
-    loader.load(assetUrl("assets/models/Mage.glb"),gltf=>{
+    loader.load("/Obsidiana-Arcana-/assets/models/Mage.glb",gltf=>{
       const model=gltf.scene;model.updateMatrixWorld(true);const bounds=new THREE.Box3().setFromObject(model),size=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3());
       const scale=2.85/Math.max(size.y,.001);model.scale.setScalar(scale);model.position.set(-center.x*scale,-bounds.min.y*scale,-center.z*scale);
       model.traverse(node=>{if(node.isMesh){node.castShadow=true;node.receiveShadow=true;node.frustumCulled=true;}});
