@@ -1,5 +1,4 @@
 import { Game } from "./core/Game.js";
-import "./styles.css";
 
 const game = new Game(document.querySelector("#game-root"));
 document.querySelector("#start-button").addEventListener("click", () => {
