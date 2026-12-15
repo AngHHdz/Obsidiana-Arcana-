@@ -10,25 +10,14 @@
 <body>
   <main id="app">
     <div id="game-root" aria-label="Mundo 3D de Obsidiana Arcana"></div>
-
     <section id="hud" aria-live="polite">
-      <div class="brand">
-        <div class="sigil">✧</div>
-        <div><strong>OBSIDiana ARCANA</strong><small>CRÓNICAS DEL UMBRAL</small></div>
-      </div>
-
+      <div class="brand"><div class="sigil">✧</div><div><strong>OBSIDiana ARCANA</strong><small>CRÓNICAS DEL UMBRAL</small></div></div>
       <div class="status-panel">
-        <div class="status-line"><span>VITALIDAD</span><b id="hp-value">100 / 100</b></div>
-        <div class="meter"><i id="hp-meter"></i></div>
-        <div class="status-line mana-line"><span>ÉTER</span><b id="mana-value">100 / 100</b></div>
-        <div class="meter mana"><i id="mana-meter"></i></div>
+        <div class="status-line"><span>VITALIDAD</span><b id="hp-value">100 / 100</b></div><div class="meter"><i id="hp-meter"></i></div>
+        <div class="status-line mana-line"><span>ÉTER</span><b id="mana-value">100 / 100</b></div><div class="meter mana"><i id="mana-meter"></i></div>
       </div>
-
-      <div id="objective">
-        <small>OBJETIVO ACTUAL</small>
-        <strong>El guardián del santuario</strong>
-      </div>
-
+      <div id="objective"><small>OBJETIVO ACTUAL</small><strong>El guardián del santuario</strong></div>
+      <div id="boss-panel"><div class="boss-name">GUARDIÁN DEL UMBRAL <span id="boss-value">100%</span></div><div class="boss-meter"><i id="boss-meter"></i></div></div>
       <div id="crosshair">⌖</div>
       <div id="spellbar" aria-label="Hechizos disponibles">
         <button class="spell active" type="button" data-spell="1"><kbd>1</kbd><span>BRASA</span></button>
@@ -38,20 +27,15 @@
         <button class="spell" type="button" data-spell="5"><kbd>5</kbd><span>RUPTURA</span></button>
         <button class="spell" type="button" data-spell="6"><kbd>6</kbd><span>CURACIÓN</span></button>
       </div>
-      <div id="help">WASD MOVER · SHIFT CORRER · ESPACIO IMPULSO · RATÓN MIRAR · CLIC LANZAR · 1–6 HECHIZOS</div>
+      <div id="help">WASD MOVER · SHIFT CORRER · ESPACIO SALTAR · RATÓN MIRAR · CLIC LANZAR · 1–6 HECHIZOS</div>
       <div id="toast"></div>
     </section>
-
-    <section id="start-screen">
-      <div class="start-card">
-        <div class="start-sigil">✧</div>
-        <p class="eyebrow">UN REINO OLVIDADO DESPIERTA</p>
-        <h1>OBSIDiana<br>ARCANA</h1>
-        <p>Adéntrate en las ruinas, domina seis disciplinas arcanas y enfrenta al guardián que protege el santuario.</p>
-        <button id="start-button" type="button">ENTRAR AL UMBRAL</button>
-        <small>PROTOTIPO DE PRUEBAS · VERSIÓN 0.2</small>
-      </div>
-    </section>
+    <section id="start-screen"><div class="start-card">
+      <div class="start-sigil">✧</div><p class="eyebrow">UN REINO OLVIDADO DESPIERTA</p>
+      <h1>OBSIDiana<br>ARCANA</h1>
+      <p>Adéntrate en las ruinas, domina seis disciplinas arcanas y enfrenta al guardián que protege el santuario.</p>
+      <button id="start-button" type="button">ENTRAR AL UMBRAL</button><small>PROTOTIPO DE PRUEBAS · VERSIÓN 0.2</small>
+    </div></section>
   </main>
   <script type="module" src="/src/main.js"></script>
 </body>
