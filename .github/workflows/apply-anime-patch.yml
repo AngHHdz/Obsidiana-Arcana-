@@ -1,0 +1,51 @@
+name: Safely adapt uploaded anime patch
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches: [main]
+    paths:
+      - "tmp/patch-*.txt"
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  apply-and-validate:
+    if: github.event.pull_request.head.ref == 'patch/anime-safe-stage'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Fetch staged patch
+        env:
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+        run: |
+          set -euo pipefail
+          git fetch origin "${HEAD_REF}"
+          for part in $(seq -w 1 12); do
+            git show "origin/${HEAD_REF}:tmp/patch-${part}.txt" >> /tmp/parche-anime.patch
+          done
+      - name: Apply without overwriting incompatible files
+        run: |
+          set -euo pipefail
+          git checkout -b apply/anime-patch-${{ github.run_id }} origin/main
+          git apply --3way --binary /tmp/parche-anime.patch
+          if [ -n "$(git ls-files -u)" ]; then
+            echo "Conflictos detectados; se cancela sin alterar main."
+            git status --short
+            exit 1
+          fi
+          rm -rf tmp
+          git add -A
+          npm install --no-audit --no-fund
+          npm run build
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Apply anime style, touch controls and KayKit assets"
+          git push origin HEAD:refs/heads/apply/anime-patch-${{ github.run_id }}
+      - name: Open validated implementation PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh pr create --base main --head "apply/anime-patch-${{ github.run_id }}" --title "Apply corrected anime patch and KayKit assets" --body "Automatically applies the uploaded patch against current main using Git's three-way merge, preserves incompatible current files, and passes npm run build before proposing the change."
