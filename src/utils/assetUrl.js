@@ -1,6 +1,7 @@
-// Centraliza las rutas públicas para que funcionen tanto en local como en GitHub Pages.
-const BASE = import.meta.env.BASE_URL;
+// Compatible con Vite y con la carga directa de módulos desde GitHub Pages.
+const BASE = import.meta.env?.BASE_URL || "/Obsidiana-Arcana-/";
 
 export function assetUrl(path) {
-  return `${BASE}${String(path).replace(/^\/+/, "")}`;
+  const cleanPath = String(path).replace(/^\/+/, "");
+  return `${BASE.replace(/\/?$/, "/")}${cleanPath}`;
 }
