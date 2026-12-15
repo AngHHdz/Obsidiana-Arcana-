@@ -1,0 +1,1 @@
+Trigger revalidation after workflow adaptation.
