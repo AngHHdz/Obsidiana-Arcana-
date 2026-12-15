@@ -10,6 +10,14 @@ export function terrainHeight(x,z){
   const ridge=Math.pow(Math.max(0,Math.sin(x*.031+z*.024)),2)*.22;
   return broad+detail+ridge;
 }
+const PBR_BASE="https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/";
+function loadPbrTexture(asset,map,repeat=8,colorSpace=THREE.NoColorSpace){
+  const loader=new THREE.TextureLoader();loader.setCrossOrigin("anonymous");
+  const url=PBR_BASE+asset+"/"+asset+"_"+map+"_1k.jpg";
+  const texture=loader.load(url,undefined,undefined,error=>console.warn("Textura PBR no disponible:",url,error));
+  texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.repeat.set(repeat,repeat);texture.anisotropy=4;texture.colorSpace=colorSpace;
+  return texture;
+}
 function makeGroundTexture(){
   const canvas=document.createElement("canvas");canvas.width=canvas.height=512;
   const ctx=canvas.getContext("2d");ctx.fillStyle="#555b42";ctx.fillRect(0,0,512,512);
@@ -42,7 +50,13 @@ function makeMountain(radius,height,seed){
 }
 export function createRegion(scene){
   const group=new THREE.Group();scene.add(group);
-  const groundGeo=new THREE.PlaneGeometry(260,260,180,180),groundMat=new THREE.MeshStandardMaterial({color:0xffffff,map:makeGroundTexture(),roughness:1});
+  const groundGeo=new THREE.PlaneGeometry(260,260,180,180),groundMat=new THREE.MeshStandardMaterial({color:0xaaa58a,map:makeGroundTexture(),roughness:1});
+  // Poly Haven CC0: suelo forestal escaneado, con relieve normal y rugosidad.
+  groundMat.map=loadPbrTexture("forrest_ground_01","diff",20,THREE.SRGBColorSpace);
+  groundMat.normalMap=loadPbrTexture("forrest_ground_01","nor_gl",20);
+  groundMat.normalScale.set(.48,.48);
+  groundMat.roughnessMap=loadPbrTexture("forrest_ground_01","rough",20);
+  groundMat.needsUpdate=true;
   const ground=new THREE.Mesh(groundGeo,groundMat);ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;
   const pos=ground.geometry.attributes.position,colors=[],c=new THREE.Color();
   for(let i=0;i<pos.count;i++){
@@ -52,7 +66,15 @@ export function createRegion(scene){
   }
   ground.geometry.setAttribute("color",new THREE.Float32BufferAttribute(colors,3));ground.geometry.computeVertexNormals();ground.material.vertexColors=true;group.add(ground);
 
-  const bark=mat(0x51402d),barkLight=mat(0x73573a),leafA=mat(0x244735,.98),leafB=mat(0x31563b,.98),leafC=mat(0x3d6344,.98),rockMat=mat(0x62695c,.96);
+  const bark=mat(0x8a7354),barkLight=mat(0x73573a),leafA=mat(0x244735,.98),leafB=mat(0x31563b,.98),leafC=mat(0x3d6344,.98),rockMat=mat(0x77766a,.96);
+  // Corteza fotogramétrica CC0 de Poly Haven.
+  bark.map=loadPbrTexture("bark_brown_01","diff",2,THREE.SRGBColorSpace);
+  bark.normalMap=loadPbrTexture("bark_brown_01","nor_gl",2);bark.normalScale.set(.65,.65);
+  bark.roughnessMap=loadPbrTexture("bark_brown_01","rough",2);bark.needsUpdate=true;
+  // Roca estratificada para los macizos montañosos.
+  rockMat.map=loadPbrTexture("rock_face","diff",2,THREE.SRGBColorSpace);
+  rockMat.normalMap=loadPbrTexture("rock_face","nor_gl",2);rockMat.normalScale.set(.72,.72);
+  rockMat.roughnessMap=loadPbrTexture("rock_face","rough",2);rockMat.needsUpdate=true;
   const trunkGeo=new THREE.CylinderGeometry(.25,.52,5.8,9,4),branchGeo=new THREE.CylinderGeometry(.09,.18,2.8,7,2);
   const crownGeo=organicGeometry(1,2,13),trunks=new THREE.InstancedMesh(trunkGeo,bark,260),crownsA=new THREE.InstancedMesh(crownGeo,leafA,260),crownsB=new THREE.InstancedMesh(crownGeo,leafB,260),crownsC=new THREE.InstancedMesh(crownGeo,leafC,260);
   const dummy=new THREE.Object3D();let treeCount=0;
@@ -85,7 +107,8 @@ export function createRegion(scene){
   // Montañas erosionadas de silueta irregular, en lugar de conos idénticos.
   for(let i=0;i<42;i++){
     const a=i/42*Math.PI*2,r=116+Math.random()*10,h=22+Math.random()*34,w=9+Math.random()*11;
-    const mesh=new THREE.Mesh(makeMountain(w,h,i*2.31),new THREE.MeshStandardMaterial({color:new THREE.Color().setHSL(.19+Math.random()*.035,.16,.39+Math.random()*.1),roughness:1}));
+    const mountainMat=new THREE.MeshStandardMaterial({color:new THREE.Color().setHSL(.19+Math.random()*.035,.16,.58+Math.random()*.08),map:rockMat.map,normalMap:rockMat.normalMap,roughnessMap:rockMat.roughnessMap,normalScale:new THREE.Vector2(.8,.8),roughness:1});
+    const mesh=new THREE.Mesh(makeMountain(w,h,i*2.31),mountainMat);
     const x=Math.cos(a)*r,z=Math.sin(a)*r;mesh.position.set(x,terrainHeight(x,z)+h*.47,z);mesh.rotation.y=Math.random()*6;mesh.rotation.z=(Math.random()-.5)*.12;mesh.castShadow=true;mesh.receiveShadow=true;group.add(mesh);
   }
 
