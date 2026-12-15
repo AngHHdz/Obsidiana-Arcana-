@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 
 const SPELLS=[
  {name:"Brasa",color:0xff713b,cost:8,damage:22,speed:42,radius:.34},
@@ -18,12 +19,15 @@ export class CombatSystem{
   window.addEventListener("mousedown",this.onCast);window.addEventListener("keydown",this.onKeyCast);this.updateBossBar();
  }
  createEnemy(){
-  const root=new THREE.Group(),stone=new THREE.MeshStandardMaterial({color:0x343e40,roughness:.9,metalness:.08}),armor=new THREE.MeshStandardMaterial({color:0x68736a,roughness:.62,metalness:.18}),gold=new THREE.MeshStandardMaterial({color:0x9d8050,roughness:.4,metalness:.55}),glow=new THREE.MeshStandardMaterial({color:0xff633e,emissive:0xc82b14,emissiveIntensity:2.6});
-  const add=(geo,mat,x,y,z,sx=1,sy=1,sz=1)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.scale.set(sx,sy,sz);m.castShadow=true;m.receiveShadow=true;root.add(m);return m;};
+  const root=new THREE.Group(),fallback=new THREE.Group(),stone=new THREE.MeshStandardMaterial({color:0x343e40,roughness:.9,metalness:.08}),armor=new THREE.MeshStandardMaterial({color:0x68736a,roughness:.62,metalness:.18}),gold=new THREE.MeshStandardMaterial({color:0x9d8050,roughness:.4,metalness:.55}),glow=new THREE.MeshStandardMaterial({color:0xff633e,emissive:0xc82b14,emissiveIntensity:2.6});
+  root.add(fallback);
+  const add=(geo,mat,x,y,z,sx=1,sy=1,sz=1)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.scale.set(sx,sy,sz);m.castShadow=true;m.receiveShadow=true;fallback.add(m);return m;};
   add(new THREE.DodecahedronGeometry(1.45,1),stone,0,2.05,0,1.05,1.25,.9);add(new THREE.BoxGeometry(2.35,.55,1.25),armor,0,3.05,0);add(new THREE.SphereGeometry(.78,16,12),stone,0,3.85,.08,1,1.1,.9);
   add(new THREE.ConeGeometry(.32,1.05,7),gold,-.48,4.5,-.03).rotation.z=-.42;add(new THREE.ConeGeometry(.32,1.05,7),gold,.48,4.5,-.03).rotation.z=.42;
   for(const side of[-1,1]){add(new THREE.SphereGeometry(.16,12,10),glow,side*.3,3.95,.76);const arm=add(new THREE.DodecahedronGeometry(.68,0),armor,side*1.65,2.15,0,.8,1.45,.85);arm.rotation.z=side*.18;add(new THREE.CylinderGeometry(.35,.5,1.25,7),stone,side*.55,.65,0,.9,1,.9);add(new THREE.BoxGeometry(.52,.22,.65),gold,side*.56,.23,.12);for(let i=0;i<3;i++)add(new THREE.ConeGeometry(.13,.55,5),gold,side*(1.85+i*.12),1.35-i*.18,.22).rotation.z=side*.55;}
-  const rune=add(new THREE.TorusGeometry(2.5,.045,8,64),glow,0,1.1,0);rune.rotation.x=Math.PI/2;const rune2=add(new THREE.TorusGeometry(2.9,.025,6,64),gold,0,.22,0);rune2.rotation.x=Math.PI/2;root.userData.rune=rune;return root;
+  const rune=add(new THREE.TorusGeometry(2.5,.045,8,64),glow,0,1.1,0);rune.rotation.x=Math.PI/2;const rune2=add(new THREE.TorusGeometry(2.9,.025,6,64),gold,0,.22,0);rune2.rotation.x=Math.PI/2;root.userData.rune=rune;
+  new GLTFLoader().load("/assets/models/Skeleton_Warrior.glb",gltf=>{const model=gltf.scene;model.updateMatrixWorld(true);const bounds=new THREE.Box3().setFromObject(model),size=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3()),scale=5.1/Math.max(size.y,.001);model.scale.setScalar(scale);model.position.set(-center.x*scale,-bounds.min.y*scale,-center.z*scale);model.traverse(n=>{if(n.isMesh){n.castShadow=true;n.receiveShadow=true;}});root.add(model);fallback.visible=false;if(gltf.animations.length){root.userData.mixer=new THREE.AnimationMixer(model);const idle=gltf.animations.find(a=>/idle/i.test(a.name))||gltf.animations[0];root.userData.mixer.clipAction(idle).play();}},undefined,e=>console.warn("No se pudo cargar Skeleton_Warrior.glb; se mantiene el guardián alternativo.",e));
+  return root;
  }
  cast(){
   const index=(this.player.selectedSpell||1)-1,spell=SPELLS[index];
@@ -95,7 +99,7 @@ export class CombatSystem{
  flash(text,color){const el=document.querySelector("#toast");if(!el)return;el.textContent=text;el.style.color="#"+color.toString(16).padStart(6,"0");el.classList.add("show");clearTimeout(this.toastTimer);this.toastTimer=setTimeout(()=>el.classList.remove("show"),850);}
  update(dt){
   this.cooldowns=this.cooldowns.map(v=>Math.max(0,v-dt));
-  if(this.enemyHp>0){this.enemy.userData.rune.rotation.z+=dt*.55;this.enemy.rotation.y=Math.sin(performance.now()*.0005)*.16;this.enemy.scale.lerp(new THREE.Vector3(1,1,1),Math.min(1,dt*8));const delta=this.player.root.position.clone().sub(this.enemy.position),distance=delta.length();if(distance>5.2){delta.y=0;delta.normalize();this.enemy.position.addScaledVector(delta,Math.min(distance-5.2,dt*1.7));}else{this.enemyAttack-=dt;if(this.enemyAttack<=0){this.enemyAttack=1.15;this.player.hp=Math.max(0,this.player.hp-8);this.burst(this.player.root.position.clone().add(new THREE.Vector3(0,1,0)),0xff6a48,9,2.5);}}}
+  if(this.enemyHp>0){if(this.enemy.userData.mixer)this.enemy.userData.mixer.update(dt);this.enemy.userData.rune.rotation.z+=dt*.55;this.enemy.rotation.y=Math.sin(performance.now()*.0005)*.16;this.enemy.scale.lerp(new THREE.Vector3(1,1,1),Math.min(1,dt*8));const delta=this.player.root.position.clone().sub(this.enemy.position),distance=delta.length();if(distance>5.2){delta.y=0;delta.normalize();this.enemy.position.addScaledVector(delta,Math.min(distance-5.2,dt*1.7));}else{this.enemyAttack-=dt;if(this.enemyAttack<=0){this.enemyAttack=1.15;this.player.hp=Math.max(0,this.player.hp-8);this.burst(this.player.root.position.clone().add(new THREE.Vector3(0,1,0)),0xff6a48,9,2.5);}}}
   for(let i=this.projectiles.length-1;i>=0;i--){const p=this.projectiles[i];p.mesh.position.addScaledVector(p.velocity,dt);p.halo.position.copy(p.mesh.position);p.halo.rotation.z+=dt*4;p.life-=dt;if(this.enemyHp>0&&this.hitEnemy(p)){this.removeProjectile(p);this.projectiles.splice(i,1);continue;}if(p.life<=0){this.removeProjectile(p);this.projectiles.splice(i,1);}}
   for(let i=this.beams.length-1;i>=0;i--){const b=this.beams[i];b.life-=dt;const opacity=Math.max(0,b.life/b.max);b.outer.material.opacity=.82*opacity;b.core.material.opacity=opacity;b.flash.intensity=5*opacity;if(b.life<=0){this.scene.remove(b.outer,b.core,b.flash);b.outer.geometry.dispose();b.core.geometry.dispose();b.outer.material.dispose();b.core.material.dispose();b.flash.dispose();this.beams.splice(i,1);}}
   for(let i=this.particles.length-1;i>=0;i--){const p=this.particles[i];p.mesh.position.addScaledVector(p.velocity,dt);p.velocity.multiplyScalar(Math.max(0,1-dt*2.8));p.life-=dt;p.mesh.scale.multiplyScalar(Math.max(0,1-dt*1.8));if(p.life<=0){this.scene.remove(p.mesh);p.mesh.geometry.dispose();p.mesh.material.dispose();this.particles.splice(i,1);}}
