@@ -1,33 +1,32 @@
-import { Game } from "./core/Game.js";
-
 const startScreen = document.querySelector("#start-screen");
 const startButton = document.querySelector("#start-button");
 const startMessage = document.querySelector("#start-message");
 let game = null;
 let starting = false;
 
-// Inicialización diferida: un error de WebGL ya no impide registrar el botón.
-startButton.addEventListener("click", async () => {
+// Carga el motor solo después del toque. Así los fallos de importación también
+// se capturan y se muestran en la pantalla inicial, en lugar de dejar un botón inerte.
+startButton?.addEventListener("click", async () => {
   if (starting) return;
   starting = true;
   startButton.disabled = true;
   startButton.textContent = "ABRIENDO EL UMBRAL…";
-  if (startMessage) startMessage.textContent = "Preparando el mundo 3D…";
+  if (startMessage) startMessage.textContent = "Cargando el motor 3D…";
 
   try {
     if (!game) {
-      const root = document.querySelector("#game-root");
-      game = new Game(root);
+      const { Game } = await import("./core/Game.js");
+      if (startMessage) startMessage.textContent = "Construyendo el santuario…";
+      game = new Game(document.querySelector("#game-root"));
     }
     game.start();
-    startScreen.classList.add("hidden");
+    startScreen?.classList.add("hidden");
   } catch (error) {
     console.error("No se pudo iniciar Obsidiana Arcana:", error);
     startButton.disabled = false;
     startButton.textContent = "REINTENTAR";
     if (startMessage) {
-      const detail = error?.message || "Error desconocido";
-      startMessage.textContent = "No se pudo iniciar el motor 3D. " + detail;
+      startMessage.textContent = "Error al iniciar: " + (error?.message || String(error));
     }
     starting = false;
   }
